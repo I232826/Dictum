@@ -67,6 +67,14 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   search results, so commands can follow each other without the wake word. Dark mode follows
   Dicio's theme (WebView algorithmic darkening, Android 13+). JavaScript and DOM storage are on
   inside the panel, like in a normal browser. Tested on a Pixel 7 with typed commands.
+- 2026-12-17: **press what you see** (`BrowserClickSkill.kt`, `PageClickables.kt`): about every
+  second the panel reads the buttons and links that are visible and not covered (also inside open
+  shadow roots and same-origin iframes; accessible names count, so an "✕" labelled "Schließen"
+  works). Saying a label presses it with a real tap: "5" or "fünf" for a button "5", "Ablehnen",
+  or with a command word "klick auf …", "drück …", "… drücken", "tap …" (then approximate text is
+  enough). "klick" alone lists what can be pressed. A visible button wins over "open the second
+  result". Tested on a Pixel 7: cookie banner (Ablehnen), Wikipedia donation banner (Schließen) and
+  a test popup with buttons 1–5.
 
 ## To do
 
@@ -89,6 +97,10 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   Browser voice commands were tested typed, not spoken; Parakeet's spelling of "runter"/"zoom rein"
   may need more sentence variants. The open panel survives leaving the conversation (closing the
   app), so "scroll down" later still controls the old page until "close browser".
+- Pressing by voice can't see into cross-origin iframes (some cookie banners load that way) or
+  canvas-drawn pages. Without a command word a label must match exactly, so long labels need
+  "klick auf …". Number words were tested typed ("drei", "zwei", "eins"); "fünf" with umlaut only
+  from real speech.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist

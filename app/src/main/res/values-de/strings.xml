@@ -318,4 +318,9 @@
     <string name="skill_browser_opened_in_browser">Wird im Browser geöffnet</string>
     <string name="skill_browser_closed">Browser geschlossen</string>
     <string name="skill_browser_failed">Das hat nicht geklappt</string>
+    <string name="skill_name_browser_click">Knöpfe im Suchbrowser drücken</string>
+    <string name="skill_sentence_example_browser_click">Klick auf Ablehnen</string>
+    <string name="skill_browser_pressed">„%1$s“ gedrückt</string>
+    <string name="skill_browser_can_press">Ich kann drücken: %1$s</string>
+    <string name="skill_browser_nothing_to_press">Ich sehe hier nichts zum Drücken</string>
 </resources>

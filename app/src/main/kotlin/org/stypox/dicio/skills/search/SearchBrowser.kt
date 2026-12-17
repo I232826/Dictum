@@ -5,6 +5,9 @@ import android.content.Context
 import android.content.MutableContextWrapper
 import android.graphics.Bitmap
 import android.os.Build
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.MotionEvent
 import android.view.ContextThemeWrapper
 import android.view.ViewGroup
 import android.webkit.WebResourceRequest
@@ -32,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import org.json.JSONTokener
@@ -73,6 +77,12 @@ object SearchBrowser {
         private set
 
     val isOpen: Boolean get() = ownerId != 0L
+
+    @Volatile
+    private var currentHost: String? = null
+
+    /** whether the panel shows a DuckDuckGo result list (not a result or another page) */
+    val isOnResultsPage: Boolean get() = isOpen && currentHost == "lite.duckduckgo.com"
 
     /** links of the app's own result list, if that was the last thing shown */
     private var resultUrls: List<String> = emptyList()
@@ -173,7 +183,77 @@ object SearchBrowser {
         }
     }
 
+    /**
+     * What can be pressed on the page right now, refreshed about every second while the panel is
+     * shown (popups appear late), so that skills can match speech against it without waiting.
+     */
+    val visibleClickables: List<Clickable>
+        get() {
+            val now = SystemClock.uptimeMillis()
+            // what was visible in the last seconds: the page can shift for a moment, e.g. when
+            // the keyboard opens or a bubble is added, right when the user speaks
+            return snapshots.filter { now - it.first <= CLICKABLES_KEEP_MILLIS }
+                .flatMap { it.second }
+                .distinctBy { it.text }
+        }
+    @Volatile
+    private var snapshots: List<Pair<Long, List<Clickable>>> = emptyList()
+
+    private fun remember(clickables: List<Clickable>) {
+        val now = SystemClock.uptimeMillis()
+        snapshots = snapshots.filter { now - it.first <= CLICKABLES_KEEP_MILLIS } +
+            Pair(now, clickables)
+    }
+    private var refreshing = false
+    private val refresher = object : Runnable {
+        override fun run() {
+            val view = webView
+            if (view == null || !isOpen || !view.isAttachedToWindow) {
+                refreshing = false
+                return
+            }
+            view.evaluateJavascript(PageClickables.SCRIPT) {
+                remember(PageClickables.parse(it))
+            }
+            view.postDelayed(this, CLICKABLES_REFRESH_MILLIS)
+        }
+    }
+
+    private fun startRefreshing(view: WebView) {
+        if (!refreshing) {
+            refreshing = true
+            view.post(refresher) // runs once the view is attached
+        }
+    }
+
+    /** Reads the clickable elements now (the cached list may be up to a second old). */
+    suspend fun readClickables(): List<Clickable> =
+        PageClickables.parse(evaluate(PageClickables.SCRIPT)).also { remember(it) }
+
+    /**
+     * Taps the element like a finger would, so it works with any kind of click handler. Returns
+     * only after the finger was lifted, since the panel then moves to a new bubble.
+     */
+    suspend fun tap(target: Clickable): Boolean {
+        val downTime = SystemClock.uptimeMillis()
+        fun send(view: WebView, action: Int): Boolean {
+            val event = MotionEvent.obtain(
+                downTime, SystemClock.uptimeMillis(), action,
+                target.x * view.width, target.y * view.height, 0,
+            )
+            event.source = InputDevice.SOURCE_TOUCHSCREEN
+            view.dispatchTouchEvent(event)
+            event.recycle()
+            return true
+        }
+        if (!onPage { send(it, MotionEvent.ACTION_DOWN) }) return false
+        delay(TAP_MILLIS)
+        return onPage { send(it, MotionEvent.ACTION_UP) }
+    }
+
     suspend fun close() = withContext(Dispatchers.Main) {
+        snapshots = emptyList()
+        currentHost = null
         ownerId = 0L
         webView?.let {
             (it.parent as? ViewGroup)?.removeView(it)
@@ -219,6 +299,7 @@ object SearchBrowser {
         contextWrapper?.baseContext = themed(context, dark)
         (view.parent as? ViewGroup)?.removeView(view)
         applyDarkMode(view, dark)
+        startRefreshing(view)
         pendingUrl?.let {
             view.loadUrl(it)
             pendingUrl = null
@@ -286,6 +367,9 @@ object SearchBrowser {
                 ): Boolean {
                     val url = request.url.toString()
                     val scheme = request.url.scheme
+                    if (scheme in WEBVIEW_SCHEMES) {
+                        return false // e.g. a link to #section on a data: page
+                    }
                     if (scheme != "http" && scheme != "https") {
                         // mailto:, intent:, app links, ...: leave them to the system
                         ShareUtils.openUrlInBrowser(view.context, url)
@@ -306,6 +390,10 @@ object SearchBrowser {
                 override fun onPageFinished(view: WebView, url: String?) {
                     loading = false
                 }
+
+                override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
+                    currentHost = url?.toUri()?.host
+                }
             }
             // let the panel scroll instead of the conversation while touching it
             setOnTouchListener { v, _ ->
@@ -316,6 +404,11 @@ object SearchBrowser {
         }
     }
 }
+
+private val WEBVIEW_SCHEMES = setOf("about", "data", "blob", "javascript")
+private const val CLICKABLES_REFRESH_MILLIS = 1000L
+private const val CLICKABLES_KEEP_MILLIS = 3000L
+private const val TAP_MILLIS = 60L
 
 /**
  * The embedded browser, shown in the bubble with id [bubbleId] if it is the newest one that

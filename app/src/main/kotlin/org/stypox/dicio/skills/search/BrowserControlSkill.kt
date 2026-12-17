@@ -60,9 +60,12 @@ class BrowserControlSkill(
             // "open in browser" also works after the panel was closed, with the last search
             is BrowserControl.OpenInBrowser -> SearchBrowser.isOpen || SearchBrowser.lastQuery != null
             // avoid taking "open YouTube" from the open-app skill: only numbers are results
+            // "open the second" is about search results: on other pages a button "2" wins
             is BrowserControl.OpenResult ->
-                (SearchBrowser.isOpen || SearchBrowser.hasResults) &&
-                    parseIndex(ctx, command.index) != null
+                (SearchBrowser.isOnResultsPage || SearchBrowser.hasResults) &&
+                    parseIndex(ctx, command.index) != null &&
+                    !(SearchBrowser.isOpen &&
+                        ClickMatcher.hasVisibleMatch(ctx, input, SearchBrowser.visibleClickables))
             else -> SearchBrowser.isOpen
         }
         return if (usable) result else Pair(AlwaysWorstScore, result.second)
