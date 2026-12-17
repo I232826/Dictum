@@ -47,6 +47,10 @@ class LocaleManager @Inject constructor(
     val locale: StateFlow<Locale>
     private val _sentencesLanguage: MutableStateFlow<String>
     val sentencesLanguage: StateFlow<String>
+    // fork: further languages from the system language list that skills should also understand,
+    // as (locale, sentencesLanguage) pairs, in order of preference, without the primary language
+    private val _additionalLanguages: MutableStateFlow<List<Pair<Locale, String>>>
+    val additionalLanguages: StateFlow<List<Pair<Locale, String>>>
 
     init {
         // run blocking, because we can't start the app if we don't know the language
@@ -59,12 +63,17 @@ class LocaleManager @Inject constructor(
         locale = _locale
         _sentencesLanguage = MutableStateFlow(initialResolutionResult.supportedLocaleString)
         sentencesLanguage = _sentencesLanguage
+        _additionalLanguages = MutableStateFlow(
+            getAdditionalLanguages(initialResolutionResult.supportedLocaleString))
+        additionalLanguages = _additionalLanguages
 
         scope.launch {
             nextLanguageFlow.collect { newLanguage ->
                 val resolutionResult = getSentencesLocale(newLanguage)
                 _locale.value = resolutionResult.availableLocale
                 _sentencesLanguage.value = resolutionResult.supportedLocaleString
+                _additionalLanguages.value =
+                    getAdditionalLanguages(resolutionResult.supportedLocaleString)
             }
         }
     }
@@ -83,6 +92,20 @@ class LocaleManager @Inject constructor(
                 supportedLocaleString = "en",
             )
         }
+    }
+
+    private fun getAdditionalLanguages(primary: String): List<Pair<Locale, String>> {
+        return (0 until systemLocaleList.size())
+            .mapNotNull { i ->
+                val locale = systemLocaleList[i] ?: return@mapNotNull null
+                try {
+                    Pair(locale, LocaleUtils.resolveLocaleString(locale, Sentences.languages))
+                } catch (e: LocaleUtils.UnsupportedLocaleException) {
+                    null
+                }
+            }
+            .filter { it.second != primary }
+            .distinctBy { it.second }
     }
 
     private fun getAvailableLocalesFromLanguage(language: Language): LocaleListCompat {

@@ -26,11 +26,23 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   is downloaded once from sherpa-onnx's Hugging Face mirror, pinned to a revision and checked
   against SHA-256. The sherpa-onnx AAR is fetched by `app/build.gradle.kts` (SHA-256 pinned) and
   not committed.
+- 2026-12-17: **multilingual commands**. Besides the app language, every skill is also built for each
+  other language in the phone's system language list that Dicio has sentences for
+  (`LocaleManager.additionalLanguages`). Input is scored against all of them and the best match wins,
+  with the app language winning ties. The answer, number/time formatting, follow-up questions and
+  the TTS voice then use the language that matched (`di/LanguageSkillContext.kt`,
+  `eval/LocalizedSkill.kt`). Tested on a phone set to German + English (UK).
 
 ## To do
 
 - German (and other) translations of the AI-handoff texts; they are English only for now.
 - Credit Parakeet Ultra / NVIDIA (CC-BY-4.0) and Silero VAD (MIT) on the About screen.
+- Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
+  on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
+  Not tested: the TTS voice switching languages (needs Android TTS as speech output).
+- A setting to choose the extra languages, instead of always using the system language list.
+- German calculator does not match "berechne 3 plus 4" or "was ist 3 mal 4". Probably upstream; check
+  on an unmodified build.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist

@@ -10,7 +10,11 @@ import org.dicio.skill.context.SpeechOutputDevice
 import org.stypox.dicio.R
 import java.util.Locale
 
-class AndroidTtsSpeechDevice(private var context: Context, locale: Locale) : SpeechOutputDevice {
+class AndroidTtsSpeechDevice(
+    private var context: Context,
+    private val defaultLocale: Locale,
+) : SpeechOutputDevice {
+    private var currentLocale: Locale = defaultLocale
     private var textToSpeech: TextToSpeech? = null
     private var initializedCorrectly = false
     private val runnablesWhenFinished: MutableList<Runnable> = ArrayList()
@@ -20,7 +24,7 @@ class AndroidTtsSpeechDevice(private var context: Context, locale: Locale) : Spe
         textToSpeech = TextToSpeech(context) { status: Int ->
             if (status == TextToSpeech.SUCCESS) {
                 textToSpeech?.run {
-                    val errorCode = setLanguage(locale)
+                    val errorCode = setLanguage(defaultLocale)
                     if (errorCode >= 0) { // errors are -1 or -2
                         initializedCorrectly = true
                         setOnUtteranceProgressListener(object :
@@ -63,6 +67,21 @@ class AndroidTtsSpeechDevice(private var context: Context, locale: Locale) : Spe
         } else {
             Toast.makeText(context, speechOutput, Toast.LENGTH_LONG).show()
         }
+    }
+
+    /** Fork: speaks in [locale] (or the default one if null or unsupported). */
+    fun speak(speechOutput: String, locale: Locale?) {
+        val target = locale ?: defaultLocale
+        if (initializedCorrectly && target != currentLocale) {
+            val tts = textToSpeech
+            currentLocale = if (tts != null && tts.setLanguage(target) >= 0) {
+                target
+            } else {
+                tts?.setLanguage(defaultLocale)
+                defaultLocale
+            }
+        }
+        speak(speechOutput)
     }
 
     override fun stopSpeaking() {

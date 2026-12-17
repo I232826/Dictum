@@ -15,6 +15,7 @@ import org.dicio.skill.skill.InteractionPlan
 import org.dicio.skill.skill.Permission
 import org.dicio.skill.skill.SkillOutput
 import org.stypox.dicio.di.SkillContextInternal
+import org.stypox.dicio.di.SpeechOutputDeviceWrapper
 import org.stypox.dicio.di.SttInputDeviceWrapper
 import org.stypox.dicio.io.graphical.ErrorSkillOutput
 import org.stypox.dicio.io.graphical.MissingPermissionsSkillOutput
@@ -133,8 +134,8 @@ class SkillEvaluatorImpl(
                 return
             }
 
-            skillContext.previousOutput =
-                _state.value.interactions.lastOrNull()?.questionsAnswers?.lastOrNull()?.answer
+            skillContext.previousOutput = LocalizedOutput.unwrap(
+                _state.value.interactions.lastOrNull()?.questionsAnswers?.lastOrNull()?.answer)
             val output = chosenSkill.generateOutput(skillContext)
 
             val interactionPlan = output.getInteractionPlan(skillContext)
@@ -142,7 +143,11 @@ class SkillEvaluatorImpl(
             output.getSpeechOutput(skillContext).let {
                 if (it.isNotBlank()) {
                     withContext (Dispatchers.Main) {
-                        skillContext.speechOutputDevice.speak(it)
+                        // fork: speak in the language the input was understood in
+                        val speechLocale = (output as? LocalizedOutput)?.languageContext?.locale
+                        (skillContext.speechOutputDevice as? SpeechOutputDeviceWrapper)
+                            ?.speak(it, speechLocale)
+                            ?: skillContext.speechOutputDevice.speak(it)
                     }
                 }
             }

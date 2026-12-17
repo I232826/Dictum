@@ -69,6 +69,16 @@ class SpeechOutputDeviceWrapper @Inject constructor(
         wrappedSpeechDevice.speak(speechOutput)
     }
 
+    /** Fork: like [speak], but in [locale] if the TTS engine supports it. */
+    fun speak(speechOutput: String, locale: java.util.Locale?) {
+        val device = wrappedSpeechDevice
+        if (device is AndroidTtsSpeechDevice) {
+            device.speak(speechOutput, locale)
+        } else {
+            device.speak(speechOutput)
+        }
+    }
+
     override fun stopSpeaking() {
         wrappedSpeechDevice.stopSpeaking()
     }

@@ -8,9 +8,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import org.dicio.skill.skill.Skill
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.dicio.skill.skill.SkillInfo
+import org.stypox.dicio.di.LanguageSkillContext
 import org.stypox.dicio.di.LocaleManager
 import org.stypox.dicio.di.SkillContextImpl
 import org.stypox.dicio.di.SkillContextInternal
@@ -80,19 +82,34 @@ class SkillHandler @Inject constructor(
 
     init {
         scope.launch {
-            localeManager.locale
-                .combine(dataStore.data) { locale, data -> Pair(locale, data.enabledSkillsMap) }
+            combine(
+                localeManager.locale,
+                localeManager.additionalLanguages,
+                dataStore.data,
+            ) { locale, additional, data -> Triple(locale, additional, data.enabledSkillsMap) }
                 .distinctUntilChanged()
-                .collectLatest { (_, enabledSkills) ->
+                .collectLatest { (_, additionalLanguages, enabledSkills) ->
                     // locale is not used here, because the skills directly use the sections locale
 
-                    val newEnabledSkillsInfo = allSkillInfoList
+                    val enabledInfo = allSkillInfoList
                         .filter { enabledSkills.getOrDefault(it.id, true) }
+                    val newEnabledSkillsInfo = enabledInfo
                         .mapNotNull { info -> info.build(skillContext)?.let { skill -> Pair(info, skill) } }
+
+                    // fork: also build every skill for the additional languages, so that input in
+                    // any of them is understood; primary-language skills come first and thus win
+                    // ties, since SkillRanker only replaces the best skill on a strictly better score
+                    val additionalSkills: List<Skill<*>> = additionalLanguages
+                        .flatMap { (locale, sentencesLanguage) ->
+                            val langCtx = LanguageSkillContext(skillContext, locale, sentencesLanguage)
+                            enabledInfo.mapNotNull { info ->
+                                info.build(langCtx)?.let { LocalizedSkill(it, langCtx) }
+                            }
+                        }
 
                     _enabledSkillsInfo.value = newEnabledSkillsInfo.map { (info, _skill) -> info }
                     _skillRanker.value = SkillRanker(
-                        newEnabledSkillsInfo.map { (_info, skill) -> skill },
+                        newEnabledSkillsInfo.map { (_info, skill) -> skill } + additionalSkills,
                         fallbackSkillInfoList[0].build(skillContext)!!,
                     )
                 }
