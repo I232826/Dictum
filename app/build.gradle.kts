@@ -30,11 +30,13 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "org.stypox.dicio"
+        applicationId = providers.gradleProperty("forkApplicationId").get()
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 19
         versionName = "4.2"
+        // fork: app name comes from gradle.properties (debug builds override it below)
+        resValue("string", "app_name", providers.gradleProperty("forkAppName").get())
         testInstrumentationRunner = "org.stypox.dicio.CustomTestRunner"
 
         vectorDrawables.useSupportLibrary = true
@@ -54,7 +56,7 @@ android {
                 ?.contains("creenshot") == true
             if (!isScreenshotTest) {
                 // only change the app name if we are not taking screenshots
-                resValue("string", "app_name", "Dicio-${gitBranch()}")
+                resValue("string", "app_name", "${providers.gradleProperty("forkAppName").get()}-${gitBranch()}")
             }
         }
         release {

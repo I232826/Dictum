@@ -1,0 +1,45 @@
+# Fork notice
+
+This is a **modified version of [Dicio](https://github.com/DicioTeam/dicio-android)**
+(upstream base: commit `3d1c154`, version 4.2), a free and open source voice assistant by
+Stypox and the Dicio contributors.
+
+Like upstream, this fork is licensed under the **GNU General Public License v3** (see
+[LICENSE](LICENSE)). The upstream copyright notices are kept unchanged.
+
+## Changes from upstream (GPL-3.0 §5a)
+
+- 2026-12-17: new install identity (`forkApplicationId` / `forkAppName` in `gradle.properties`) so
+  the fork installs next to the original Dicio. Kotlin packages still use `org.stypox.dicio` to
+  keep upstream merges simple.
+- 2026-12-17: new fallback skill **AI handoff**
+  (`app/src/main/kotlin/org/stypox/dicio/skills/fallback/ai_handoff/`). When no skill matches, it
+  asks "I can't do that. Open <AI app>?" and, on yes, opens the first installed AI app from
+  `AiTargets` (Claude, DuckDuckGo). No user text is passed to the other app. If no AI app is
+  installed, or the language has no yes/no grammar, it falls back to Dicio's text fallback.
+
+## Licensing checklist
+
+| Component | License | What it means here |
+|---|---|---|
+| Dicio app code | GPL-3.0 | Fork must stay GPL-3.0. Anyone who gets an APK must be able to get the full source. Mark changes (this file). |
+| dicio-numbers, dicio-sentences-compiler (fetched by git at build time) | GPL-3.0 | Same as above. |
+| Vosk small models (en-us, de; downloaded at runtime) | Apache-2.0 | Fine. Some other Vosk models are LGPL or CC-BY-NC-SA: check before adding a language. |
+| openWakeWord code | Apache-2.0 | Fine. |
+| openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
+| openWakeWord `melspectrogram` / `embedding_model` `.tflite` (downloaded at runtime) | Not stated clearly | Fine for personal use. Check before any commercial distribution. |
+| "Hey Dicio" wake-word model (downloaded from Dicio releases) | Not stated | Also says "Dicio". Train your own wake word before publishing the fork. |
+| "Dicio" name and logo | No trademark statement found | Courtesy and to avoid confusion: a public release should use its own name and icon. The launcher icon is still Dicio's. |
+
+## Before distributing an APK
+
+1. Pick a final name, application ID and launcher icon.
+2. Publish the source (for example a public GitHub fork) and link it from the app's about screen.
+3. Replace or re-check the wake-word model as described above.
+
+## Syncing with upstream
+
+```bash
+git fetch upstream
+git merge upstream/main
+```

@@ -1,3 +1,5 @@
+> **Fork notice:** this is a modified fork of [Dicio](https://github.com/DicioTeam/dicio-android), GPL-3.0. See [FORK.md](FORK.md) for changes and licensing notes.
+
 # Dicio assistant
 
 Dicio is a *free and open source* **voice assistant** running on Android. It supports many different **skills** and input/output methods, and it provides both **speech** and **graphical** feedback to a question. It interprets user input and (when possible) generates user output entirely **on-device**, providing privacy by design. It has **multilanguage** support, and is currently available in these languages: Czech, Dutch, English, French, German, Greek, Italian, Polish, Russian, Slovenian, Spanish, Swedish, Turkish and Ukrainian. Open to contributions :-D
