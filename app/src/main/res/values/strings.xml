@@ -299,4 +299,9 @@
     <string name="pref_wake_phrase">Wake phrase</string>
     <string name="pref_wake_phrase_summary">English words; separate several phrases with commas</string>
     <string name="pref_wake_phrase_summary_default">English words; separate several phrases with commas. Now: \"%1$s\"</string>
+    <!-- fork: search view -->
+    <string name="skill_search_results_for">Results for “%1$s”</string>
+    <string name="skill_search_show_more">Show %1$d more</string>
+    <string name="skill_search_open_browser">Search in browser</string>
+    <string name="skill_search_blocked">DuckDuckGo is blocking searches from the app right now. Searching in the browser still works.</string>
 </resources>

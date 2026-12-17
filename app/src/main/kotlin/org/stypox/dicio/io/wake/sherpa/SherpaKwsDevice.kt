@@ -108,7 +108,7 @@ class SherpaKwsDevice(
         }
     }
 
-    /** One line per phrase, e.g. `▁HE Y ▁COMP U TER @HEY_COMPUTER`. */
+    /** One line per phrase, e.g. `▁HE Y ▁DI CI O @HEY_DICIO`. */
     private fun buildKeywords(): String {
         val tokenizer = appContext.assets.open("$ASSET_DIR/unigram.vocab").use(::UnigramTokenizer)
         val lines = phrases.mapNotNull { phrase ->
@@ -159,11 +159,13 @@ class SherpaKwsDevice(
         spotter = null
     }
 
-    override fun isHeyDicio(): Boolean = false
+    /** true only for the default phrase, so the notification can say "Hey Dicio" */
+    override fun isHeyDicio(): Boolean =
+        phrases.map { it.trim().lowercase() } == listOf(DEFAULT_PHRASE.lowercase())
 
     companion object {
         private val TAG = SherpaKwsDevice::class.simpleName
-        const val DEFAULT_PHRASE = "Hey Computer"
+        const val DEFAULT_PHRASE = "Hey Dicio"
         private const val SAMPLE_RATE = 16000
         private const val FRAME_SIZE = 1600 // 100 ms
         // sherpa-onnx defaults are 1.5 / 0.25; tuned on a Pixel 7, see FORK.md

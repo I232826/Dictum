@@ -48,14 +48,18 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   More German stop phrases ("mach den Timer aus", "Timer stoppen", ...).
 - 2026-12-17: **wake word via sherpa-onnx keyword spotting** (`io/wake/sherpa/`), the new default
   instead of openWakeWord's "Hey Dicio". Any English phrase works without training (setting "Wake
-  phrase", default "Hey Computer", several phrases separated by commas). The 6 MB GigaSpeech KWS model
+  phrase", default "Hey Dicio", several phrases separated by commas). The 6 MB GigaSpeech KWS model
   is bundled in `assets/sherpa/kws` (see its README; the `-mobile` archive crashes, sherpa-onnx#4443).
   sherpa-onnx needs keywords as SentencePiece pieces, so `UnigramTokenizer` segments phrases with the
   model's unigram vocabulary; it reproduces the model's reference keywords exactly. Tested on a Pixel 7.
+- 2026-12-17: **search view** (`skills/search/SearchOutput.kt`): results show site icon, domain, a
+  2-line title and a 3-line snippet, the first 3 results with "Show more", and a "Search in browser"
+  button. When DuckDuckGo blocks the app with a captcha or finds nothing, Dicio says so briefly and
+  offers the same button instead of a dead end. German texts for the AI handoff.
 
 ## To do
 
-- German (and other) translations of the AI-handoff texts; they are English only for now.
+- Translations of the AI-handoff texts other than English and German.
 - Credit Parakeet Ultra / NVIDIA (CC-BY-4.0) and Silero VAD (MIT) on the About screen.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
@@ -69,6 +73,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - Wake word: no sensitivity setting yet (sherpa defaults, score 1.5 / threshold 0.25). False wake-ups
   over a whole day are untested. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
+- Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so the
+  new results list is untested on a real result page. An offline or more reliable source is needed.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist
@@ -81,7 +87,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | sherpa-onnx (AAR, fetched at build time, bundled in the APK) | Apache-2.0 | Fine. Its onnxruntime is MIT. |
 | Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine, but **credit required**: name Moondream and NVIDIA and link the licence (for example on the About screen). |
 | Silero VAD model (`assets/sherpa/silero_vad.onnx`, bundled) | MIT | Fine. Keep the copyright notice in the app's licences. |
-| sherpa-onnx KWS model, GigaSpeech 3.3M (`assets/sherpa/kws`, bundled) | Apache-2.0 | Fine. Default wake word, so the "Hey Dicio" model is no longer needed. |
+| sherpa-onnx KWS model, GigaSpeech 3.3M (`assets/sherpa/kws`, bundled) | Apache-2.0 | Fine. Default wake word ("Hey Dicio" as a typed phrase), so the openWakeWord "Hey Dicio" model is no longer needed. |
 | openWakeWord code | Apache-2.0 | Fine. |
 | openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
 | openWakeWord `melspectrogram` / `embedding_model` `.tflite` (downloaded at runtime) | Not stated clearly | Fine for personal use. Check before any commercial distribution. |

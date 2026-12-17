@@ -71,7 +71,7 @@ internal fun searchOnDuckDuckGo(
 
     // Sometimes DuckDuckGo replies with a recaptcha request, and no results are provided then
     if (html.contains("anomaly-modal__title")) {
-        return SearchOutput.RecaptchaRequested
+        return SearchOutput.RecaptchaRequested(query)
     }
 
     val document: Document = Jsoup.parse(html)
@@ -98,11 +98,11 @@ internal fun searchOnDuckDuckGo(
 
     return if (results.isEmpty()) {
         if (askAgainIfNoResult) {
-            SearchOutput.NoResultAskAgain
+            SearchOutput.NoResultAskAgain(query)
         } else {
-            SearchOutput.NoResultStop
+            SearchOutput.NoResultStop(query)
         }
     } else {
-        SearchOutput.Results(results)
+        SearchOutput.Results(query, results)
     }
 }

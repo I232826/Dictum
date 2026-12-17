@@ -1,11 +1,30 @@
 package org.stypox.dicio.skills.search
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
+import androidx.core.net.toUri
+import org.stypox.dicio.util.ConnectionUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -31,17 +50,44 @@ import org.stypox.dicio.util.getString
 
 sealed interface SearchOutput : SkillOutput {
 
-    data class Results(private val results: List<Data>) : SearchOutput {
+    // fork: redesigned results (domain, 2-line title, snippet, "show more", "search in browser")
+    data class Results(private val query: String, private val results: List<Data>) : SearchOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
             ctx.getString(R.string.skill_search_here_is_what_i_found)
 
         @Composable
         override fun GraphicalOutput(ctx: SkillContext) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                for (result in results) {
+            var expanded by rememberSaveable { mutableStateOf(false) }
+            val shown = if (expanded) results else results.take(COLLAPSED_COUNT)
+
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = ctx.getString(R.string.skill_search_results_for, query),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                )
+                shown.forEachIndexed { i, result ->
+                    if (i > 0) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    }
                     SearchResult(result)
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (!expanded && results.size > COLLAPSED_COUNT) {
+                        TextButton(onClick = { expanded = true }) {
+                            Text(ctx.getString(
+                                R.string.skill_search_show_more, results.size - COLLAPSED_COUNT
+                            ))
+                        }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    SearchInBrowserButton(ctx, query)
                 }
             }
         }
@@ -55,22 +101,34 @@ sealed interface SearchOutput : SkillOutput {
             getRetryInteractionPlan(ctx)
     }
 
-    object NoResultAskAgain : SearchOutput, HeadlineSpeechSkillOutput {
+    data class NoResultAskAgain(private val query: String) : SearchOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
             ctx.getString(R.string.skill_search_no_results)
 
         override fun getInteractionPlan(ctx: SkillContext): InteractionPlan =
             getRetryInteractionPlan(ctx)
+
+        @Composable
+        override fun GraphicalOutput(ctx: SkillContext) =
+            MessageWithBrowserButton(ctx, getSpeechOutput(ctx), query)
     }
 
-    object NoResultStop : SearchOutput, HeadlineSpeechSkillOutput {
+    data class NoResultStop(private val query: String) : SearchOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
             ctx.getString(R.string.skill_search_no_results_stop)
+
+        @Composable
+        override fun GraphicalOutput(ctx: SkillContext) =
+            MessageWithBrowserButton(ctx, getSpeechOutput(ctx), query)
     }
 
-    object RecaptchaRequested : SearchOutput, HeadlineSpeechSkillOutput {
+    data class RecaptchaRequested(private val query: String) : SearchOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
-            ctx.getString(R.string.skill_search_duckduckgo_recaptcha)
+            ctx.getString(R.string.skill_search_blocked)
+
+        @Composable
+        override fun GraphicalOutput(ctx: SkillContext) =
+            MessageWithBrowserButton(ctx, getSpeechOutput(ctx), query)
     }
 
 
@@ -114,35 +172,98 @@ sealed interface SearchOutput : SkillOutput {
     }
 }
 
+private const val COLLAPSED_COUNT = 3
+private const val BROWSER_SEARCH_URL = "https://duckduckgo.com/?q="
+
 @Composable
 private fun SearchResult(data: Data) {
     val context = LocalContext.current
     Column(
-        modifier = Modifier.clickable { ShareUtils.openUrlInBrowser(context, data.url) }
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
+            .clickable { ShareUtils.openUrlInBrowser(context, data.url) }
+            .padding(vertical = 10.dp, horizontal = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            AsyncImage(
-                model = data.thumbnailUrl,
-                contentDescription = null,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .width(16.dp)
-                    .aspectRatio(1.0f)
-            )
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                AsyncImage(
+                    model = data.thumbnailUrl,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = data.title,
+                text = domainOf(data.url),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Text(
-            text = data.description,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.fillMaxWidth(),
+            text = data.title,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
         )
+        if (data.description.isNotBlank()) {
+            Text(
+                text = data.description,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
+
+@Composable
+private fun SearchInBrowserButton(ctx: SkillContext, query: String) {
+    val context = LocalContext.current
+    FilledTonalButton(
+        onClick = {
+            ShareUtils.openUrlInBrowser(
+                context, BROWSER_SEARCH_URL + ConnectionUtils.urlEncode(query)
+            )
+        },
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+    ) {
+        Icon(
+            imageVector = Icons.Default.Search,
+            contentDescription = null,
+            modifier = Modifier.size(ButtonDefaults.IconSize),
+        )
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        Text(ctx.getString(R.string.skill_search_open_browser))
+    }
+}
+
+@Composable
+private fun MessageWithBrowserButton(ctx: SkillContext, message: String, query: String) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = message,
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        SearchInBrowserButton(ctx, query)
+    }
+}
+
+private fun domainOf(url: String): String =
+    (url.toUri().host ?: url).removePrefix("www.")

@@ -285,4 +285,15 @@
     <string name="pref_wake_phrase">Aktivierungsphrase</string>
     <string name="pref_wake_phrase_summary">Englische Wörter; mehrere Phrasen mit Kommas trennen</string>
     <string name="pref_wake_phrase_summary_default">Englische Wörter; mehrere Phrasen mit Kommas trennen. Jetzt: \"%1$s\"</string>
+    <!-- fork: AI handoff -->
+    <string name="skill_fallback_name_ai_handoff">Übergabe an KI-Assistenten</string>
+    <string name="skill_ai_handoff_offer">Das kann ich nicht. %1$s öffnen?</string>
+    <string name="skill_ai_handoff_opening">%1$s wird geöffnet</string>
+    <string name="skill_ai_handoff_declined">Okay</string>
+    <string name="skill_ai_handoff_failed">Ich konnte %1$s nicht öffnen</string>
+    <!-- fork: search view -->
+    <string name="skill_search_results_for">Ergebnisse für „%1$s“</string>
+    <string name="skill_search_show_more">%1$d weitere anzeigen</string>
+    <string name="skill_search_open_browser">Im Browser suchen</string>
+    <string name="skill_search_blocked">DuckDuckGo blockiert gerade Suchen aus der App. Im Browser klappt es.</string>
 </resources>
