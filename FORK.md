@@ -37,6 +37,19 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 2. Publish the source (for example a public GitHub fork) and link it from the app's about screen.
 3. Replace or re-check the wake-word model as described above.
 
+## Building
+
+Needs **both JDK 21 and JDK 17**: Dicio's build plugins use a Java 21 toolchain, and
+dicio-numbers asks for a Java 17 one. Gradle 9.1 itself can run on newer Java.
+
+```bash
+JAVA_HOME=/path/to/jdk21 ./gradlew assembleDebug \
+  -Porg.gradle.java.installations.paths=/path/to/jdk21,/path/to/jdk17
+```
+
+The debug APK lands in `app/build/outputs/apk/debug/`. Its ID gets the git branch as a suffix,
+for example `local.offlineassistant.forkscaffold`.
+
 ## Syncing with upstream
 
 ```bash
