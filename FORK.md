@@ -15,8 +15,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-17: new fallback skill **AI handoff**
   (`app/src/main/kotlin/org/stypox/dicio/skills/fallback/ai_handoff/`). When no skill matches, it
   asks "I can't do that. Open <AI app>?" and, on yes, opens the first installed AI app from
-  `AiTargets` (Claude, DuckDuckGo). No user text is passed to the other app. If no AI app is
-  installed, or the language has no yes/no grammar, it falls back to Dicio's text fallback.
+  `AiTargets` (Claude, DuckDuckGo). No user text is passed to the other app. If the language has
+  no yes/no grammar, it falls back to Dicio's text fallback. (Since changed to a choice, see
+  below.)
 - 2026-12-17: fix (also affects upstream): typed input submitted twice on a hardware Enter key
   (KeyDown + KeyUp), which raced two evaluations and crashed with a NullPointerException.
   Now submits on KeyDown only (`ui/nav/AppBar.kt`). Worth sending upstream.
@@ -99,6 +100,14 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   of failing the whole answer (`eval/SkillRanker.kt`). Found via the German number parser (PR #18),
   which divides by zero on "… durch null" while the timer skill looks for a duration; the English
   parser checks for a zero denominator, the German one doesn't. Worth reporting on that PR.
+- 2026-12-17: **AI handoff asks Claude or browser** (`skills/fallback/ai_handoff/`, sentences
+  `util_ai_or_browser.yml` de/en): "I can't do that. Ask Claude or search in the browser?", with
+  the microphone open and two buttons. "Claude"/"AI" opens the AI app as before (still without
+  any user text), "browser"/"search it" searches the whole request on DuckDuckGo like the search
+  skill (results or the hands-free panel), "no"/"neither" just says okay. Without an AI app it
+  asks "Search in the browser?" (yes/no); in languages without the choice sentences it asks
+  yes/no about the AI app. The DuckDuckGo locale lookup moved to `duckDuckGoLocale()` in
+  `SearchSkill.kt` so both can use it.
 
 ## To do
 

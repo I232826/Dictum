@@ -38,6 +38,18 @@ private val DUCK_DUCK_GO_SUPPORTED_LOCALES = listOf(
     "tw-tz", "th-en", "tr-tr", "us-en", "us-es", "ua-uk", "uk-en", "vn-en"
 )
 
+/** The locale supported by DuckDuckGo that matches the user locale the most, as its `kl` value. */
+internal fun duckDuckGoLocale(ctx: SkillContext): String =
+    LocaleUtils.resolveValueForSupportedLocale(
+        ctx.locale,
+        DUCK_DUCK_GO_SUPPORTED_LOCALES.associateBy {
+            // DuckDuckGo locale names have first the country and then the language, but the locale
+            // selection function assumes the opposite
+            it.split("-").reversed().joinToString(separator = "-")
+        }
+    // default to English when no locale is supported
+    ) ?: "us-en"
+
 internal suspend fun searchOnDuckDuckGo(
     ctx: SkillContext,
     rawQuery: String?,
@@ -48,16 +60,7 @@ internal suspend fun searchOnDuckDuckGo(
     }
     val query = rawQuery.trim() // fork: the sentence capture can include surrounding spaces
 
-    // find the locale supported by DuckDuckGo that matches the user locale the most
-    val locale = LocaleUtils.resolveValueForSupportedLocale(
-        ctx.locale,
-        DUCK_DUCK_GO_SUPPORTED_LOCALES.associateBy {
-            // DuckDuckGo locale names have first the country and then the language, but the locale
-            // selection function assumes the opposite
-            it.split("-").reversed().joinToString(separator = "-")
-        }
-    // default to English when no locale is supported
-    ) ?: "us-en"
+    val locale = duckDuckGoLocale(ctx)
 
     // make request using headers
     val html: String = ConnectionUtils.getPage(

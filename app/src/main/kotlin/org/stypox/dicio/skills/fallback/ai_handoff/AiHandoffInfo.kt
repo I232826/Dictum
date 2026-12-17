@@ -22,11 +22,13 @@ object AiHandoffInfo : SkillInfo("ai_handoff") {
     override fun icon() = rememberVectorPainter(Icons.Default.Mic)
 
     // Fallback skills must always build (SkillHandler uses `!!`), so degrade to the plain text
-    // fallback when there is no yes/no grammar for this language or no AI app installed.
+    // fallback when there is no yes/no grammar for this language.
     override fun build(ctx: SkillContext): Skill<*> {
         val yesNoData = Sentences.UtilYesNo[ctx.sentencesLanguage]
             ?: return TextFallbackInfo.build(ctx)
-        if (AiLauncher.installedTarget(ctx.android) == null) return TextFallbackInfo.build(ctx)
-        return AiHandoffSkill(AiHandoffInfo, yesNoData)
+        // fork: without an AI app, searching in the browser is still offered
+        return AiHandoffSkill(
+            AiHandoffInfo, yesNoData, Sentences.UtilAiOrBrowser[ctx.sentencesLanguage]
+        )
     }
 }

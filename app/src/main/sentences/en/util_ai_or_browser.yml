@@ -1,0 +1,15 @@
+ai:
+  - (ask|open|use)? (the)? (claude|ai|chatbot|assistant)
+  - (the)? first (one)?
+  - one
+
+browser:
+  - (in the|open the|use the|the)? (browser|internet|web)
+  - (search|google|look) (it|that|for it)? (up)? (in the (browser|web)|online)?
+  - (the)? second (one)?
+  - two
+
+no:
+  - no|nothing|neither|cancel|nope
+  - never mind
+  - no thanks

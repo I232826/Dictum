@@ -115,6 +115,14 @@ skills:
       - id: yes
       - id: no
 
+  # fork: answer to "Ask Claude or search in the browser?"
+  - id: util_ai_or_browser
+    specificity: high
+    sentences:
+      - id: ai
+      - id: browser
+      - id: no
+
   - id: weather
     specificity: high
     sentences:

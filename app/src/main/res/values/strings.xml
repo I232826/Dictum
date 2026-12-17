@@ -355,4 +355,8 @@
     <string name="skill_calculator_division_by_zero">You can\'t divide by zero</string>
     <string name="skill_timer_clock_paused">Paused in the Clock app</string>
     <string name="skill_timer_clock_reset">Stopped</string>
+    <string name="skill_ai_handoff_offer_choice">I can\'t do that. Ask %1$s or search in the browser?</string>
+    <string name="skill_ai_handoff_offer_browser">I can\'t do that. Search in the browser?</string>
+    <string name="skill_ai_handoff_open_button">Ask %1$s</string>
+    <string name="skill_ai_handoff_browser_button">Search in browser</string>
 </resources>

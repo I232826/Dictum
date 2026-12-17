@@ -1,0 +1,16 @@
+ai:
+  - (frag|frage|öffne|oeffne|nimm|nehme)? (die|der|den)? (claude|ki|chatbot|assistent|assistenten)
+  - (das|die)? erste
+  - eins
+
+browser:
+  - (im|in den|den|der|das)? (browser|internet|web|netz)
+  - (such|suche|suchen|google|googeln|googel) (es|das|danach)? (im (browser|internet|netz|web))?
+  - (das|die)? zweite
+  - zwei
+
+no:
+  - nein|nichts|keins|keines|nee|egal|abbrechen
+  - weder noch
+  - lass (mal|es)
+  - nein danke
