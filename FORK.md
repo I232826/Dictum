@@ -17,6 +17,13 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   asks "I can't do that. Open <AI app>?" and, on yes, opens the first installed AI app from
   `AiTargets` (Claude, DuckDuckGo). No user text is passed to the other app. If no AI app is
   installed, or the language has no yes/no grammar, it falls back to Dicio's text fallback.
+- 2026-12-17: fix (also affects upstream): typed input submitted twice on a hardware Enter key
+  (KeyDown + KeyUp), which raced two evaluations and crashed with a NullPointerException.
+  Now submits on KeyDown only (`ui/nav/AppBar.kt`). Worth sending upstream.
+
+## To do
+
+- German (and other) translations of the AI-handoff texts; they are English only for now.
 
 ## Licensing checklist
 
