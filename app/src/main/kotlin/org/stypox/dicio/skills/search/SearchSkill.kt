@@ -38,7 +38,7 @@ private val DUCK_DUCK_GO_SUPPORTED_LOCALES = listOf(
     "tw-tz", "th-en", "tr-tr", "us-en", "us-es", "ua-uk", "uk-en", "vn-en"
 )
 
-internal fun searchOnDuckDuckGo(
+internal suspend fun searchOnDuckDuckGo(
     ctx: SkillContext,
     rawQuery: String?,
     askAgainIfNoResult: Boolean,
@@ -72,7 +72,7 @@ internal fun searchOnDuckDuckGo(
 
     // Sometimes DuckDuckGo replies with a recaptcha request, and no results are provided then
     if (html.contains("anomaly-modal__title")) {
-        return SearchOutput.RecaptchaRequested(query, locale)
+        return SearchOutput.RecaptchaRequested(query, SearchBrowser.startSearch(query, locale))
     }
 
     val document: Document = Jsoup.parse(html)
@@ -104,6 +104,7 @@ internal fun searchOnDuckDuckGo(
             SearchOutput.NoResultStop(query)
         }
     } else {
+        SearchBrowser.showingResults(query, results.map { it.url })
         SearchOutput.Results(query, results)
     }
 }

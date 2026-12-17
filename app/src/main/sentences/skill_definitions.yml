@@ -134,3 +134,23 @@ skills:
             type: string
           - id: target
             type: string
+
+  # fork: voice control of the embedded search browser
+  - id: browser_control
+    specificity: high
+    sentences:
+      - id: down
+      - id: up
+      - id: top
+      - id: bottom
+      - id: next_page
+      - id: open_result
+        captures:
+          - id: index
+            type: string
+      - id: back
+      - id: forward
+      - id: zoom_in
+      - id: zoom_out
+      - id: open_in_browser
+      - id: close

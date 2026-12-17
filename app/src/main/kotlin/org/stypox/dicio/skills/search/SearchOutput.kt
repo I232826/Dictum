@@ -55,6 +55,10 @@ sealed interface SearchOutput : SkillOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
             ctx.getString(R.string.skill_search_here_is_what_i_found)
 
+        // keep listening, so that e.g. "open the second result" can follow hands-free
+        override fun getInteractionPlan(ctx: SkillContext): InteractionPlan =
+            InteractionPlan.Continue(reopenMicrophone = true)
+
         @Composable
         override fun GraphicalOutput(ctx: SkillContext) {
             var expanded by rememberSaveable { mutableStateOf(false) }
@@ -122,13 +126,19 @@ sealed interface SearchOutput : SkillOutput {
             MessageWithBrowserButton(ctx, getSpeechOutput(ctx), query)
     }
 
-    /** DuckDuckGo refused the app's request: show its real page in an embedded panel instead. */
+    /**
+     * DuckDuckGo refused the app's request: show its real page in the embedded browser instead,
+     * and listen right away so that it can be driven by voice ("scroll down", "open the second").
+     */
     data class RecaptchaRequested(
         private val query: String,
-        private val locale: String?,
+        private val bubbleId: Long,
     ) : SearchOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
             ctx.getString(R.string.skill_search_here_is_what_i_found)
+
+        override fun getInteractionPlan(ctx: SkillContext): InteractionPlan =
+            InteractionPlan.Continue(reopenMicrophone = true)
 
         @Composable
         override fun GraphicalOutput(ctx: SkillContext) {
@@ -143,10 +153,12 @@ sealed interface SearchOutput : SkillOutput {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                DuckDuckGoWebPanel(query, locale)
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    Spacer(Modifier.weight(1f))
-                    SearchInBrowserButton(ctx, query)
+                SearchBrowserPanel(bubbleId)
+                if (SearchBrowser.ownerId == bubbleId) {
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        Spacer(Modifier.weight(1f))
+                        SearchInBrowserButton(ctx, query)
+                    }
                 }
             }
         }
@@ -250,7 +262,7 @@ private fun SearchResult(data: Data) {
 }
 
 @Composable
-private fun SearchInBrowserButton(ctx: SkillContext, query: String) {
+internal fun SearchInBrowserButton(ctx: SkillContext, query: String) {
     val context = LocalContext.current
     FilledTonalButton(
         onClick = {

@@ -1,0 +1,57 @@
+down:
+  - scroll<e|en?>|bl<ä|ae>tter<e|n?> (nach unten)|runter|herunter|weiter
+  - weiter? (nach unten)|runter|herunter (scrollen|bl<ä|ae>ttern)?
+  - mehr
+
+up:
+  - scroll<e|en?>|bl<ä|ae>tter<e|n?> (nach oben)|hoch|rauf
+  - weiter? (nach oben)|hoch|rauf (scrollen|bl<ä|ae>ttern)?
+
+top:
+  - geh<e?>|spring<e?>|scroll<e?>? (ganz nach oben)|(zum anfang)|(an den anfang)
+  - (ganz nach oben)|(zum anfang) scrollen|springen|gehen
+
+bottom:
+  - geh<e?>|spring<e?>|scroll<e?>? (ganz nach unten)|(zum ende)|(ans ende)
+  - (ganz nach unten)|(zum ende)|(ans ende) scrollen|springen|gehen
+
+next_page:
+  - geh<e?>|zeig<e?>|blätter<e?>|blaetter<e?>? zur|die? nächste|naechste seite (an|zeigen)?
+  - nächste|naechste|weitere seite|ergebnisse
+  - mehr ergebnisse
+
+open_result:
+  - öffne|oeffne|zeig<e?>|nimm|wähl<e?>|waehl<e?>|klick<e?> (auf)? das|den|die? .index. (ergebnis|treffer|link|eintrag)?
+  - ergebnis|treffer|link|eintrag nummer? .index. (öffnen|oeffnen|zeigen)?
+  - das|den? .index. ergebnis|treffer|link|eintrag? öffnen|oeffnen|anklicken
+
+back:
+  - geh<e?>? zurück|zurueck
+  - zurück|zurueck gehen
+  - vorherige seite
+
+forward:
+  - geh<e?>? vorwärts|vorwaerts
+  - vorwärts|vorwaerts gehen
+
+zoom_in:
+  - zoom<e?> rein|hinein|ran|heran
+  - rein|hinein|ran|heran zoomen
+  - reinzoomen|hineinzoomen|heranzoomen|vergrößern|vergroessern|größer|groesser
+  - mach<e?> es|das? größer|groesser
+
+zoom_out:
+  - zoom<e?> raus|heraus
+  - raus|heraus zoomen
+  - rauszoomen|herauszoomen|verkleinern|kleiner
+  - mach<e?> es|das? kleiner
+
+open_in_browser:
+  - öffne|oeffne|zeig<e?> das|es|((die|diese) seite|suche)? im|in (dem)? browser|firefox
+  - das|es|((die|diese) seite|suche)? im|in (dem)? browser|firefox öffnen|oeffnen|anzeigen|zeigen
+  - im|in (dem)? browser|firefox weitermachen
+
+close:
+  - schließ<e?>|schliess<e?> (den|das|die)? browser|fenster|suche|panel|seite
+  - (den|das|die)? browser|fenster|suche|panel schließen|schliessen|zumachen
+  - mach<e?> den|das|die? browser|fenster|suche zu

@@ -1,0 +1,47 @@
+down:
+  - scroll|page|go|move? down
+  - scroll|go|move further down
+  - (keep scrolling)|(scroll more)|more
+
+up:
+  - scroll|page|go|move? up
+  - scroll|go|move further up
+
+top:
+  - scroll|go|jump|move? to the? top|beginning|start (of the page)?
+  - top of the page
+
+bottom:
+  - scroll|go|jump|move? to the? bottom|end (of the page)?
+  - bottom of the page
+
+next_page:
+  - go to|show? the? next page (of results)?
+  - show? more results
+
+open_result:
+  - open|show|select|pick|choose|click (on)? the|result|link? .index. (result|link|one|entry)?
+  - result|link|entry number? .index.
+
+back:
+  - go|navigate? back
+  - previous page
+
+forward:
+  - go|navigate? forward
+
+zoom_in:
+  - zoom in
+  - make it|this? bigger|larger
+  - enlarge
+
+zoom_out:
+  - zoom out
+  - make it|this? smaller
+
+open_in_browser:
+  - open|show (this|it|((this|the) page|search))? in|on (the|my)? browser|firefox
+  - continue in (the|my)? browser|firefox
+
+close:
+  - close|exit|quit|hide the? browser|window|panel|search|page

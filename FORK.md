@@ -55,9 +55,18 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-17: **search view** (`skills/search/SearchOutput.kt`): results show site icon, domain, a
   2-line title and a 3-line snippet, the first 3 results with "Show more", and a "Search in browser"
   button. When DuckDuckGo refuses the app's own request (captcha), the bubble shows DuckDuckGo's real
-  lite page in an embedded panel instead (`SearchWebView.kt`): only duckduckgo.com loads inside it,
-  result links open in the user's browser, and a captcha there is for the user to solve. When
+  lite page in an embedded panel instead, and a captcha there is for the user to solve. When
   nothing is found, Dicio says so and offers the browser button. German texts for the AI handoff.
+- 2026-12-17: **hands-free search browser** (`skills/search/SearchBrowser.kt`,
+  `BrowserControlSkill.kt`, sentences `browser_control.yml` de/en). The panel is one shared WebView
+  that always sits in the newest bubble (older bubbles show a one-line note), so voice commands keep
+  page, scroll position and history. Results open inside the panel. Commands (only while the panel is
+  open): scroll down/up, top/bottom, next page, "open the third result" (also for the app's own
+  result list), back/forward, zoom in/out, "open in browser" (current page, or the search on the
+  full duckduckgo.com) and close. Successful commands stay silent and reopen the microphone, as do
+  search results, so commands can follow each other without the wake word. Dark mode follows
+  Dicio's theme (WebView algorithmic darkening, Android 13+). JavaScript and DOM storage are on
+  inside the panel, like in a normal browser. Tested on a Pixel 7 with typed commands.
 
 ## To do
 
@@ -77,7 +86,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   silence is missed. Only English phrases (no German KWS model exists).
 - Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so in
   practice the embedded panel is what shows; the native results list is untested on real results.
-  The panel follows DuckDuckGo's light theme, not Dicio's dark one.
+  Browser voice commands were tested typed, not spoken; Parakeet's spelling of "runter"/"zoom rein"
+  may need more sentence variants. The open panel survives leaving the conversation (closing the
+  app), so "scroll down" later still controls the old page until "close browser".
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist

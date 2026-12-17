@@ -304,4 +304,26 @@
     <string name="skill_search_show_more">Show %1$d more</string>
     <string name="skill_search_open_browser">Search in browser</string>
     <string name="skill_search_blocked">DuckDuckGo is blocking searches from the app right now. Searching in the browser still works.</string>
+    <string name="skill_name_browser_control">Search browser control</string>
+    <string name="skill_sentence_example_browser_control">Scroll down</string>
+    <string name="skill_browser_note_moved">The browser moved to the newest message below</string>
+    <string name="skill_browser_note_closed">Browser closed</string>
+    <string name="skill_browser_scrolled_down">Scrolled down</string>
+    <string name="skill_browser_scrolled_up">Scrolled up</string>
+    <string name="skill_browser_top">Top of the page</string>
+    <string name="skill_browser_bottom">Bottom of the page</string>
+    <string name="skill_browser_next_page">Next page</string>
+    <string name="skill_browser_no_next_page">There is no next page here</string>
+    <string name="skill_browser_opening_result">Opening result %1$d</string>
+    <string name="skill_browser_no_result">There is no result %1$d here</string>
+    <string name="skill_browser_back">Back</string>
+    <string name="skill_browser_no_back">Can\'t go back any further</string>
+    <string name="skill_browser_forward">Forward</string>
+    <string name="skill_browser_no_forward">Can\'t go forward</string>
+    <string name="skill_browser_zoom_in">Zoomed in</string>
+    <string name="skill_browser_zoom_out">Zoomed out</string>
+    <string name="skill_browser_no_zoom">Can\'t zoom any further</string>
+    <string name="skill_browser_opened_in_browser">Opening in the browser</string>
+    <string name="skill_browser_closed">Browser closed</string>
+    <string name="skill_browser_failed">That didn\'t work</string>
 </resources>
