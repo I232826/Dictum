@@ -122,13 +122,34 @@ sealed interface SearchOutput : SkillOutput {
             MessageWithBrowserButton(ctx, getSpeechOutput(ctx), query)
     }
 
-    data class RecaptchaRequested(private val query: String) : SearchOutput {
+    /** DuckDuckGo refused the app's request: show its real page in an embedded panel instead. */
+    data class RecaptchaRequested(
+        private val query: String,
+        private val locale: String?,
+    ) : SearchOutput {
         override fun getSpeechOutput(ctx: SkillContext): String =
-            ctx.getString(R.string.skill_search_blocked)
+            ctx.getString(R.string.skill_search_here_is_what_i_found)
 
         @Composable
-        override fun GraphicalOutput(ctx: SkillContext) =
-            MessageWithBrowserButton(ctx, getSpeechOutput(ctx), query)
+        override fun GraphicalOutput(ctx: SkillContext) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = ctx.getString(R.string.skill_search_results_for, query),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                DuckDuckGoWebPanel(query, locale)
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    Spacer(Modifier.weight(1f))
+                    SearchInBrowserButton(ctx, query)
+                }
+            }
+        }
     }
 
 

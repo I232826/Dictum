@@ -54,8 +54,10 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   model's unigram vocabulary; it reproduces the model's reference keywords exactly. Tested on a Pixel 7.
 - 2026-12-17: **search view** (`skills/search/SearchOutput.kt`): results show site icon, domain, a
   2-line title and a 3-line snippet, the first 3 results with "Show more", and a "Search in browser"
-  button. When DuckDuckGo blocks the app with a captcha or finds nothing, Dicio says so briefly and
-  offers the same button instead of a dead end. German texts for the AI handoff.
+  button. When DuckDuckGo refuses the app's own request (captcha), the bubble shows DuckDuckGo's real
+  lite page in an embedded panel instead (`SearchWebView.kt`): only duckduckgo.com loads inside it,
+  result links open in the user's browser, and a captcha there is for the user to solve. When
+  nothing is found, Dicio says so and offers the browser button. German texts for the AI handoff.
 
 ## To do
 
@@ -73,8 +75,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - Wake word: no sensitivity setting yet (sherpa defaults, score 1.5 / threshold 0.25). False wake-ups
   over a whole day are untested. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
-- Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so the
-  new results list is untested on a real result page. An offline or more reliable source is needed.
+- Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so in
+  practice the embedded panel is what shows; the native results list is untested on real results.
+  The panel follows DuckDuckGo's light theme, not Dicio's dark one.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist

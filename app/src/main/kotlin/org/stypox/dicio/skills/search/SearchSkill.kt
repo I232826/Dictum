@@ -40,12 +40,13 @@ private val DUCK_DUCK_GO_SUPPORTED_LOCALES = listOf(
 
 internal fun searchOnDuckDuckGo(
     ctx: SkillContext,
-    query: String?,
+    rawQuery: String?,
     askAgainIfNoResult: Boolean,
 ): SearchOutput {
-    if (query.isNullOrBlank()) {
+    if (rawQuery.isNullOrBlank()) {
         return SearchOutput.NoSearchTerm
     }
+    val query = rawQuery.trim() // fork: the sentence capture can include surrounding spaces
 
     // find the locale supported by DuckDuckGo that matches the user locale the most
     val locale = LocaleUtils.resolveValueForSupportedLocale(
@@ -71,7 +72,7 @@ internal fun searchOnDuckDuckGo(
 
     // Sometimes DuckDuckGo replies with a recaptcha request, and no results are provided then
     if (html.contains("anomaly-modal__title")) {
-        return SearchOutput.RecaptchaRequested(query)
+        return SearchOutput.RecaptchaRequested(query, locale)
     }
 
     val document: Document = Jsoup.parse(html)
