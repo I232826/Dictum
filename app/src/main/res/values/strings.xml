@@ -353,4 +353,6 @@
     <string name="about_credit_onnxruntime_summary">Used by sherpa-onnx, Microsoft, MIT</string>
     <string name="about_credit_onnxruntime_details">ONNX Runtime by Microsoft is part of sherpa-onnx and bundled with the app under the MIT licence:</string>
     <string name="skill_calculator_division_by_zero">You can\'t divide by zero</string>
+    <string name="skill_timer_clock_paused">Paused in the Clock app</string>
+    <string name="skill_timer_clock_reset">Stopped</string>
 </resources>

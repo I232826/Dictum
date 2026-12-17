@@ -85,6 +85,16 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   the bubble showed only "25 =". Division words are now split off before numbers are parsed, so it
   shows "200 ÷ 8 = 25" (also chained: "100 ÷ 2 ÷ 10 = 5"). Dividing by zero says "Durch null kann man
   nicht teilen" instead of crashing.
+- 2026-12-17: **timer bubble follows the Clock app** (`skills/timer/ClockTimerState.kt`,
+  `ClockTimerOutput.kt`). With notification access, the bubble reads AOSP Clock's timer
+  notification about once a second: the end time comes from the countdown in its layout (rebuilt
+  with `RemoteViews.apply`), pause and "several timers" from the action icons (language-neutral).
+  Pause ("In der Uhr-App pausiert"), resume, "+1 min", ringing and reset/delete ("Gestoppt") now
+  show in the bubble, and "Endet um" moves along. A bubble only follows a timer whose end time
+  matches its own (or is whole minutes later). Reads happen only while Dicio is in front, because
+  the Clock hides its notifications while it is open, and "gone" needs 4 s in a row; a wrong
+  "Gestoppt" corrects itself within 30 s. Tested on a Pixel 7 (GrapheneOS, AOSP Clock): pause,
+  resume, +1 min, delete, ringing.
 - 2026-12-17: fix: a skill that throws while scoring is skipped (logged as "failed to score") instead
   of failing the whole answer (`eval/SkillRanker.kt`). Found via the German number parser (PR #18),
   which divides by zero on "… durch null" while the timer skill looks for a duration; the English
@@ -97,9 +107,11 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
   Not tested: the TTS voice switching languages (needs Android TTS as speech output).
 - A setting to choose the extra languages, instead of always using the system language list.
-- Timers: the bubble counts down on its own and ignores changes made in the Clock app (pause,
-  +1 min); it can end a few seconds before the Clock rings. The voice stop only knows AOSP Clock's
-  notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`); Google Clock and others are untested.
+- Timers: the bubble only follows AOSP Clock and needs notification access; otherwise (and with
+  Google Clock) it counts down on its own as before. With several timers running, the notification
+  shows only the one that ends first, so a bubble follows its timer only while that is the one:
+  pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
+  notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
 - Wake word: no sensitivity setting yet (sherpa defaults, score 1.5 / threshold 0.25). False wake-ups
   over a whole day are untested. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
