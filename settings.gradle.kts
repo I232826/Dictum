@@ -65,7 +65,9 @@ fun findInVersionCatalog(versionIdentifier: String): String {
 val includeGitRepos: List<IncludeGitRepo> = listOf(
     IncludeGitRepo(
         name = "dicio-numbers",
-        uri = "https://github.com/Stypox/dicio-numbers",
+        // fork: German support from the open upstream PR https://github.com/Stypox/dicio-numbers/pull/18
+        // (based on upstream 4140dfd). Switch back to Stypox/dicio-numbers once it is merged.
+        uri = "https://github.com/yannikism/dicio-numbers",
         projectPath = ":numbers",
         commit = findInVersionCatalog("dicioNumbers"),
     ),

@@ -32,6 +32,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   with the app language winning ties. The answer, number/time formatting, follow-up questions and
   the TTS voice then use the language that matched (`di/LanguageSkillContext.kt`,
   `eval/LocalizedSkill.kt`). Tested on a phone set to German + English (UK).
+- 2026-12-17: **German numbers**. dicio-numbers upstream only knows English and Italian, so Dicio's
+  German calculator (and other German number parsing) was switched off. The build now uses the open
+  upstream PR [Stypox/dicio-numbers#18](https://github.com/Stypox/dicio-numbers/pull/18) (German
+  parser and formatter, GPL-3.0), pinned to commit `2a5111e` of `yannikism/dicio-numbers`
+  (`settings.gradle.kts`, `gradle/libs.versions.toml`). Reviewed before pinning: no network, file or
+  process access. Its 47 German tests pass. Switch back to upstream once the PR is merged.
 
 ## To do
 
@@ -41,8 +47,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
   Not tested: the TTS voice switching languages (needs Android TTS as speech output).
 - A setting to choose the extra languages, instead of always using the system language list.
-- German calculator does not match "berechne 3 plus 4" or "was ist 3 mal 4". Probably upstream; check
-  on an unmodified build.
+- Calculator: "zweihundert geteilt durch acht" gives the right result (25) but shows only "25 =",
+  because the German parser reads "... durch acht" as one fraction.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist
@@ -50,7 +56,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | Component | License | What it means here |
 |---|---|---|
 | Dicio app code | GPL-3.0 | Fork must stay GPL-3.0. Anyone who gets an APK must be able to get the full source. Mark changes (this file). |
-| dicio-numbers, dicio-sentences-compiler (fetched by git at build time) | GPL-3.0 | Same as above. |
+| dicio-numbers, dicio-sentences-compiler (fetched by git at build time) | GPL-3.0 | Same as above. dicio-numbers comes from `yannikism/dicio-numbers` (upstream PR #18), also GPL-3.0. |
 | Vosk small models (en-us, de; downloaded at runtime) | Apache-2.0 | Fine. Some other Vosk models are LGPL or CC-BY-NC-SA: check before adding a language. |
 | sherpa-onnx (AAR, fetched at build time, bundled in the APK) | Apache-2.0 | Fine. Its onnxruntime is MIT. |
 | Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine, but **credit required**: name Moondream and NVIDIA and link the licence (for example on the About screen). |
