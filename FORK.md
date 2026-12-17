@@ -20,10 +20,18 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-17: fix (also affects upstream): typed input submitted twice on a hardware Enter key
   (KeyDown + KeyUp), which raced two evaluations and crashed with a NullPointerException.
   Now submits on KeyDown only (`ui/nav/AppBar.kt`). Worth sending upstream.
+- 2026-12-17: new speech input **Parakeet Ultra** (`io/input/parakeet/ParakeetInputDevice.kt`), the
+  default instead of Vosk. sherpa-onnx runs Moondream's Parakeet Ultra (int8, 25 languages, language
+  detected automatically); Silero VAD ends the utterance after 0.6 s of silence. The ~670 MB model
+  is downloaded once from sherpa-onnx's Hugging Face mirror, pinned to a revision and checked
+  against SHA-256. The sherpa-onnx AAR is fetched by `app/build.gradle.kts` (SHA-256 pinned) and
+  not committed.
 
 ## To do
 
 - German (and other) translations of the AI-handoff texts; they are English only for now.
+- Credit Parakeet Ultra / NVIDIA (CC-BY-4.0) and Silero VAD (MIT) on the About screen.
+- Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist
 
@@ -32,6 +40,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | Dicio app code | GPL-3.0 | Fork must stay GPL-3.0. Anyone who gets an APK must be able to get the full source. Mark changes (this file). |
 | dicio-numbers, dicio-sentences-compiler (fetched by git at build time) | GPL-3.0 | Same as above. |
 | Vosk small models (en-us, de; downloaded at runtime) | Apache-2.0 | Fine. Some other Vosk models are LGPL or CC-BY-NC-SA: check before adding a language. |
+| sherpa-onnx (AAR, fetched at build time, bundled in the APK) | Apache-2.0 | Fine. Its onnxruntime is MIT. |
+| Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine, but **credit required**: name Moondream and NVIDIA and link the licence (for example on the About screen). |
+| Silero VAD model (`assets/sherpa/silero_vad.onnx`, bundled) | MIT | Fine. Keep the copyright notice in the app's licences. |
 | openWakeWord code | Apache-2.0 | Fine. |
 | openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
 | openWakeWord `melspectrogram` / `embedding_model` `.tflite` (downloaded at runtime) | Not stated clearly | Fine for personal use. Check before any commercial distribution. |

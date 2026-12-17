@@ -1,4 +1,6 @@
 import org.eclipse.jgit.api.Git
+import java.net.URI
+import java.security.MessageDigest
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.stypox.dicio.unicodeCldrPlugin.UnicodeCldrLanguagesTask
 
@@ -133,7 +135,35 @@ tasks.withType(UnicodeCldrLanguagesTask::class) {
     unicodeCldrGitCommit = libs.versions.unicodeCldrGitCommit
 }
 
+
+// fork: sherpa-onnx Android AAR (Apache-2.0) for Parakeet speech recognition. Not committed (58 MB):
+// fetched from the official GitHub release on first configure and checked against its SHA-256.
+val sherpaOnnxVersion = "2.0.4"
+val sherpaOnnxSha256 = "1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc"
+val sherpaOnnxAar = file("libs/sherpa-onnx-$sherpaOnnxVersion.aar")
+fun sha256Of(f: File): String = MessageDigest.getInstance("SHA-256").let { md ->
+    f.inputStream().use { input ->
+        val buf = ByteArray(1 shl 16)
+        while (true) { val n = input.read(buf); if (n < 0) break; md.update(buf, 0, n) }
+    }
+    md.digest().joinToString("") { "%02x".format(it) }
+}
+if (!sherpaOnnxAar.exists()) {
+    sherpaOnnxAar.parentFile.mkdirs()
+    val part = File(sherpaOnnxAar.path + ".part")
+    val url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaOnnxVersion/sherpa-onnx-$sherpaOnnxVersion.aar"
+    logger.lifecycle("Downloading $url")
+    URI(url).toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
+    val actual = sha256Of(part)
+    if (actual != sherpaOnnxSha256) {
+        part.delete()
+        throw GradleException("sherpa-onnx AAR SHA-256 mismatch: expected $sherpaOnnxSha256, got $actual")
+    }
+    part.renameTo(sherpaOnnxAar)
+}
+
 dependencies {
+    implementation(files(sherpaOnnxAar)) // fork
     // Desugaring
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
