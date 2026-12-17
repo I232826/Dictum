@@ -111,7 +111,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-17: **wake phrase sensitivity and new default phrase** (`io/wake/sherpa/SherpaKwsDevice.kt`,
   setting "Wake phrase sensitivity", `wake_sensitivity` in `user_settings.proto`). Slider 1 to 10:
   keyword score `1.0 + 0.1 × s`, threshold `0.40 − 0.03 × s`, so 5 equals the sherpa-onnx defaults
-  (1.5 / 0.25). The default is 6 (1.6 / 0.22), a bit easier than before. The default phrase is now
+  (1.5 / 0.25). The default is 7 (1.7 / 0.19), easier than before. The default phrase is now
   "Hey Computer": "Dicio" is no English word and the English-only GigaSpeech model heard it poorly,
   while "computer" is one of its most frequent words. Phrases saved in the setting stay as they are.
   The wake-method summary, setup text and notification (en/de) no longer promise "Hey Dicio".
@@ -128,7 +128,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   shows only the one that ends first, so a bubble follows its timer only while that is the one:
   pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
-- Wake word: false wake-ups over a whole day are untested, also at the new default sensitivity 6. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
+- Wake word: false wake-ups over a whole day are untested, also at the new default sensitivity 7. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
 - Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so in
   practice the embedded panel is what shows; the native results list is untested on real results.

@@ -177,8 +177,8 @@ class SherpaKwsDevice(
         private const val FRAME_SIZE = 1600 // 100 ms
         const val MIN_SENSITIVITY = 1
         const val MAX_SENSITIVITY = 10
-        // 5 is the sherpa-onnx default (score 1.5, threshold 0.25); 6 reacts a bit more easily
-        const val DEFAULT_SENSITIVITY = 6
+        // 5 is the sherpa-onnx default (score 1.5, threshold 0.25); 7 reacts more easily
+        const val DEFAULT_SENSITIVITY = 7
 
         /** boost given to the keyword's tokens while decoding: higher finds it more easily */
         private fun keywordsScore(sensitivity: Int) = 1.0f + 0.1f * sensitivity
