@@ -46,6 +46,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   (needs notification access, because AOSP Clock ignores `DISMISS_TIMER`). Without access it sends
   `DISMISS_TIMER` and opens the timer list. If no Clock app is installed, Dicio's own timers are used.
   More German stop phrases ("mach den Timer aus", "Timer stoppen", ...).
+- 2026-12-17: **wake word via sherpa-onnx keyword spotting** (`io/wake/sherpa/`), the new default
+  instead of openWakeWord's "Hey Dicio". Any English phrase works without training (setting "Wake
+  phrase", default "Hey Computer", several phrases separated by commas). The 6 MB GigaSpeech KWS model
+  is bundled in `assets/sherpa/kws` (see its README; the `-mobile` archive crashes, sherpa-onnx#4443).
+  sherpa-onnx needs keywords as SentencePiece pieces, so `UnigramTokenizer` segments phrases with the
+  model's unigram vocabulary; it reproduces the model's reference keywords exactly. Tested on a Pixel 7.
 
 ## To do
 
@@ -60,6 +66,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - Timers: the bubble counts down on its own and ignores changes made in the Clock app (pause,
   +1 min); it can end a few seconds before the Clock rings. The voice stop only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`); Google Clock and others are untested.
+- Wake word: no sensitivity setting yet (sherpa defaults, score 1.5 / threshold 0.25). False wake-ups
+  over a whole day are untested. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
+  silence is missed. Only English phrases (no German KWS model exists).
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist
@@ -72,6 +81,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | sherpa-onnx (AAR, fetched at build time, bundled in the APK) | Apache-2.0 | Fine. Its onnxruntime is MIT. |
 | Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine, but **credit required**: name Moondream and NVIDIA and link the licence (for example on the About screen). |
 | Silero VAD model (`assets/sherpa/silero_vad.onnx`, bundled) | MIT | Fine. Keep the copyright notice in the app's licences. |
+| sherpa-onnx KWS model, GigaSpeech 3.3M (`assets/sherpa/kws`, bundled) | Apache-2.0 | Fine. Default wake word, so the "Hey Dicio" model is no longer needed. |
 | openWakeWord code | Apache-2.0 | Fine. |
 | openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
 | openWakeWord `melspectrogram` / `embedding_model` `.tflite` (downloaded at runtime) | Not stated clearly | Fine for personal use. Check before any commercial distribution. |
@@ -82,7 +92,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 
 1. Pick a final name, application ID and launcher icon.
 2. Publish the source (for example a public GitHub fork) and link it from the app's about screen.
-3. Replace or re-check the wake-word model as described above.
+3. If openWakeWord stays selectable, re-check its models as described above (the default wake word
+   is now the Apache-2.0 sherpa-onnx one).
 
 ## Building
 

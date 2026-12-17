@@ -280,4 +280,9 @@
     <string name="skill_timer_clock_ends_at">Endet um %1$s</string>
     <string name="skill_timer_clock_shown">Hier sind deine Timer in der Uhr-App</string>
     <string name="skill_timer_clock_stopped">Hier sind deine Timer in der Uhr-App, dort kannst du sie stoppen</string>
+    <!-- fork: sherpa-onnx wake word -->
+    <string name="pref_wake_method_sherpa_kws">Keyword-Erkennung (offline, beliebige englische Phrase)</string>
+    <string name="pref_wake_phrase">Aktivierungsphrase</string>
+    <string name="pref_wake_phrase_summary">Englische Wörter; mehrere Phrasen mit Kommas trennen</string>
+    <string name="pref_wake_phrase_summary_default">Englische Wörter; mehrere Phrasen mit Kommas trennen. Jetzt: \"%1$s\"</string>
 </resources>

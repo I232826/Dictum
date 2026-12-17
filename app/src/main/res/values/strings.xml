@@ -294,4 +294,9 @@
     <string name="skill_timer_clock_ends_at">Ends at %1$s</string>
     <string name="skill_timer_clock_shown">Here are your timers in the Clock app</string>
     <string name="skill_timer_clock_stopped">Here are your timers in the Clock app, tap stop there</string>
+    <!-- fork: sherpa-onnx wake word -->
+    <string name="pref_wake_method_sherpa_kws">Keyword spotting (offline, any English phrase)</string>
+    <string name="pref_wake_phrase">Wake phrase</string>
+    <string name="pref_wake_phrase_summary">English words; separate several phrases with commas</string>
+    <string name="pref_wake_phrase_summary_default">English words; separate several phrases with commas. Now: \"%1$s\"</string>
 </resources>

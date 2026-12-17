@@ -3,6 +3,7 @@ package org.stypox.dicio.settings
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.BreakfastDining
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Cloud
@@ -33,6 +34,7 @@ import org.stypox.dicio.settings.datastore.WakeDevice
 import org.stypox.dicio.settings.ui.BooleanSetting
 import org.stypox.dicio.settings.ui.IntSetting
 import org.stypox.dicio.settings.ui.ListSetting
+import org.stypox.dicio.settings.ui.StringSetting
 
 
 @Composable
@@ -141,6 +143,10 @@ fun wakeDevice() = ListSetting(
     description = stringResource(R.string.pref_wake_method_summary),
     possibleValues = listOf(
         ListSetting.Value(
+            value = WakeDevice.WAKE_DEVICE_SHERPA_KWS,
+            name = stringResource(R.string.pref_wake_method_sherpa_kws),
+        ),
+        ListSetting.Value(
             value = WakeDevice.WAKE_DEVICE_OWW,
             name = stringResource(R.string.pref_wake_method_openwakeword),
         ),
@@ -221,5 +227,17 @@ fun sttPlaySound() = ListSetting(
             value = SttPlaySound.STT_PLAY_SOUND_NONE,
             name = stringResource(R.string.pref_stt_play_sound_none),
         ),
+    ),
+)
+
+/** Fork: phrases for the sherpa-onnx keyword spotter. */
+@Composable
+fun wakePhrase() = StringSetting(
+    title = stringResource(R.string.pref_wake_phrase),
+    icon = Icons.Default.RecordVoiceOver,
+    description = stringResource(R.string.pref_wake_phrase_summary),
+    descriptionWhenEmpty = stringResource(
+        R.string.pref_wake_phrase_summary_default,
+        org.stypox.dicio.io.wake.sherpa.SherpaKwsDevice.DEFAULT_PHRASE,
     ),
 )

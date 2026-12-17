@@ -20,10 +20,12 @@ import okhttp3.OkHttpClient
 import org.stypox.dicio.io.wake.WakeDevice
 import org.stypox.dicio.io.wake.WakeState
 import org.stypox.dicio.io.wake.oww.OpenWakeWordDevice
+import org.stypox.dicio.io.wake.sherpa.SherpaKwsDevice
 import org.stypox.dicio.settings.datastore.UserSettings
 import org.stypox.dicio.settings.datastore.WakeDevice.UNRECOGNIZED
 import org.stypox.dicio.settings.datastore.WakeDevice.WAKE_DEVICE_NOTHING
 import org.stypox.dicio.settings.datastore.WakeDevice.WAKE_DEVICE_OWW
+import org.stypox.dicio.settings.datastore.WakeDevice.WAKE_DEVICE_SHERPA_KWS
 import org.stypox.dicio.settings.datastore.WakeDevice.WAKE_DEVICE_UNSET
 import org.stypox.dicio.util.distinctUntilChangedBlockingFirst
 import javax.inject.Singleton
@@ -70,6 +72,9 @@ interface WakeDeviceWrapper {
 
 typealias DataStoreWakeDevice = org.stypox.dicio.settings.datastore.WakeDevice
 
+/** Fork: the wake phrase is part of the setting, so changing it rebuilds the device. */
+data class WakeSetting(val device: DataStoreWakeDevice, val phrase: String)
+
 class WakeDeviceWrapperImpl(
     @param:ApplicationContext private val appContext: Context,
     dataStore: DataStore<UserSettings>,
@@ -77,7 +82,7 @@ class WakeDeviceWrapperImpl(
 ) : WakeDeviceWrapper {
     private val scope = CoroutineScope(Dispatchers.Default)
 
-    private var currentSetting: DataStoreWakeDevice
+    private var currentSetting: WakeSetting
     private var lastFrameHadWrongSize = false
 
     // null means that the user has not enabled any STT input device
@@ -91,7 +96,7 @@ class WakeDeviceWrapperImpl(
         // Run blocking, because the data store is always available right away since LocaleManager
         // also initializes in a blocking way from the same data store.
         val (firstWakeDeviceSetting, nextWakeDeviceFlow) = dataStore.data
-            .map { it.wakeDevice }
+            .map { WakeSetting(it.wakeDevice, it.wakePhrase) }
             .distinctUntilChangedBlockingFirst()
 
         currentSetting = firstWakeDeviceSetting
@@ -116,7 +121,7 @@ class WakeDeviceWrapperImpl(
         }
     }
 
-    private fun changeWakeDeviceTo(setting: DataStoreWakeDevice) {
+    private fun changeWakeDeviceTo(setting: WakeSetting) {
         Log.d(TAG, "changeWakeDeviceTo($setting) called")
         currentSetting = setting
         val newWakeDevice = buildInputDevice(setting)
@@ -127,10 +132,11 @@ class WakeDeviceWrapperImpl(
         }
     }
 
-    private fun buildInputDevice(setting: DataStoreWakeDevice): WakeDevice? {
-        return when (setting) {
+    private fun buildInputDevice(setting: WakeSetting): WakeDevice? {
+        return when (setting.device) {
             UNRECOGNIZED,
-            WAKE_DEVICE_UNSET,
+            WAKE_DEVICE_UNSET, // fork default
+            WAKE_DEVICE_SHERPA_KWS -> SherpaKwsDevice(appContext, setting.phrase)
             WAKE_DEVICE_OWW -> OpenWakeWordDevice(appContext, okHttpClient)
             WAKE_DEVICE_NOTHING -> null
         }

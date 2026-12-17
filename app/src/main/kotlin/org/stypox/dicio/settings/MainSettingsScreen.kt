@@ -135,7 +135,7 @@ private fun MainSettingsScreen(
         }
         val wakeDevice = when (val device = settings.wakeDevice) {
             WakeDevice.UNRECOGNIZED,
-            WakeDevice.WAKE_DEVICE_UNSET -> WakeDevice.WAKE_DEVICE_OWW
+            WakeDevice.WAKE_DEVICE_UNSET -> WakeDevice.WAKE_DEVICE_SHERPA_KWS // fork default
             else -> device
         }
         item {
@@ -143,6 +143,11 @@ private fun MainSettingsScreen(
                 wakeDevice,
                 viewModel::setWakeDevice,
             )
+        }
+        if (wakeDevice == WakeDevice.WAKE_DEVICE_SHERPA_KWS) {
+            item {
+                wakePhrase().Render(settings.wakePhrase, viewModel::setWakePhrase)
+            }
         }
         if (wakeDevice == WakeDevice.WAKE_DEVICE_OWW) {
             /* OpenWakeWord-specific settings */
