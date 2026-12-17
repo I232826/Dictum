@@ -331,4 +331,25 @@
     <string name="skill_browser_pressed">Pressed “%1$s”</string>
     <string name="skill_browser_can_press">I can press: %1$s</string>
     <string name="skill_browser_nothing_to_press">I don\'t see anything to press here</string>
+    <string name="about_credits_header">Credits and licences</string>
+    <string name="about_credit_open_link">Website</string>
+    <string name="about_credit_close">Close</string>
+    <string name="about_credit_fork_title">Modified version of Dicio</string>
+    <string name="about_credit_fork_summary">Based on Dicio by Stypox and contributors, GPLv3</string>
+    <string name="about_credit_fork_details">This app is a modified version of Dicio by Stypox and contributors, licensed under the GNU General Public License v3. It changes and adds: offline speech recognition with Parakeet, a wake word via sherpa-onnx keyword spotting, timers handed to the Clock app, handing questions over to an AI assistant app, a redesigned search view and an embedded search browser that can be used by voice. Every change is listed in FORK.md in the source code.</string>
+    <string name="about_credit_parakeet_title">Parakeet Ultra speech recognition</string>
+    <string name="about_credit_parakeet_summary">Moondream, based on NVIDIA parakeet-tdt-0.6b-v3, CC BY 4.0</string>
+    <string name="about_credit_parakeet_details">Speech recognition uses the model \"Parakeet Ultra\" by Moondream, which is based on parakeet-tdt-0.6b-v3 by NVIDIA. It is licensed under Creative Commons Attribution 4.0 (CC BY 4.0). The copy downloaded by this app was converted to ONNX and quantized to int8 by the sherpa-onnx project (huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8) and is used as is. The model comes without any warranty. The button opens the licence.</string>
+    <string name="about_credit_silero_title">Silero VAD</string>
+    <string name="about_credit_silero_summary">Detects the end of speech, Silero Team, MIT</string>
+    <string name="about_credit_silero_details">Silero VAD by the Silero Team tells when you stopped speaking. It is bundled with the app under the MIT licence:</string>
+    <string name="about_credit_kws_title">Wake word model</string>
+    <string name="about_credit_kws_summary">sherpa-onnx KWS Zipformer (GigaSpeech), k2-fsa, Apache-2.0</string>
+    <string name="about_credit_kws_details">The wake word is detected with the keyword spotting model sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01 by the k2-fsa / icefall team, trained on GigaSpeech. It is bundled with the app; the files were renamed and the tokenizer vocabulary was extracted into a text file. Licensed under the Apache License 2.0:</string>
+    <string name="about_credit_sherpa_title">sherpa-onnx</string>
+    <string name="about_credit_sherpa_summary">Runs speech recognition and the wake word, k2-fsa, Apache-2.0</string>
+    <string name="about_credit_sherpa_details">sherpa-onnx by the k2-fsa project runs Parakeet, Silero VAD and the wake word model. It is bundled with the app under the Apache License 2.0:</string>
+    <string name="about_credit_onnxruntime_title">ONNX Runtime</string>
+    <string name="about_credit_onnxruntime_summary">Used by sherpa-onnx, Microsoft, MIT</string>
+    <string name="about_credit_onnxruntime_details">ONNX Runtime by Microsoft is part of sherpa-onnx and bundled with the app under the MIT licence:</string>
 </resources>

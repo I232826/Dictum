@@ -159,6 +159,8 @@ fun AboutScreen(
                     link = R.string.about_privacy_link
                 )
             }
+
+            aboutCredits() // fork
         }
     }
 }

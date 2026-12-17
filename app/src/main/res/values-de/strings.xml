@@ -323,4 +323,25 @@
     <string name="skill_browser_pressed">„%1$s“ gedrückt</string>
     <string name="skill_browser_can_press">Ich kann drücken: %1$s</string>
     <string name="skill_browser_nothing_to_press">Ich sehe hier nichts zum Drücken</string>
+    <string name="about_credits_header">Danksagungen und Lizenzen</string>
+    <string name="about_credit_open_link">Webseite</string>
+    <string name="about_credit_close">Schließen</string>
+    <string name="about_credit_fork_title">Veränderte Version von Dicio</string>
+    <string name="about_credit_fork_summary">Basiert auf Dicio von Stypox und Mitwirkenden, GPLv3</string>
+    <string name="about_credit_fork_details">Diese App ist eine veränderte Version von Dicio von Stypox und Mitwirkenden, lizenziert unter der GNU General Public License v3. Sie ändert und ergänzt: Offline-Spracherkennung mit Parakeet, ein Aktivierungswort über sherpa-onnx-Schlüsselworterkennung, Timer über die Uhr-App, Übergabe von Fragen an eine KI-Assistenten-App, eine neu gestaltete Suche und einen eingebetteten Suchbrowser, der sich per Sprache bedienen lässt. Jede Änderung steht in FORK.md im Quellcode.</string>
+    <string name="about_credit_parakeet_title">Spracherkennung Parakeet Ultra</string>
+    <string name="about_credit_parakeet_summary">Moondream, basiert auf NVIDIA parakeet-tdt-0.6b-v3, CC BY 4.0</string>
+    <string name="about_credit_parakeet_details">Die Spracherkennung nutzt das Modell „Parakeet Ultra“ von Moondream, das auf parakeet-tdt-0.6b-v3 von NVIDIA basiert. Es steht unter der Lizenz Creative Commons Namensnennung 4.0 (CC BY 4.0). Die von der App heruntergeladene Kopie wurde vom sherpa-onnx-Projekt nach ONNX umgewandelt und auf int8 quantisiert (huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8) und wird unverändert verwendet. Das Modell kommt ohne jede Gewährleistung. Der Knopf öffnet die Lizenz.</string>
+    <string name="about_credit_silero_title">Silero VAD</string>
+    <string name="about_credit_silero_summary">Erkennt das Ende des Sprechens, Silero Team, MIT</string>
+    <string name="about_credit_silero_details">Silero VAD vom Silero Team erkennt, wann du aufgehört hast zu sprechen. Es ist in der App enthalten, unter der MIT-Lizenz:</string>
+    <string name="about_credit_kws_title">Modell für das Aktivierungswort</string>
+    <string name="about_credit_kws_summary">sherpa-onnx KWS Zipformer (GigaSpeech), k2-fsa, Apache-2.0</string>
+    <string name="about_credit_kws_details">Das Aktivierungswort wird mit dem Schlüsselwort-Modell sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01 vom k2-fsa-/icefall-Team erkannt, trainiert auf GigaSpeech. Es ist in der App enthalten; die Dateien wurden umbenannt und das Tokenizer-Vokabular in eine Textdatei ausgelesen. Lizenziert unter der Apache License 2.0:</string>
+    <string name="about_credit_sherpa_title">sherpa-onnx</string>
+    <string name="about_credit_sherpa_summary">Führt Spracherkennung und Aktivierungswort aus, k2-fsa, Apache-2.0</string>
+    <string name="about_credit_sherpa_details">sherpa-onnx vom k2-fsa-Projekt führt Parakeet, Silero VAD und das Modell für das Aktivierungswort aus. Es ist in der App enthalten, unter der Apache License 2.0:</string>
+    <string name="about_credit_onnxruntime_title">ONNX Runtime</string>
+    <string name="about_credit_onnxruntime_summary">Von sherpa-onnx genutzt, Microsoft, MIT</string>
+    <string name="about_credit_onnxruntime_details">ONNX Runtime von Microsoft ist Teil von sherpa-onnx und in der App enthalten, unter der MIT-Lizenz:</string>
 </resources>

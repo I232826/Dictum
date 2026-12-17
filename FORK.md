@@ -75,11 +75,15 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   enough). "klick" alone lists what can be pressed. A visible button wins over "open the second
   result". Tested on a Pixel 7: cookie banner (Ablehnen), Wikipedia donation banner (Schließen) and
   a test popup with buttons 1–5.
+- 2026-12-17: **credits and licences on the About screen** (`ui/about/AboutCredits.kt`): a note that
+  this is a modified version of Dicio (GPL-3.0), and entries for Parakeet Ultra (Moondream / NVIDIA,
+  CC BY 4.0, with the licence link and a note on the ONNX int8 conversion), Silero VAD (MIT), the KWS
+  model and sherpa-onnx (Apache-2.0) and ONNX Runtime (MIT). Tapping one shows the details and the
+  full licence text, shipped in `assets/licenses/`.
 
 ## To do
 
 - Translations of the AI-handoff texts other than English and German.
-- Credit Parakeet Ultra / NVIDIA (CC-BY-4.0) and Silero VAD (MIT) on the About screen.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
   Not tested: the TTS voice switching languages (needs Android TTS as speech output).
@@ -111,8 +115,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | dicio-numbers, dicio-sentences-compiler (fetched by git at build time) | GPL-3.0 | Same as above. dicio-numbers comes from `yannikism/dicio-numbers` (upstream PR #18), also GPL-3.0. |
 | Vosk small models (en-us, de; downloaded at runtime) | Apache-2.0 | Fine. Some other Vosk models are LGPL or CC-BY-NC-SA: check before adding a language. |
 | sherpa-onnx (AAR, fetched at build time, bundled in the APK) | Apache-2.0 | Fine. Its onnxruntime is MIT. |
-| Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine, but **credit required**: name Moondream and NVIDIA and link the licence (for example on the About screen). |
-| Silero VAD model (`assets/sherpa/silero_vad.onnx`, bundled) | MIT | Fine. Keep the copyright notice in the app's licences. |
+| Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine. Credit required: done on the About screen (creators, licence link, note on changes). |
+| Silero VAD model (`assets/sherpa/silero_vad.onnx`, bundled) | MIT | Fine. Copyright notice and licence shown on the About screen. |
 | sherpa-onnx KWS model, GigaSpeech 3.3M (`assets/sherpa/kws`, bundled) | Apache-2.0 | Fine. Default wake word ("Hey Dicio" as a typed phrase), so the openWakeWord "Hey Dicio" model is no longer needed. |
 | openWakeWord code | Apache-2.0 | Fine. |
 | openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
