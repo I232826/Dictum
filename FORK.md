@@ -38,6 +38,14 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   parser and formatter, GPL-3.0), pinned to commit `2a5111e` of `yannikism/dicio-numbers`
   (`settings.gradle.kts`, `gradle/libs.versions.toml`). Reviewed before pinning: no network, file or
   process access. Its 47 German tests pass. Switch back to upstream once the PR is merged.
+- 2026-12-17: **timers in the Clock app** (`skills/timer/ClockTimers.kt`, `ClockTimerOutput.kt`). Timers
+  are set with `AlarmClock.ACTION_SET_TIMER`, so the Clock app rings, shows the notification and lets
+  you pause, add time, edit and stop them, even when Dicio is closed. Dicio shows a new bubble
+  (progress ring, live countdown, end time, "Open in Clock"). "Show my timers" opens the Clock's
+  timer list. "Stop the timer" presses the Stop button of the Clock's ringing-timer notification
+  (needs notification access, because AOSP Clock ignores `DISMISS_TIMER`). Without access it sends
+  `DISMISS_TIMER` and opens the timer list. If no Clock app is installed, Dicio's own timers are used.
+  More German stop phrases ("mach den Timer aus", "Timer stoppen", ...).
 
 ## To do
 
@@ -49,6 +57,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - A setting to choose the extra languages, instead of always using the system language list.
 - Calculator: "zweihundert geteilt durch acht" gives the right result (25) but shows only "25 =",
   because the German parser reads "... durch acht" as one fraction.
+- Timers: the bubble counts down on its own and ignores changes made in the Clock app (pause,
+  +1 min); it can end a few seconds before the Clock rings. The voice stop only knows AOSP Clock's
+  notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`); Google Clock and others are untested.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist

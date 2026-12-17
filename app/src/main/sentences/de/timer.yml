@@ -4,7 +4,11 @@ set:
 
 cancel:
   - stop<p|pe?>|halt<e?> den|die? timer .name.? (mit dem? namen .name.)|(genannt .name.)? an?
+  - beend<e?>|lösch<e?>|entfern<e?>|brich den|die? timer .name.? (mit dem? namen .name.)|(genannt .name.)? ab?
+  - mach<e?> den|die? timer .name.? aus
+  - der|den? timer .name.? stopp<en?>|beenden|löschen|abbrechen|aus
 
 query:
   - wie lange läuft der timer .name.|(mit dem? namen .name.)|(genannt .name.)? noch
   - wann läuft der timer .name.|(mit dem? namen .name.)|(genannt .name.)? ab
+  - zeig<e?> mir? meine|die timer

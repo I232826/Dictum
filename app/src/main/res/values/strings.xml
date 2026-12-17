@@ -287,4 +287,11 @@
     <string name="about_privacy_title">Privacy policy</string>
     <string name="about_privacy_description">Dicio connects to external services only when a skill is expected to do so, or to download machine learning models during setup. All speech processing is performed locally on-device, and most skills can be used offline.</string>
     <string name="about_privacy_link" translatable="false">https://stypox.org/dicio-privacy-policy.html</string>
+    <!-- fork: timers in the Clock app -->
+    <string name="skill_timer_open_clock">Open in Clock</string>
+    <string name="skill_timer_clock_default_name">Timer</string>
+    <string name="skill_timer_clock_expired">Done</string>
+    <string name="skill_timer_clock_ends_at">Ends at %1$s</string>
+    <string name="skill_timer_clock_shown">Here are your timers in the Clock app</string>
+    <string name="skill_timer_clock_stopped">Here are your timers in the Clock app, tap stop there</string>
 </resources>

@@ -30,21 +30,47 @@ class TimerSkill(
         return when (inputData) {
             is Timer.Set -> {
                 if (inputData.duration == null) {
-                    TimerOutput.SetAskDuration { setTimer(ctx, it, inputData.name) }
+                    TimerOutput.SetAskDuration { setTimerPreferClock(ctx, it, inputData.name) }
                 } else {
-                    setTimer(ctx, inputData.duration.toJavaDuration(), inputData.name)
+                    setTimerPreferClock(ctx, inputData.duration.toJavaDuration(), inputData.name)
                 }
             }
             is Timer.Query -> {
-                queryTimer(ctx, inputData.name)
+                // fork: timers live in the Clock app, show them there (in-app timers are only
+                // used as a fallback when there is no Clock app)
+                if (SET_TIMERS.isEmpty() && ClockTimers.show(ctx.android)) {
+                    ClockTimersShownOutput(R.string.skill_timer_clock_shown)
+                } else {
+                    queryTimer(ctx, inputData.name)
+                }
             }
             is Timer.Cancel -> {
-                if (inputData.name == null && SET_TIMERS.size > 1) {
+                val clockResult = if (SET_TIMERS.isEmpty()) ClockTimers.stopRinging(ctx.android)
+                    else ClockTimers.StopResult.FAILED
+                if (clockResult == ClockTimers.StopResult.STOPPED_RINGING) {
+                    TimerOutput.Cancel(ctx.getString(R.string.skill_timer_canceled))
+                } else if (clockResult == ClockTimers.StopResult.SHOWN) {
+                    ClockTimersShownOutput(R.string.skill_timer_clock_stopped)
+                } else if (inputData.name == null && SET_TIMERS.size > 1) {
                     TimerOutput.ConfirmCancel(yesNoData) { cancelTimer(ctx, null) }
                 } else {
                     cancelTimer(ctx, inputData.name)
                 }
             }
+        }
+    }
+
+    /** Fork: hand the timer to the Clock app, or fall back to an in-app timer. */
+    private suspend fun setTimerPreferClock(
+        ctx: SkillContext,
+        duration: Duration,
+        name: String?,
+    ): SkillOutput {
+        val trimmedName = name?.trim()?.takeIf { it.isNotEmpty() }
+        return if (ClockTimers.set(ctx.android, duration, trimmedName)) {
+            ClockTimerSetOutput(duration.toMillis(), trimmedName)
+        } else {
+            setTimer(ctx, duration, name)
         }
     }
 

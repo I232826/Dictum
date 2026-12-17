@@ -273,4 +273,11 @@
     <string name="about_privacy_title">Datenschutzregeln</string>
     <string name="about_privacy_description">Dicio verbindet sich nur mit externen Diensten, wenn es für die genutzte Funktion nötig ist oder um Ki-Modelle während der ersten Einrichtung herunterzuladen. Sämtlich Sprachverarbeitung geschieht lokal auf dem Gerät und die meisten Funktionen können offline genutzt werden.</string>
     <string name="pref_stt_silence_duration_title">Absolute Stille vor dem Sprechbeginn</string>
+    <!-- fork: Timer in der Uhr-App -->
+    <string name="skill_timer_open_clock">In Uhr öffnen</string>
+    <string name="skill_timer_clock_default_name">Timer</string>
+    <string name="skill_timer_clock_expired">Abgelaufen</string>
+    <string name="skill_timer_clock_ends_at">Endet um %1$s</string>
+    <string name="skill_timer_clock_shown">Hier sind deine Timer in der Uhr-App</string>
+    <string name="skill_timer_clock_stopped">Hier sind deine Timer in der Uhr-App, dort kannst du sie stoppen</string>
 </resources>

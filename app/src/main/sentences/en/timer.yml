@@ -9,3 +9,4 @@ cancel:
 query:
   - how long|(much time) is left? on the? (.name.? time<r|rs?>)|(time<r|rs?> called|named|(with the name) .name.)
   - when will|is the? (.name.? time<r|rs?>)|(time<r|rs?> called|named|(with the name) .name.) (going to)? expire
+  - show|open my|the time<r|rs?>
