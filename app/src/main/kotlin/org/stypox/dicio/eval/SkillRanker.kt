@@ -66,7 +66,15 @@ class SkillRanker(
                 // nothing bad happens since its score cannot be higher than any other float value.
                 var bestSkillSoFar: SkillWithResult<*>? = null
                 for (skill in skills) {
-                    val res = skill.scoreAndWrapResult(ctx, input)
+                    // fork: a skill that crashes while scoring (e.g. the German number parser on
+                    // "acht durch null") is skipped, instead of failing the whole evaluation
+                    val res = try {
+                        skill.scoreAndWrapResult(ctx, input)
+                    } catch (e: Exception) {
+                        if (e is kotlinx.coroutines.CancellationException) throw e
+                        android.util.Log.w("SkillRanker", "Skill ${skill.correspondingSkillInfo.id} failed to score", e)
+                        continue
+                    }
                     if (bestSkillSoFar == null || res.score.isBetterThan(bestSkillSoFar.score)) {
                         bestSkillSoFar = res
                     }

@@ -80,6 +80,15 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   CC BY 4.0, with the licence link and a note on the ONNX int8 conversion), Silero VAD (MIT), the KWS
   model and sherpa-onnx (Apache-2.0) and ONNX Runtime (MIT). Tapping one shows the details and the
   full licence text, shipped in `assets/licenses/`.
+- 2026-12-17: **calculator shows divisions** (`skills/calculator/CalculatorSkill.kt`): the number
+  parsers read "zweihundert geteilt durch acht" / "two hundred divided by eight" as one fraction, so
+  the bubble showed only "25 =". Division words are now split off before numbers are parsed, so it
+  shows "200 ÷ 8 = 25" (also chained: "100 ÷ 2 ÷ 10 = 5"). Dividing by zero says "Durch null kann man
+  nicht teilen" instead of crashing.
+- 2026-12-17: fix: a skill that throws while scoring is skipped (logged as "failed to score") instead
+  of failing the whole answer (`eval/SkillRanker.kt`). Found via the German number parser (PR #18),
+  which divides by zero on "… durch null" while the timer skill looks for a duration; the English
+  parser checks for a zero denominator, the German one doesn't. Worth reporting on that PR.
 
 ## To do
 
@@ -88,8 +97,6 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
   Not tested: the TTS voice switching languages (needs Android TTS as speech output).
 - A setting to choose the extra languages, instead of always using the system language list.
-- Calculator: "zweihundert geteilt durch acht" gives the right result (25) but shows only "25 =",
-  because the German parser reads "... durch acht" as one fraction.
 - Timers: the bubble counts down on its own and ignores changes made in the Clock app (pause,
   +1 min); it can end a few seconds before the Clock rings. The voice stop only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`); Google Clock and others are untested.

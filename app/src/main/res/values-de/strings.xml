@@ -344,4 +344,5 @@
     <string name="about_credit_onnxruntime_title">ONNX Runtime</string>
     <string name="about_credit_onnxruntime_summary">Von sherpa-onnx genutzt, Microsoft, MIT</string>
     <string name="about_credit_onnxruntime_details">ONNX Runtime von Microsoft ist Teil von sherpa-onnx und in der App enthalten, unter der MIT-Lizenz:</string>
+    <string name="skill_calculator_division_by_zero">Durch null kann man nicht teilen</string>
 </resources>

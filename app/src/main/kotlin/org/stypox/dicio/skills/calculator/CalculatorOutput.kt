@@ -1,5 +1,6 @@
 package org.stypox.dicio.skills.calculator
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import org.dicio.skill.context.SkillContext
@@ -13,9 +14,11 @@ class CalculatorOutput(
     private val result: String?,
     private val spokenResult: String,
     private val inputInterpretation: String,
+    /** fork: what to say when there is no result */
+    @param:StringRes private val error: Int = R.string.skill_calculator_could_not_calculate,
 ) : SkillOutput {
     override fun getSpeechOutput(ctx: SkillContext) = if (result == null) {
-        ctx.getString(R.string.skill_calculator_could_not_calculate)
+        ctx.getString(error)
     } else {
         spokenResult
     }
@@ -23,7 +26,12 @@ class CalculatorOutput(
     @Composable
     override fun GraphicalOutput(ctx: SkillContext) {
         if (result == null) {
-            Headline(text = getSpeechOutput(ctx))
+            Column {
+                if (inputInterpretation.isNotEmpty()) {
+                    Subtitle(text = inputInterpretation)
+                }
+                Headline(text = getSpeechOutput(ctx))
+            }
         } else {
             Column {
                 Subtitle(text = inputInterpretation)
