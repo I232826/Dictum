@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.BreakfastDining
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Cloud
@@ -240,4 +241,14 @@ fun wakePhrase() = StringSetting(
         R.string.pref_wake_phrase_summary_default,
         org.stypox.dicio.io.wake.sherpa.SherpaKwsDevice.DEFAULT_PHRASE,
     ),
+)
+
+/** Fork: how easily the sherpa-onnx keyword spotter reacts. */
+@Composable
+fun wakeSensitivity() = IntSetting(
+    title = stringResource(R.string.pref_wake_sensitivity),
+    icon = Icons.Default.Tune,
+    description = @Composable { stringResource(R.string.pref_wake_sensitivity_summary, it) },
+    minimum = org.stypox.dicio.io.wake.sherpa.SherpaKwsDevice.MIN_SENSITIVITY,
+    maximum = org.stypox.dicio.io.wake.sherpa.SherpaKwsDevice.MAX_SENSITIVITY,
 )

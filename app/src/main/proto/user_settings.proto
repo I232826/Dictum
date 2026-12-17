@@ -22,4 +22,5 @@ message UserSettings {
     SttPlaySound stt_play_sound = 9;
     int32 stt_silence_duration = 10;
     string wake_phrase = 11; // fork: phrases for WAKE_DEVICE_SHERPA_KWS, comma-separated
+    int32 wake_sensitivity = 12; // fork: 1..10 for WAKE_DEVICE_SHERPA_KWS, 0 = default
 }

@@ -65,6 +65,9 @@ class MainSettingsViewModel @Inject constructor(
         updateData { it.setDynamicColors(value) }
     fun setWakePhrase(value: String) = // fork
         updateData { it.setWakePhrase(value.trim()) }
+
+    fun setWakeSensitivity(value: Int) = // fork
+        updateData { it.setWakeSensitivity(value) }
     fun setInputDevice(value: InputDevice) =
         updateData { it.setInputDevice(value) }
     fun setWakeDevice(value: WakeDevice) =

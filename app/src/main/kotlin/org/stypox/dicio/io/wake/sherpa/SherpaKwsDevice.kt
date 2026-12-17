@@ -24,7 +24,12 @@ import java.io.IOException
 class SherpaKwsDevice(
     private val appContext: Context,
     wakePhrases: String,
+    /** 1..10, higher reacts more easily; anything else means [DEFAULT_SENSITIVITY] */
+    sensitivity: Int,
 ) : WakeDevice {
+    private val sensitivity = sensitivity.takeIf { it in MIN_SENSITIVITY..MAX_SENSITIVITY }
+        ?: DEFAULT_SENSITIVITY
+
     private val phrases: List<String> = wakePhrases.split(',', ';', '\n')
         .map { it.trim() }
         .filter { it.isNotEmpty() }
@@ -92,8 +97,8 @@ class SherpaKwsDevice(
                         modelType = "zipformer2",
                     ),
                     keywordsFile = keywordsFile.path,
-                    keywordsScore = KEYWORDS_SCORE,
-                    keywordsThreshold = KEYWORDS_THRESHOLD,
+                    keywordsScore = keywordsScore(sensitivity),
+                    keywordsThreshold = keywordsThreshold(sensitivity),
                     numTrailingBlanks = 1,
                 ),
             )
@@ -159,18 +164,27 @@ class SherpaKwsDevice(
         spotter = null
     }
 
-    /** true only for the default phrase, so the notification can say "Hey Dicio" */
+    /** true only for "Hey Dicio", so the notification can name it */
     override fun isHeyDicio(): Boolean =
-        phrases.map { it.trim().lowercase() } == listOf(DEFAULT_PHRASE.lowercase())
+        phrases.map { it.trim().lowercase() } == listOf("hey dicio")
 
     companion object {
         private val TAG = SherpaKwsDevice::class.simpleName
-        const val DEFAULT_PHRASE = "Hey Dicio"
+        // "Dicio" is no English word, so the English-only model hears it poorly (more so when
+        // said the German way); "computer" is one of the most frequent words it was trained on
+        const val DEFAULT_PHRASE = "Hey Computer"
         private const val SAMPLE_RATE = 16000
         private const val FRAME_SIZE = 1600 // 100 ms
-        // sherpa-onnx defaults are 1.5 / 0.25; tuned on a Pixel 7, see FORK.md
-        private const val KEYWORDS_SCORE = 1.5f
-        private const val KEYWORDS_THRESHOLD = 0.25f
+        const val MIN_SENSITIVITY = 1
+        const val MAX_SENSITIVITY = 10
+        // 5 is the sherpa-onnx default (score 1.5, threshold 0.25); 6 reacts a bit more easily
+        const val DEFAULT_SENSITIVITY = 6
+
+        /** boost given to the keyword's tokens while decoding: higher finds it more easily */
+        private fun keywordsScore(sensitivity: Int) = 1.0f + 0.1f * sensitivity
+
+        /** probability the keyword needs to be reported: lower reacts more easily */
+        private fun keywordsThreshold(sensitivity: Int) = 0.40f - 0.03f * sensitivity
         private const val ASSET_DIR = "sherpa/kws"
         // change when the bundled model changes, so that the copy in filesDir is refreshed
         private const val MODEL_VERSION = "gigaspeech-3.3M-2024-01-01"

@@ -148,6 +148,13 @@ private fun MainSettingsScreen(
             item {
                 wakePhrase().Render(settings.wakePhrase, viewModel::setWakePhrase)
             }
+            item {
+                wakeSensitivity().Render(
+                    settings.wakeSensitivity.takeIf { it > 0 }
+                        ?: org.stypox.dicio.io.wake.sherpa.SherpaKwsDevice.DEFAULT_SENSITIVITY,
+                    viewModel::setWakeSensitivity,
+                )
+            }
         }
         if (wakeDevice == WakeDevice.WAKE_DEVICE_OWW) {
             /* OpenWakeWord-specific settings */

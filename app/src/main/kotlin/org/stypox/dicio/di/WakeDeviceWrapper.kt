@@ -73,7 +73,11 @@ interface WakeDeviceWrapper {
 typealias DataStoreWakeDevice = org.stypox.dicio.settings.datastore.WakeDevice
 
 /** Fork: the wake phrase is part of the setting, so changing it rebuilds the device. */
-data class WakeSetting(val device: DataStoreWakeDevice, val phrase: String)
+data class WakeSetting(
+    val device: DataStoreWakeDevice,
+    val phrase: String,
+    val sensitivity: Int, // fork
+)
 
 class WakeDeviceWrapperImpl(
     @param:ApplicationContext private val appContext: Context,
@@ -96,7 +100,7 @@ class WakeDeviceWrapperImpl(
         // Run blocking, because the data store is always available right away since LocaleManager
         // also initializes in a blocking way from the same data store.
         val (firstWakeDeviceSetting, nextWakeDeviceFlow) = dataStore.data
-            .map { WakeSetting(it.wakeDevice, it.wakePhrase) }
+            .map { WakeSetting(it.wakeDevice, it.wakePhrase, it.wakeSensitivity) }
             .distinctUntilChangedBlockingFirst()
 
         currentSetting = firstWakeDeviceSetting
@@ -136,7 +140,7 @@ class WakeDeviceWrapperImpl(
         return when (setting.device) {
             UNRECOGNIZED,
             WAKE_DEVICE_UNSET, // fork default
-            WAKE_DEVICE_SHERPA_KWS -> SherpaKwsDevice(appContext, setting.phrase)
+            WAKE_DEVICE_SHERPA_KWS -> SherpaKwsDevice(appContext, setting.phrase, setting.sensitivity)
             WAKE_DEVICE_OWW -> OpenWakeWordDevice(appContext, okHttpClient)
             WAKE_DEVICE_NOTHING -> null
         }

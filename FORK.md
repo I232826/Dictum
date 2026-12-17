@@ -49,7 +49,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   More German stop phrases ("mach den Timer aus", "Timer stoppen", ...).
 - 2026-12-17: **wake word via sherpa-onnx keyword spotting** (`io/wake/sherpa/`), the new default
   instead of openWakeWord's "Hey Dicio". Any English phrase works without training (setting "Wake
-  phrase", default "Hey Dicio", several phrases separated by commas). The 6 MB GigaSpeech KWS model
+  phrase", default "Hey Dicio", since changed to "Hey Computer", see below; several phrases separated by commas). The 6 MB GigaSpeech KWS model
   is bundled in `assets/sherpa/kws` (see its README; the `-mobile` archive crashes, sherpa-onnx#4443).
   sherpa-onnx needs keywords as SentencePiece pieces, so `UnigramTokenizer` segments phrases with the
   model's unigram vocabulary; it reproduces the model's reference keywords exactly. Tested on a Pixel 7.
@@ -108,6 +108,13 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   asks "Search in the browser?" (yes/no); in languages without the choice sentences it asks
   yes/no about the AI app. The DuckDuckGo locale lookup moved to `duckDuckGoLocale()` in
   `SearchSkill.kt` so both can use it.
+- 2026-12-17: **wake phrase sensitivity and new default phrase** (`io/wake/sherpa/SherpaKwsDevice.kt`,
+  setting "Wake phrase sensitivity", `wake_sensitivity` in `user_settings.proto`). Slider 1 to 10:
+  keyword score `1.0 + 0.1 × s`, threshold `0.40 − 0.03 × s`, so 5 equals the sherpa-onnx defaults
+  (1.5 / 0.25). The default is 6 (1.6 / 0.22), a bit easier than before. The default phrase is now
+  "Hey Computer": "Dicio" is no English word and the English-only GigaSpeech model heard it poorly,
+  while "computer" is one of its most frequent words. Phrases saved in the setting stay as they are.
+  The wake-method summary, setup text and notification (en/de) no longer promise "Hey Dicio".
 
 ## To do
 
@@ -121,8 +128,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   shows only the one that ends first, so a bubble follows its timer only while that is the one:
   pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
-- Wake word: no sensitivity setting yet (sherpa defaults, score 1.5 / threshold 0.25). False wake-ups
-  over a whole day are untested. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
+- Wake word: false wake-ups over a whole day are untested, also at the new default sensitivity 6. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
 - Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so in
   practice the embedded panel is what shows; the native results list is untested on real results.
@@ -145,7 +151,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | sherpa-onnx (AAR, fetched at build time, bundled in the APK) | Apache-2.0 | Fine. Its onnxruntime is MIT. |
 | Parakeet Ultra model (Moondream, based on NVIDIA parakeet-tdt-0.6b-v3; downloaded at runtime) | CC-BY-4.0 | Fine. Credit required: done on the About screen (creators, licence link, note on changes). |
 | Silero VAD model (`assets/sherpa/silero_vad.onnx`, bundled) | MIT | Fine. Copyright notice and licence shown on the About screen. |
-| sherpa-onnx KWS model, GigaSpeech 3.3M (`assets/sherpa/kws`, bundled) | Apache-2.0 | Fine. Default wake word ("Hey Dicio" as a typed phrase), so the openWakeWord "Hey Dicio" model is no longer needed. |
+| sherpa-onnx KWS model, GigaSpeech 3.3M (`assets/sherpa/kws`, bundled) | Apache-2.0 | Fine. Default wake word ("Hey Computer" as a typed phrase), so the openWakeWord "Hey Dicio" model is no longer needed. |
 | openWakeWord code | Apache-2.0 | Fine. |
 | openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
 | openWakeWord `melspectrogram` / `embedding_model` `.tflite` (downloaded at runtime) | Not stated clearly | Fine for personal use. Check before any commercial distribution. |
