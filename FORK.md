@@ -152,8 +152,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   shows only the one that ends first, so a bubble follows its timer only while that is the one:
   pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
-- Metrolist: not tested against the real API yet (needs a token). Searching needs internet,
-  since Metrolist asks YouTube Music.
+- Metrolist: tested on the Pixel 7 with Metrolist 14.2.0 (now playing, pause/resume, next,
+  song search + play, playlist by name, unknown playlist lists yours). Searching needs
+  internet, since Metrolist asks YouTube Music.
 - Wake word: false wake-ups over a whole day are untested, also at the new default sensitivity 7. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
 - Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so in
