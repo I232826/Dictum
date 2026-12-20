@@ -132,7 +132,8 @@ other apps); it is only for testing and is not meant to be pushed.
   downloading, unzipping or loading it does nothing. Uses `reinitializeToReleaseResources()`, which
   already exists for this.
 - **Tested:** the release itself in the fork (Parakeet), where it fixed the lag. The idle check is
-  new on this branch and in the fork (`ffebab9`), so the phone test is still to do: open the
+  new on this branch and in the fork (`ffebab9`), so the phone test is still to do (the side-menu popup doesn't count, it
+  never runs commands): open the
   popup from another app's microphone button, leave it listening for over a minute, and make sure
   it isn't cut off.
 
@@ -159,6 +160,12 @@ other apps); it is only for testing and is not meant to be pushed.
 ### Found while preparing (more one-liners for later)
 
 - German typo upstream: `eval_no_match` is "Ich habe ea nicht verstanden" ("es").
+- German menu label `stt_popup` is "Sprachausgabe zum Text-Popup". "Sprachausgabe" means speech
+  *output*; it should be "Spracheingabe" (e.g. "Sprache-zu-Text-Popup").
+- The popup from the side menu ("Speech to text popup") only dictates: it shows the recognized text
+  with a Share button and never runs a command. Tested 2026-12-20: "music pause" was recognized,
+  nothing happened. That is upstream's design, not a bug in our branches, but it surprises users;
+  maybe worth an issue ("run as command" button next to Share).
 - Upstream's build fails inside a `git worktree`: `app/build.gradle.kts` opens the branch with
   `Git.open(rootDir)`, which needs a `.git` folder. `FileRepositoryBuilder().findGitDir(rootDir)`
   would fix it. Also a detached HEAD gives a broken app ID suffix.
