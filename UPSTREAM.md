@@ -83,8 +83,8 @@ other apps); it is only for testing and is not meant to be pushed.
   crashed with a NullPointerException.
 - **Decisions to check:** submit on KeyDown (not KeyUp), and still return `true` for KeyUp so that
   the Enter release isn't passed on to other handlers.
-- **Tested:** in the fork on the Pixel 7 for days (all the typed tests use Enter). Not yet in an
-  upstream build.
+- **Tested:** in the fork on the Pixel 7 for days (all the typed tests use Enter), and on
+  2026-12-20 in the upstream test build: each typed input gave exactly one answer card, no crash.
 
 ### 2. `upstream/calculator-division` (4 files, +72 −8)
 
@@ -113,8 +113,11 @@ other apps); it is only for testing and is not meant to be pushed.
 - **Open:** the measurements above came from a throwaway test that reads private fields by
   reflection, so it isn't in the branch. Upstream may want a real test; that would need the
   interpretation to be readable (e.g. an `internal` getter).
-- **Tested:** unit-level as above (English); German in the fork on the phone. German only matters
-  upstream once dicio-numbers#18 is merged.
+- **Tested:** unit-level as above (English); German in the fork on the phone. On 2026-12-20 in the
+  upstream test build (app language English): "what is two hundred divided by eight" shows
+  `200 ÷ 8 = 25`, "what is eight divided by zero" shows `8 ÷ 0 =` and "You can't divide by zero".
+  (Without "what is" the calculator doesn't trigger upstream; that is upstream's own sentence
+  set, not this branch.) German only matters upstream once dicio-numbers#18 is merged.
 
 ### 3. `upstream/release-stt-in-background` (1 file, +36)
 
@@ -143,7 +146,9 @@ other apps); it is only for testing and is not meant to be pushed.
 - **Decisions to check:** bare "zurück" is left out on purpose, since it is too generic; bare
   "stopp", "pause", "next", "skip" are in. Check for clashes with the timer's "stop" and the
   listening skill. In the fork these were tested with Metrolist.
-- **Tested:** in the fork on the phone. Sentence files compile on upstream.
+- **Tested:** in the fork on the phone. Sentence files compile on upstream. On 2026-12-20 in the
+  upstream test build with Metrolist playing: "music pause" paused it, "resume the music" resumed
+  it. Bare "pause", "skip"/"next" and the German forms were not tried in the upstream build.
 
 ### Dropped from this round
 
