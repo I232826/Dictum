@@ -388,8 +388,7 @@
     <string name="skill_name_notes">Notes</string>
     <string name="skill_sentence_example_notes">Add milk to my shopping list</string>
     <string name="pref_notes_folder">Notes folder</string>
-    <string name="pref_notes_folder_none">No folder chosen. Tap to choose one (Markdown files, works with Markor or Obsidian)</string>
-    <string name="skill_notes_no_folder">Choose a notes folder in the settings of the notes skill first</string>
+    <string name="pref_notes_folder_default">%1$s (default). Tap to choose another folder</string>
     <string name="skill_notes_folder_unusable">I can\'t write to the notes folder. Please choose it again in the settings</string>
     <string name="skill_notes_empty">What should I write down?</string>
     <string name="skill_notes_saved">Noted: %1$s</string>

@@ -380,8 +380,7 @@
     <string name="skill_name_notes">Notizen</string>
     <string name="skill_sentence_example_notes">Setz Milch auf die Einkaufsliste</string>
     <string name="pref_notes_folder">Notizordner</string>
-    <string name="pref_notes_folder_none">Kein Ordner gewählt. Tippen zum Wählen (Markdown-Dateien, passt zu Markor oder Obsidian)</string>
-    <string name="skill_notes_no_folder">Wähle zuerst einen Notizordner in den Einstellungen der Notizen-Fähigkeit</string>
+    <string name="pref_notes_folder_default">%1$s (Standard). Tippen, um einen anderen Ordner zu wählen</string>
     <string name="skill_notes_folder_unusable">Ich kann nicht in den Notizordner schreiben. Bitte wähle ihn in den Einstellungen neu</string>
     <string name="skill_notes_empty">Was soll ich aufschreiben?</string>
     <string name="skill_notes_saved">Notiert: %1$s</string>

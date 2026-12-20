@@ -26,11 +26,6 @@ sealed interface NotesOutput : SkillOutput {
     /** a single spoken line, also shown as the headline */
     sealed interface Simple : NotesOutput, HeadlineSpeechSkillOutput
 
-    data object NoFolder : Simple {
-        override fun getSpeechOutput(ctx: SkillContext) =
-            ctx.getString(R.string.skill_notes_no_folder)
-    }
-
     data object FolderUnusable : Simple {
         override fun getSpeechOutput(ctx: SkillContext) =
             ctx.getString(R.string.skill_notes_folder_unusable)

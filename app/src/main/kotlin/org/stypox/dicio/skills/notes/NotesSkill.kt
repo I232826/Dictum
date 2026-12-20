@@ -1,6 +1,5 @@
 package org.stypox.dicio.skills.notes
 
-import android.net.Uri
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -43,10 +42,9 @@ class NotesSkill(
 
     override suspend fun generateOutput(ctx: SkillContext, inputData: Notes): SkillOutput {
         val uri = ctx.android.notesDataStore.data.first().folderUri
-        if (uri.isEmpty()) return NotesOutput.NoFolder
         return withContext(Dispatchers.IO) {
             try {
-                val store = NotesStore(ctx.android, Uri.parse(uri))
+                val store = NotesStore.open(ctx.android, uri)
                 if (!store.isUsable) NotesOutput.FolderUnusable else handle(store, inputData)
             } catch (e: Exception) {
                 Log.e(TAG, "Notes failed", e)

@@ -79,11 +79,15 @@ object NotesInfo : SkillInfo("notes") {
                     ?: it
             }
         }
+        val defaultFolder = remember {
+            NotesStore.defaultFolder(context).absolutePath
+                .removePrefix(android.os.Environment.getExternalStorageDirectory().absolutePath + "/")
+        }
 
         SettingsItem(
             title = stringResource(R.string.pref_notes_folder),
             icon = Icons.Default.Folder,
-            description = folderName ?: stringResource(R.string.pref_notes_folder_none),
+            description = folderName ?: stringResource(R.string.pref_notes_folder_default, defaultFolder),
             modifier = Modifier.clickable { picker.launch(null) },
         )
     }
