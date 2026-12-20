@@ -151,8 +151,10 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   "skip", "next", "pause". They send media keys, so they work with any player. A bare "zurück"
   stays with the browser.
 - 2026-12-20: **Notes skill** (`skills/notes/`, sentences `notes.yml` de/en, settings
-  `skill_settings_notes.proto`), built from the planning thread's scaffold. Markdown files in a
-  folder chosen in the skill settings (SAF, new dependency `androidx.documentfile`): `inbox.md`
+  `skill_settings_notes.proto`), built from the planning thread's scaffold. Markdown files in
+  `Documents/Notizen` by default (an app may create its own files there without permission since
+  Android 11), or in a folder chosen in the skill settings (SAF, new dependency
+  `androidx.documentfile`): `inbox.md`
   ("notiere …", "merk dir …", one timestamped line each), one checklist `<Name>.md` per list
   ("setz Milch auf die Einkaufsliste", "was steht auf der Einkaufsliste", "streich Milch von der
   Einkaufsliste"), `trash.md` for removed items, "zeig meine Notizen" (lists with open items and
@@ -174,8 +176,11 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   shows only the one that ends first, so a bubble follows its timer only while that is the one:
   pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
-- Notes: not tested on the phone yet (phone was disconnected); only `NameMatcherTest` ran.
-  Alarm reminder from the scaffold still to build.
+- Notes: tested on the Pixel 7 by typing (note, add with "ja" to create, add to "Einkaufs Liste",
+  read, strike, undo, overview, unknown list, "Meinst du Brot?" + "nein", English note). Files in
+  the default folder belong to this app: if another app (Markor) replaces a file instead of editing
+  it in place, this app may not be able to read it any more; then choose the folder in the
+  settings. Alarm reminder from the scaffold still to build.
 - Metrolist: tested on the Pixel 7 with Metrolist 14.2.0 (now playing, pause/resume, next,
   song search + play, playlist by name, unknown playlist lists yours). Searching needs
   internet, since Metrolist asks YouTube Music.
