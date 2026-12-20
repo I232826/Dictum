@@ -2,15 +2,21 @@ play:
   - play|resume|unpause|start|restart (the? song|media|track|music|audio|video|movie|stream|film)
   - turn on the? player
   - continue playing (the? song|media|track|music|audio|video|movie|stream|film)?
+  - (the)? music|song|track play|on|resume|continue|start
 
 pause:
   - pause|halt|stop|hold (the? song|media|track|music|audio|video|movie|stream|film)
   - put the? song|media|track|music|audio|video|movie|stream|film on hold
+  - (the)? music|song|track pause|stop|off
+  - pause
 
 previous:
   - replay|play|(go|switch|return|rewind|(go? back)|(move back<ward|wards?>) to)? the? previous|last song|media|track|music|audio|video|movie|stream|film? (in the queue)?
   - rewind
+  - (the)? music|song|track back|previous|backward|backwards|rewind
 
 next:
   - skip the|a|one? song|media|track|music|audio|video|movie|stream|film
   - play|(go|switch|skip|jump|(move forward) to)? the? next|following song|media|track|music|audio|video|movie|stream|film? (in the queue)?
+  - (the)? music|song|track skip|next|forward|forwards
+  - skip|next|forward

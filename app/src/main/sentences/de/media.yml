@@ -1,17 +1,27 @@
 play:
   - gib|geb<e?>|spiel<e?>|mach<e?>|start<e?> (das|den|die? audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video) wieder? ab|an?
   - das|den|die? audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video abspielen|fortsetzen
+  - (die|das|den)? musik|lied|song|titel|track an|weiter|weiterspielen|fortsetzen|abspielen|play|start|starten|spielen
+  - weiterspielen|play
 
 pause:
   - pausier<e|en?>|halt<e|en?>|stopp<e|en?> (das|den|die? audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video) an?
   - mach<e?>? das|den|die? audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video auf pause
   - das|den|die? audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video anhalten|pausieren|stoppen
+  - (die|das|den)? musik|lied|song|titel|track pause|stopp|stop|aus|halt|anhalten|pausieren
+  - pause|pausieren|stopp
 
 previous:
   - speil<e?>? das|den|die? letzte<n?> audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video? (in der <warte?>schlange)?
   - geh<e?>? zurück|zurueck (zum|zur letzten|vorherigen audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video)
   - wiederhol<e?> das|den|die? letzte<n?> audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video
+  - (die|das|den)? musik|lied|song|titel|track zurück|zurueck|rückwärts|rueckwaerts|vorheriges|voriges|letztes|vorher|back
+  - rückwärts|rueckwaerts|(ein (lied|song|titel)? zurück|zurueck)
 
 next:
   - skip<e?>|überspring<e?>|ueberspring<e?> das|den|die|ein<e|en?>? audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video
   - spiel<e?>|spring<e?>|geh<e?>? das|den|die|zu<m|r>? nächste<s|n?>|folgende<s|n?> audio|film|hör<buch|spiel>|lied|musik<stück?>|podcast|song|stream|stück|track|video? (in der <warte?>schlange)?
+  - (die|das|den)? musik|lied|song|titel|track skip|skippen|vorwärts|vorwaerts|vor|nächstes|naechstes|nächster|naechster|überspringen|ueberspringen|next
+  - skip|skippen|vorwärts|vorwaerts|next
+  - nächstes|naechstes|nächster|naechster (lied|song|titel|track)?
+  - ein (lied|song|titel)? vor|weiter|vorwärts|vorwaerts

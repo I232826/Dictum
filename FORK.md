@@ -145,6 +145,11 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   the app goes to the background, or at once on `onTrimMemory` (MainActivity); before, it stayed
   loaded until the activity was destroyed. App RAM in background: 1 GB → 260 MB. Downside: the
   first voice input after returning reloads the model (a few seconds).
+- 2026-12-20: **Short music commands** (media skill, `media.yml` de/en): "Musik/Lied pause|stopp|aus",
+  "Musik an|weiter", "Musik skip|vorwärts|nächstes", "Musik zurück|rückwärts", and on their own
+  "skip", "vorwärts", "nächstes (Lied)", "pause". English: "music pause|skip|next|back|play",
+  "skip", "next", "pause". They send media keys, so they work with any player. A bare "zurück"
+  stays with the browser.
 
 ## To do
 
