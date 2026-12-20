@@ -21,9 +21,10 @@ next_page:
   - mehr ergebnisse
 
 open_result:
-  - öffne|oeffne|zeig<e?>|nimm|wähl<e?>|waehl<e?>|klick<e?> (auf)? das|den|die? .index. (ergebnis|treffer|link|eintrag)?
+  - öffne|oeffne|zeig<e?>|nimm|wähl<e?>|waehl<e?>|klick<e?>|click|drück<e?>|drueck<e?>|tipp<e?> (auf)? das|den|die|der? .index. (ergebnis|treffer|link|eintrag)?
   - ergebnis|treffer|link|eintrag nummer? .index. (öffnen|oeffnen|zeigen)?
-  - das|den? .index. ergebnis|treffer|link|eintrag? öffnen|oeffnen|anklicken
+  - das|den|der|die? .index. ergebnis|treffer|link|eintrag? öffnen|oeffnen|anklicken|antippen
+  - das|den|der|die? .index. ergebnis|treffer|link|eintrag
 
 back:
   - geh<e?>? zurück|zurueck

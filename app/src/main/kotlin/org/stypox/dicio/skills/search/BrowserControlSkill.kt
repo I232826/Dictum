@@ -163,12 +163,27 @@ class BrowserControlSkill(
             ?.integerOnly(true)
             ?.parseFirstIfInteger()
             ?: DIGITS.find(text)?.value?.toLongOrNull()
+            ?: ordinalWord(text)
         return number?.takeIf { it in 1..MAX_RESULT }?.toInt()
+    }
+
+    /** "erster", "zweiten", "third", ...: in case the number parser doesn't take them */
+    private fun ordinalWord(text: String): Long? {
+        val word = ClickMatcher.normalize(text).split(' ').lastOrNull() ?: return null
+        return ORDINAL_STEMS.entries.firstOrNull { (stem, _) -> word.startsWith(stem) }?.value
     }
 
     companion object {
         private val DIGITS = Regex("\\d+")
         private const val MAX_RESULT = 100L
+        // normalized (no umlauts): "fünfte" -> "funfte"
+        private val ORDINAL_STEMS = linkedMapOf(
+            "erst" to 1L, "zweit" to 2L, "dritt" to 3L, "viert" to 4L, "funft" to 5L,
+            "fuenft" to 5L, "sechst" to 6L, "siebt" to 7L, "acht" to 8L, "neunt" to 9L,
+            "zehnt" to 10L, "first" to 1L, "second" to 2L, "third" to 3L, "fourth" to 4L,
+            "fifth" to 5L, "sixth" to 6L, "seventh" to 7L, "eighth" to 8L, "ninth" to 9L,
+            "tenth" to 10L,
+        )
     }
 }
 

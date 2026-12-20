@@ -22,6 +22,7 @@ next_page:
 open_result:
   - open|show|select|pick|choose|click (on)? the|result|link? .index. (result|link|one|entry)?
   - result|link|entry number? .index.
+  - the? .index. result|link|one|entry
 
 back:
   - go|navigate? back

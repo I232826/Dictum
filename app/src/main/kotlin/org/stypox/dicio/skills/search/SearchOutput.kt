@@ -57,7 +57,10 @@ sealed interface SearchOutput : SkillOutput {
 
         // keep listening, so that e.g. "open the second result" can follow hands-free
         override fun getInteractionPlan(ctx: SkillContext): InteractionPlan =
-            InteractionPlan.Continue(reopenMicrophone = true)
+            // fork: the search is done, so end a retry ("what should I search?") follow-up,
+            // whose catch-all skill would otherwise search every later sentence word for word;
+            // keep listening for browser commands
+            InteractionPlan.FinishSubInteraction(reopenMicrophone = true)
 
         @Composable
         override fun GraphicalOutput(ctx: SkillContext) {
@@ -138,7 +141,10 @@ sealed interface SearchOutput : SkillOutput {
             ctx.getString(R.string.skill_search_here_is_what_i_found)
 
         override fun getInteractionPlan(ctx: SkillContext): InteractionPlan =
-            InteractionPlan.Continue(reopenMicrophone = true)
+            // fork: the search is done, so end a retry ("what should I search?") follow-up,
+            // whose catch-all skill would otherwise search every later sentence word for word;
+            // keep listening for browser commands
+            InteractionPlan.FinishSubInteraction(reopenMicrophone = true)
 
         @Composable
         override fun GraphicalOutput(ctx: SkillContext) {

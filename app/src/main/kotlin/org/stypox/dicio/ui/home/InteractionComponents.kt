@@ -171,7 +171,9 @@ fun InteractionList(
     var prevHasPending by rememberSaveable { mutableStateOf(false) }
     var prevInteractionCount by rememberSaveable { mutableIntStateOf(0) }
     val newHasPending = pendingQuestion != null
-    val newInteractionCount = interactions.size
+    // fork: count answers, not interactions, so that follow-ups inside one interaction (e.g.
+    // browser commands) scroll too
+    val newInteractionCount = interactions.sumOf { it.questionsAnswers.size }
     LaunchedEffect(key1 = newHasPending, key2 = newInteractionCount) {
         if ((!prevHasPending && newHasPending) || newInteractionCount > prevInteractionCount) {
             scope.launch {

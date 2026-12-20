@@ -1,5 +1,9 @@
 package org.stypox.dicio.skills.search
 
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.relocation.BringIntoViewRequester
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.MutableContextWrapper
@@ -420,10 +424,18 @@ fun SearchBrowserPanel(bubbleId: Long, modifier: Modifier = Modifier) {
     when (SearchBrowser.ownerId) {
         bubbleId -> {
             val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+            // fork: hands-free use needs the whole panel on screen, so scroll it into view when
+            // it moves into this bubble and whenever a page finishes loading
+            val bringIntoView = remember { BringIntoViewRequester() }
+            LaunchedEffect(bubbleId, SearchBrowser.loading) {
+                delay(SCROLL_INTO_VIEW_DELAY_MILLIS) // after the list scrolled to the new question
+                bringIntoView.bringIntoView()
+            }
             Box(
                 modifier = modifier
                     .fillMaxWidth()
                     .height(460.dp)
+                    .bringIntoViewRequester(bringIntoView)
                     .clip(MaterialTheme.shapes.medium),
             ) {
                 AndroidView(
@@ -452,3 +464,5 @@ fun SearchBrowserPanel(bubbleId: Long, modifier: Modifier = Modifier) {
         )
     }
 }
+
+private const val SCROLL_INTO_VIEW_DELAY_MILLIS = 300L

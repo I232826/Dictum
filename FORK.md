@@ -115,6 +115,17 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   "Hey Computer": "Dicio" is no English word and the English-only GigaSpeech model heard it poorly,
   while "computer" is one of its most frequent words. Phrases saved in the setting stay as they are.
   The wake-method summary, setup text and notification (en/de) no longer promise "Hey Dicio".
+- 2026-12-20: **hands-free browser fixes**. (1) A search with no result asks "what should I search?"
+  and adds a catch-all follow-up skill; search results then kept the follow-up alive
+  (`InteractionPlan.Continue`), so every later sentence ("klick auf den ersten Link") was searched
+  word for word, in the language of that first search. Finished searches now end the follow-up
+  (`FinishSubInteraction`, `SearchOutput.kt`). Worth reporting upstream. (2) "erster Link",
+  "der zweite Treffer", "first link", "click on the third link" open results (sentences without a
+  verb, "click"/"drück"/"tipp", ordinal-word fallback in `BrowserControlSkill.parseIndex`).
+  (3) The list also scrolls for follow-up answers inside one interaction
+  (`ui/home/InteractionComponents.kt`), and the panel brings itself fully into view when it moves
+  or a page loads (`SearchBrowserPanel`). (4) Default "maximum silence before speech" 4 instead
+  of 2: Parakeet now waits 12 s instead of 6 s for an answer or the next command.
 
 ## To do
 

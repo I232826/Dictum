@@ -15,9 +15,11 @@ interface SttInputDevice {
     suspend fun destroy()
 
     companion object {
-        const val DEFAULT_STT_SILENCE_DURATION = 2
+        // fork: 4 instead of 2, so that there is more time to answer a follow-up question or to
+        // give the next browser command (Parakeet waits 3 s per interval, so 12 s)
+        const val DEFAULT_STT_SILENCE_DURATION = 4
         fun getSttSilenceDurationOrDefault(settings: UserSettings): Int {
-            // unfortunately there is no way to tell protobuf to use "2" as the default value
+            // unfortunately there is no way to tell protobuf to use a default value
             return settings.sttSilenceDuration.takeIf { it > 0 } ?: DEFAULT_STT_SILENCE_DURATION
         }
     }
