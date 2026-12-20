@@ -1,0 +1,37 @@
+play_playlist:
+  - spiel<e?>|starte|start (mir)? (meine|die|der|den)? playlist|wiedergabeliste .playlist. (ab|an)? (auf|in|mit) metrolist
+  - spiel<e?>|starte|start (mir)? (meine|die|der|den)? playlist|wiedergabeliste .playlist. (ab|an)?
+
+shuffle_playlist:
+  - spiel<e?>|starte|start|misch<e?> (mir)? (meine|die|der|den)? playlist|wiedergabeliste .playlist. zufällig|zufaellig|gemischt|durchgemischt|shuffle (ab|an)?
+  - spiel<e?>|starte|start (mir)? (meine|die|der|den)? playlist|wiedergabeliste zufällig|zufaellig|gemischt .playlist.
+
+play:
+  - spiel<e?> (mir)? (auf|in|mit) metrolist .song. (ab|an)?
+  - spiel<e?> (mir)? .song. (auf|in|mit) metrolist (ab|an)?
+  - spiel<e?> (mir)? .song.
+  - ich will|möchte|moechte .song. hören|hoeren
+  - leg<e?> .song. auf
+
+now_playing:
+  - was läuft|laeuft|spielt (da|gerade|jetzt|hier)? (in|auf|bei) metrolist?
+  - was für ein|welches lied|song|stück|stueck (ist|läuft|laeuft|spielt) (das|da|gerade|jetzt)?
+  - wie heißt|heisst (das|dieses) lied|stück|stueck|song
+  - was ist das für ein lied|song|stück|stueck
+  - von wem ist das|dieses (lied|stück|stueck|song)?
+
+pause:
+  - metrolist pause|pausieren|anhalten|stopp|stop|stoppen
+  - pausier<e?>|stopp<e?>|halt<e?> metrolist (an)?
+
+resume:
+  - metrolist weiter|fortsetzen|weiterspielen|abspielen
+  - setz<e?> metrolist fort
+
+next:
+  - metrolist nächstes|naechstes|nächster|naechster|weiter|skip|überspringen|ueberspringen (lied|song|titel)?
+  - nächstes|naechstes lied|titel (in|auf|bei) metrolist
+
+previous:
+  - metrolist vorheriges|voriges|letztes|zurück|zurueck (lied|song|titel)?
+  - vorheriges|voriges lied|titel (in|auf|bei) metrolist

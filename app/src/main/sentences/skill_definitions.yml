@@ -45,6 +45,28 @@ skills:
       - id: previous
       - id: next
 
+  # fork: plays music in Metrolist through its local remote API
+  - id: metrolist
+    specificity: high
+    sentences:
+      - id: play_playlist
+        captures:
+          - id: playlist
+            type: string
+      - id: shuffle_playlist
+        captures:
+          - id: playlist
+            type: string
+      - id: play
+        captures:
+          - id: song
+            type: string
+      - id: now_playing
+      - id: pause
+      - id: resume
+      - id: next
+      - id: previous
+
   - id: joke
     specificity: high
     sentences:

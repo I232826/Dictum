@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+option java_package = "org.stypox.dicio.skills.metrolist";
+option java_multiple_files = true;
+
+// fork: settings of the Metrolist skill
+message SkillSettingsMetrolist {
+  string token = 1; // client token from Metrolist > Integrations > Remote API
+  int32 port = 2; // 0 means the default, 8765
+}

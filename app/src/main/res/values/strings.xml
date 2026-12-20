@@ -361,4 +361,27 @@
     <string name="skill_ai_handoff_browser_button">Search in browser</string>
     <string name="pref_wake_sensitivity">Wake phrase sensitivity</string>
     <string name="pref_wake_sensitivity_summary">%1$d of 10. Higher reacts more easily, but also to similar words</string>
+    <string name="skill_name_metrolist">Metrolist</string>
+    <string name="skill_sentence_example_metrolist">Play One More Time by Daft Punk</string>
+    <string name="pref_metrolist_token">Remote API token</string>
+    <string name="pref_metrolist_token_empty">In Metrolist: Integrations, Remote API, turn it on, Add client, then paste the token here</string>
+    <string name="pref_metrolist_token_set">Token saved</string>
+    <string name="pref_metrolist_port">Remote API port</string>
+    <string name="pref_metrolist_port_default">Default (%1$d)</string>
+    <string name="skill_metrolist_no_token">First add Metrolist\'s remote API token in the settings of the Metrolist skill</string>
+    <string name="skill_metrolist_not_running">I can\'t reach Metrolist. Turn on its remote API under Integrations</string>
+    <string name="skill_metrolist_bad_token">Metrolist rejected the token. Create a new one under Integrations, Remote API</string>
+    <string name="skill_metrolist_failed">Metrolist couldn\'t do that</string>
+    <string name="skill_metrolist_done">Okay</string>
+    <string name="skill_metrolist_nothing_playing">Nothing is playing in Metrolist</string>
+    <string name="skill_metrolist_song_not_found">I couldn\'t find %1$s</string>
+    <string name="skill_metrolist_no_playlists">You have no playlists in Metrolist</string>
+    <string name="skill_metrolist_playlist_not_found">I couldn\'t find the playlist %1$s. You have: %2$s</string>
+    <string name="skill_metrolist_playing">Playing %1$s</string>
+    <string name="skill_metrolist_playing_by">Playing %1$s by %2$s</string>
+    <string name="skill_metrolist_playing_playlist">Playing the playlist %1$s</string>
+    <string name="skill_metrolist_playing_playlist_shuffled">Shuffling the playlist %1$s</string>
+    <string name="skill_metrolist_title_by">%1$s by %2$s</string>
+    <string name="skill_metrolist_now_playing">Now playing: %1$s</string>
+    <string name="skill_metrolist_now_paused">Paused: %1$s</string>
 </resources>

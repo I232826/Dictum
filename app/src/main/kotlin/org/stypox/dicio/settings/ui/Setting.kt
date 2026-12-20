@@ -286,10 +286,13 @@ class StringSetting(
     private val icon: ImageVector? = null,
     private val description: String? = null,
     private val descriptionWhenEmpty: String? = null,
+    /** fork: what to show instead of the value itself, e.g. for secrets */
+    private val displayValue: (@Composable (String) -> String)? = null,
 ) : SettingWithValue<String> {
     @Composable
     override fun Render(value: String, onValueChange: (String) -> Unit) {
         var dialogOpen by rememberSaveable { mutableStateOf(false) }
+        val shownValue = if (value.isEmpty()) value else displayValue?.invoke(value) ?: value
 
         SettingsItem(
             modifier = Modifier.clickable { dialogOpen = true },
@@ -298,12 +301,12 @@ class StringSetting(
             description = if (value.isEmpty()) {
                 descriptionWhenEmpty ?: description
             } else if (description == null) {
-                value
+                shownValue
             } else {
                 stringResource(
                     R.string.settings_description_with_value,
                     description,
-                    value
+                    shownValue
                 )
             },
         )

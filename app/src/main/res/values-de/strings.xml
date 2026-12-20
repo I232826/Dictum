@@ -353,4 +353,27 @@
     <string name="skill_ai_handoff_browser_button">Im Browser suchen</string>
     <string name="pref_wake_sensitivity">Empfindlichkeit des Aktivierungsworts</string>
     <string name="pref_wake_sensitivity_summary">%1$d von 10. Höher reagiert leichter, aber auch auf ähnliche Wörter</string>
+    <string name="skill_name_metrolist">Metrolist</string>
+    <string name="skill_sentence_example_metrolist">Spiel One More Time von Daft Punk</string>
+    <string name="pref_metrolist_token">Token der Remote-API</string>
+    <string name="pref_metrolist_token_empty">In Metrolist: Integrationen, Remote-API, einschalten, Client hinzufügen, dann den Token hier einfügen</string>
+    <string name="pref_metrolist_token_set">Token gespeichert</string>
+    <string name="pref_metrolist_port">Port der Remote-API</string>
+    <string name="pref_metrolist_port_default">Standard (%1$d)</string>
+    <string name="skill_metrolist_no_token">Trag zuerst den Token der Metrolist-Remote-API in den Einstellungen des Metrolist-Skills ein</string>
+    <string name="skill_metrolist_not_running">Ich erreiche Metrolist nicht. Schalte dort unter Integrationen die Remote-API ein</string>
+    <string name="skill_metrolist_bad_token">Metrolist hat den Token abgelehnt. Erstelle unter Integrationen, Remote-API einen neuen</string>
+    <string name="skill_metrolist_failed">Das hat in Metrolist nicht geklappt</string>
+    <string name="skill_metrolist_done">Okay</string>
+    <string name="skill_metrolist_nothing_playing">In Metrolist läuft gerade nichts</string>
+    <string name="skill_metrolist_song_not_found">Ich habe %1$s nicht gefunden</string>
+    <string name="skill_metrolist_no_playlists">Du hast keine Playlists in Metrolist</string>
+    <string name="skill_metrolist_playlist_not_found">Die Playlist %1$s habe ich nicht gefunden. Du hast: %2$s</string>
+    <string name="skill_metrolist_playing">Ich spiele %1$s</string>
+    <string name="skill_metrolist_playing_by">Ich spiele %1$s von %2$s</string>
+    <string name="skill_metrolist_playing_playlist">Ich spiele die Playlist %1$s</string>
+    <string name="skill_metrolist_playing_playlist_shuffled">Ich spiele die Playlist %1$s gemischt</string>
+    <string name="skill_metrolist_title_by">%1$s von %2$s</string>
+    <string name="skill_metrolist_now_playing">Gerade läuft %1$s</string>
+    <string name="skill_metrolist_now_paused">Pausiert: %1$s</string>
 </resources>

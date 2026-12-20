@@ -1,0 +1,37 @@
+play_playlist:
+  - play|start (my|the)? playlist .playlist. (on|in|with) metrolist
+  - play|start (my|the)? playlist .playlist.
+  - play|start (my|the)? .playlist. playlist
+
+shuffle_playlist:
+  - shuffle (my|the)? playlist? .playlist. (playlist)?
+  - play|start (my|the)? playlist .playlist. shuffled|(on shuffle)|(in random order)
+
+play:
+  - play (on|in|with) metrolist .song.
+  - play .song. (on|in|with) metrolist
+  - play (me)? .song.
+  - i want to hear|listen to .song.
+  - put on .song.
+
+now_playing:
+  - what is|whats playing (on|in) metrolist?
+  - what is|whats (this|that) song|track
+  - what song|track is (this|that|playing)
+  - who sings|is (this|that) (song|track)?
+
+pause:
+  - metrolist pause|stop
+  - pause|stop metrolist
+
+resume:
+  - metrolist resume|continue|play
+  - resume|continue metrolist
+
+next:
+  - metrolist next|skip (song|track)?
+  - next song|track (on|in) metrolist
+
+previous:
+  - metrolist previous|back (song|track)?
+  - previous song|track (on|in) metrolist

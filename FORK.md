@@ -126,6 +126,19 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   (`ui/home/InteractionComponents.kt`), and the panel brings itself fully into view when it moves
   or a page loads (`SearchBrowserPanel`). (4) Default "maximum silence before speech" 4 instead
   of 2: Parakeet now waits 12 s instead of 6 s for an answer or the next command.
+- 2026-12-20: **Metrolist skill** (`skills/metrolist/`, sentences `metrolist.yml` de/en, settings
+  `skill_settings_metrolist.proto`), built from the planning thread's scaffold with the field names
+  corrected from Metrolist's `RemoteApi.kt`. Uses Metrolist's local remote API
+  (`http://127.0.0.1:8765/api/v1`, bearer token from Metrolist > Integrations > Remote API):
+  "spiel <Song/Künstler>" searches (`search_songs`) and plays the best match with the other
+  results queued after it; "spiel die Playlist <Name>" (also "gemischt") plays a library
+  playlist, matched loosely by name; "was läuft gerade?" (`now_playing`); pause / resume / next /
+  previous when "Metrolist" is said (plain "pause" / "nächstes Lied" stay with the media skill,
+  whose media keys reach Metrolist too). If the API doesn't answer, Metrolist is opened (its
+  server only runs while it is open) and polled for up to 8 s. Only built when Metrolist
+  (`com.metrolist.music`) is installed. The token is shown as "Token gespeichert" in the settings
+  (new `displayValue` of `StringSetting`). Cleartext HTTP is allowed for 127.0.0.1/localhost only
+  (`res/xml/network_security_config.xml`).
 
 ## To do
 
@@ -139,6 +152,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   shows only the one that ends first, so a bubble follows its timer only while that is the one:
   pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
+- Metrolist: not tested against the real API yet (needs a token). Searching needs internet,
+  since Metrolist asks YouTube Music.
 - Wake word: false wake-ups over a whole day are untested, also at the new default sensitivity 7. Known sherpa-onnx bug #3990: about 1 in 10 phrases spoken after
   silence is missed. Only English phrases (no German KWS model exists).
 - Search: DuckDuckGo's HTML endpoint answered every test search from the phone with a captcha, so in
