@@ -19,3 +19,10 @@ snooze:
   - schlummer<n|e?>
   - snooze
   - (den)? wecker|alarm schlummern|später|spaeter
+
+list:
+  - zeig<e?> (mir)? (meine|alle|die)? wecker|alarme|erinnerungen
+  - welche wecker|alarme|erinnerungen (habe|hab) ich (gestellt)?
+  - welche wecker|alarme|erinnerungen sind (gestellt|an|aktiv)
+  - (meine|alle)? wecker|alarme|erinnerungen (anzeigen|zeigen|auflisten)
+  - wann klingelt (mein|der)? (nächster|naechster)? wecker

@@ -10,7 +10,7 @@ class AlarmReceiver : BroadcastReceiver() {
         val id = intent.getIntExtra(AlarmScheduler.EXTRA_ID, -1)
         when (intent.action) {
             ACTION_FIRE -> AlarmScheduler.fire(context, id)
-            ACTION_OFF -> AlarmScheduler.delete(context, id)
+            ACTION_OFF -> AlarmScheduler.dismiss(context, id)
             ACTION_SNOOZE -> AlarmScheduler.snooze(context, id)
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED -> AlarmScheduler.rescheduleAll(context)

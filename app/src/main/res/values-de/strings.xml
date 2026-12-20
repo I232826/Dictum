@@ -430,4 +430,12 @@
     <string name="skill_alarm_none">Es ist kein Wecker gestellt</string>
     <string name="skill_alarm_not_ringing">Gerade klingelt kein Wecker</string>
     <string name="skill_alarm_snoozed_until">Schlummert bis %1$s</string>
+    <string name="skill_alarm_every_day">täglich</string>
+    <string name="skill_alarm_workdays">werktags</string>
+    <string name="skill_alarm_weekend">am Wochenende</string>
+    <string name="skill_alarm_on_days">%1$s</string>
+    <plurals name="skill_alarm_list">
+        <item quantity="one">Ein Wecker gestellt, %2$s</item>
+        <item quantity="other">%1$d Wecker gestellt, der nächste %2$s</item>
+    </plurals>
 </resources>

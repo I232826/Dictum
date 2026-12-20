@@ -438,4 +438,12 @@
     <string name="skill_alarm_none">There are no alarms set</string>
     <string name="skill_alarm_not_ringing">No alarm is ringing right now</string>
     <string name="skill_alarm_snoozed_until">Snoozed until %1$s</string>
+    <string name="skill_alarm_every_day">every day</string>
+    <string name="skill_alarm_workdays">on weekdays</string>
+    <string name="skill_alarm_weekend">at weekends</string>
+    <string name="skill_alarm_on_days">on %1$s</string>
+    <plurals name="skill_alarm_list">
+        <item quantity="one">One alarm set, %2$s</item>
+        <item quantity="other">%1$d alarms set, the next one %2$s</item>
+    </plurals>
 </resources>

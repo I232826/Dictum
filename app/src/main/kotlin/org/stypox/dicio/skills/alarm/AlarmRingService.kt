@@ -36,7 +36,7 @@ class AlarmRingService : Service() {
     private var vibrator: Vibrator? = null
     private val handler = Handler(Looper.getMainLooper())
     private val timeout = Runnable {
-        AlarmRepository.ringing.value?.let { AlarmScheduler.delete(this, it) } ?: stopRinging()
+        AlarmRepository.ringing.value?.let { AlarmScheduler.dismiss(this, it) } ?: stopRinging()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null

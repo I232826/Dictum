@@ -10,32 +10,39 @@ import org.dicio.skill.standard.StandardRecognizerSkill
 import org.stypox.dicio.sentences.Sentences.Alarm
 import org.stypox.dicio.skills.timer.ClockTimerSetOutput
 import org.stypox.dicio.skills.timer.ClockTimers
+import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
 /**
- * Fork: "weck mich morgen um 7", "stell einen Wecker auf halb acht", "erinnere mich um 18 Uhr an
- * den Müll", "Wecker aus", "schlummern". Clock times become alarms that this app rings itself
+ * Fork: "weck mich morgen um 7", "stell einen Wecker auf halb acht", "weck mich werktags um 6",
+ * "erinnere mich um 18 Uhr an den Müll", "Wecker aus", "schlummern", "zeig meine Wecker". Clock times become alarms that this app rings itself
  * ([AlarmScheduler]), so they can be snoozed, turned off and deleted, and vanish once done.
  * Relative times ("in 20 Minuten") become a timer in the Clock app, like the timer skill does.
  */
 class AlarmSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerData<Alarm>) :
     StandardRecognizerSkill<Alarm>(correspondingSkillInfo, data) {
 
-    // the duration of "in 20 Minuten" in the input last scored, which is the one being answered
+    // "in 20 Minuten" and "werktags" in the input last scored, which is the one being answered
     @Volatile
     private var lastRelative: Duration? = null
+    @Volatile
+    private var lastRepeat: Set<DayOfWeek> = emptySet()
 
     override fun score(ctx: SkillContext, input: String): Pair<Score, Alarm> {
         lastRelative = relativeDuration(ctx, input)
-        return super.score(ctx, input)
+        // the repeat words are taken out, so that the time and the label are recognized as usual
+        val repeat = AlarmRepeat.parse(input)
+        lastRepeat = repeat?.first ?: emptySet()
+        return super.score(ctx, repeat?.second ?: input)
     }
 
     override suspend fun generateOutput(ctx: SkillContext, inputData: Alarm): SkillOutput {
         return when (inputData) {
             is Alarm.Stop -> stop(ctx)
             is Alarm.Snooze -> snooze(ctx)
+            is Alarm.List -> AlarmOutput.ListAll
             is Alarm.Set, is Alarm.Remind -> {
                 val reminder = inputData is Alarm.Remind
                 val label = cleanLabel(
@@ -44,11 +51,14 @@ class AlarmSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerData
                 val time = if (inputData is Alarm.Set) inputData.time
                     else (inputData as Alarm.Remind).time
                 val relative = lastRelative
+                val repeat = lastRepeat
                 if (time == null) {
                     // "stell einen Wecker" / "erinnere mich an X": ask for the time
-                    AlarmOutput.AskTime(reminder) { t, rel -> set(ctx, t, rel, label, reminder) }
+                    AlarmOutput.AskTime(reminder) { t, rel ->
+                        set(ctx, t, rel, label, reminder, repeat)
+                    }
                 } else {
-                    set(ctx, time, relative, label, reminder)
+                    set(ctx, time, relative, label, reminder, repeat)
                 }
             }
         }
@@ -72,21 +82,29 @@ class AlarmSkill(correspondingSkillInfo: SkillInfo, data: StandardRecognizerData
             relative: Duration?,
             label: String?,
             reminder: Boolean,
+            repeat: Set<DayOfWeek> = emptySet(),
         ): SkillOutput {
-            Log.i(TAG, "Setting ${if (reminder) "reminder" else "alarm"} for $time (relative $relative)")
+            Log.i(TAG, "Setting ${if (reminder) "reminder" else "alarm"} for $time " +
+                "(relative $relative, repeat $repeat)")
             // "in 20 Minuten" is a timer: the Clock app counts it down and deletes it afterwards
             if (relative != null && ClockTimers.set(ctx.android, relative, label)) {
                 return ClockTimerSetOutput(relative.toMillis(), label)
             }
             val now = LocalDateTime.now()
-            val rings = if (relative != null) now.plus(relative) else ringTime(now, time)
-            val entry = AlarmScheduler.add(ctx.android, rings, label, reminder)
-            return AlarmOutput.Set(entry.id, rings, label, reminder, setAt = now)
+            val rings = when {
+                relative != null -> now.plus(relative)
+                repeat.isNotEmpty() -> AlarmRepeat.next(now, time.hour, time.minute, repeat)
+                else -> ringTime(now, time)
+            }
+            val entry = AlarmScheduler.add(
+                ctx.android, rings, label, reminder, if (relative != null) emptySet() else repeat
+            )
+            return AlarmOutput.Set(entry.id, rings, label, reminder, entry.repeat, setAt = now)
         }
 
         private fun stop(ctx: SkillContext): SkillOutput {
             AlarmRepository.ringing.value?.let {
-                AlarmScheduler.delete(ctx.android, it)
+                AlarmScheduler.dismiss(ctx.android, it)
                 return AlarmOutput.Stopped
             }
             val next = AlarmRepository.next(ctx.android) ?: return AlarmOutput.NoneSet

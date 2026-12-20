@@ -8,6 +8,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.ZoneId
 
 /** Fork: one alarm or reminder that this app rings itself. */
 data class AlarmEntry(
@@ -15,6 +18,11 @@ data class AlarmEntry(
     val epochMillis: Long,
     val label: String?,
     val reminder: Boolean,
+    /** the weekdays it repeats on, empty for a one-off */
+    val repeat: Set<DayOfWeek> = emptySet(),
+    /** the time of day it rings at, which a snooze doesn't change */
+    val hour: Int = 0,
+    val minute: Int = 0,
 )
 
 /**
@@ -46,9 +54,19 @@ object AlarmRepository {
     fun next(context: Context): AlarmEntry? = alarms(context).value.minByOrNull { it.epochMillis }
 
     @Synchronized
-    fun add(context: Context, epochMillis: Long, label: String?, reminder: Boolean): AlarmEntry {
+    fun add(
+        context: Context,
+        epochMillis: Long,
+        label: String?,
+        reminder: Boolean,
+        repeat: Set<DayOfWeek>,
+    ): AlarmEntry {
         val list = alarms(context).value
-        val entry = AlarmEntry((list.maxOfOrNull { it.id } ?: 0) + 1, epochMillis, label, reminder)
+        val local = Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault())
+        val entry = AlarmEntry(
+            (list.maxOfOrNull { it.id } ?: 0) + 1, epochMillis, label, reminder,
+            repeat, local.hour, local.minute,
+        )
         save(context, list + entry)
         return entry
     }
@@ -70,6 +88,9 @@ object AlarmRepository {
                 put("time", a.epochMillis)
                 a.label?.let { put("label", it) }
                 put("reminder", a.reminder)
+                put("repeat", AlarmRepeat.toMask(a.repeat))
+                put("hour", a.hour)
+                put("minute", a.minute)
             })
         }
         try {
@@ -85,11 +106,15 @@ object AlarmRepository {
             val json = JSONArray(file.readText())
             (0 until json.length()).map { i ->
                 val o = json.getJSONObject(i)
+                val local = Instant.ofEpochMilli(o.getLong("time")).atZone(ZoneId.systemDefault())
                 AlarmEntry(
                     id = o.getInt("id"),
                     epochMillis = o.getLong("time"),
                     label = o.optString("label").takeIf { o.has("label") && it.isNotEmpty() },
                     reminder = o.optBoolean("reminder"),
+                    repeat = AlarmRepeat.fromMask(o.optInt("repeat")),
+                    hour = o.optInt("hour", local.hour),
+                    minute = o.optInt("minute", local.minute),
                 )
             }.sortedBy { it.epochMillis }
         }

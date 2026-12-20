@@ -18,3 +18,8 @@ stop:
 
 snooze:
   - snooze (the|my)? alarm?
+
+list:
+  - show|list (me)? (my|all|the)? alarms|reminders
+  - what|which alarms|reminders (do i have|are set|are on)
+  - when (does|will) my (next)? alarm (ring|go off)

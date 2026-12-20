@@ -172,6 +172,11 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   Wecker" turns off the ringing alarm, else deletes the next one; "schlummern" snoozes. Relative
   times ("in 20 Minuten") become a Clock timer instead. Alarms are stored in `files/alarms.json`
   and rescheduled after a reboot or update. Unit test `AlarmSkillTest`.
+  Repeating alarms (`AlarmRepeat`): "werktags", "täglich", "am Wochenende", "jeden Montag",
+  "montags und donnerstags", "every day", "on weekdays", "every Monday". A plain "am Montag" is a
+  one-off. "Aus" moves a repeating alarm on to its next day; "Löschen" removes it altogether.
+  "zeig meine Wecker" / "welche Wecker habe ich" lists all alarms, the next first, each with a
+  delete button. Unit test `AlarmRepeatTest`.
 
 ## To do
 
@@ -191,9 +196,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   it in place, this app may not be able to read it any more; then choose the folder in the
   settings.
 - Alarms: tested on the Pixel 7 by typing (clock time rings, "Aus" on the notification, "Für
-  wann?" + "in einer Minute" gives a Clock timer). Not tested yet: snooze, the full-screen screen
-  on the lock screen, voice "Wecker aus"/"schlummern", rescheduling after a reboot. No repeating
-  alarms (weekdays) and no list of all alarms yet.
+  wann?" + "in einer Minute" gives a Clock timer, "werktags um 6", "täglich um ..." rang and moved
+  on to the next day after "Aus", "zeig meine Wecker"). Not tested yet: snooze, the full-screen
+  screen on the lock screen, voice "schlummern", rescheduling after a reboot.
 - Metrolist: tested on the Pixel 7 with Metrolist 14.2.0 (now playing, pause/resume, next,
   song search + play, playlist by name, unknown playlist lists yours). Searching needs
   internet, since Metrolist asks YouTube Music.

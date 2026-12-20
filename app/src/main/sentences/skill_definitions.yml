@@ -110,6 +110,7 @@ skills:
             type: string
       - id: stop
       - id: snooze
+      - id: list
 
   - id: joke
     specificity: high

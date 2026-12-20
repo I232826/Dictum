@@ -16,11 +16,13 @@ import androidx.compose.material.icons.filled.AlarmOn
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Snooze
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,6 +52,7 @@ import org.dicio.skill.skill.Specificity
 import org.stypox.dicio.R
 import org.stypox.dicio.io.graphical.HeadlineSpeechSkillOutput
 import org.stypox.dicio.util.getString
+import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -120,8 +124,91 @@ sealed interface AlarmOutput : SkillOutput {
     class Deleted(private val entry: AlarmEntry) : AlarmOutput, HeadlineSpeechSkillOutput {
         override fun getSpeechOutput(ctx: SkillContext) = ctx.getString(
             R.string.skill_alarm_deleted_speech,
-            whenText(ctx, entry.localTime()),
+            entryWhen(ctx, entry),
         )
+    }
+
+    /** "zeig meine Wecker": all alarms, the next first, each with a delete button. */
+    data object ListAll : AlarmOutput {
+        override fun getSpeechOutput(ctx: SkillContext): String {
+            val alarms = AlarmRepository.alarms(ctx.android).value
+            val next = alarms.firstOrNull() ?: return ctx.getString(R.string.skill_alarm_none)
+            return ctx.android.resources.getQuantityString(
+                R.plurals.skill_alarm_list, alarms.size, alarms.size, entryWhen(ctx, next)
+            )
+        }
+
+        @Composable
+        override fun GraphicalOutput(ctx: SkillContext) {
+            val alarms by AlarmRepository.alarms(ctx.android).collectAsState()
+            val ringingId by AlarmRepository.ringing.collectAsState()
+            if (alarms.isEmpty()) {
+                Text(
+                    text = ctx.getString(R.string.skill_alarm_none),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(8.dp),
+                )
+                return
+            }
+            Column(modifier = Modifier.fillMaxWidth()) {
+                for (entry in alarms) {
+                    key(entry.id) {
+                        AlarmRow(ctx, entry, ringing = ringingId == entry.id)
+                    }
+                }
+            }
+        }
+
+        @Composable
+        private fun AlarmRow(ctx: SkillContext, entry: AlarmEntry, ringing: Boolean) {
+            val time = entry.localTime()
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = when {
+                        ringing -> Icons.Default.AlarmOn
+                        entry.repeat.isNotEmpty() -> Icons.Default.Repeat
+                        entry.reminder -> Icons.Default.NotificationsActive
+                        else -> Icons.Default.Alarm
+                    },
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp),
+                )
+                Spacer(Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = formatTime(ctx, time),
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            fontFeatureSettings = "tnum",
+                        ),
+                        fontWeight = FontWeight.Medium,
+                    )
+                    Text(
+                        text = listOfNotNull(
+                            entry.label ?: ctx.getString(
+                                if (entry.reminder) R.string.skill_alarm_reminder_name
+                                else R.string.skill_alarm_default_name
+                            ),
+                            entry.repeat.takeIf { it.isNotEmpty() }?.let { repeatText(ctx, it) },
+                            if (ringing) ctx.getString(R.string.skill_alarm_due)
+                                else dayText(ctx, time, LocalDateTime.now()),
+                        ).joinToString(" · "),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                    )
+                }
+                IconButton(onClick = { AlarmScheduler.delete(ctx.android, entry.id) }) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = ctx.getString(R.string.skill_alarm_delete),
+                    )
+                }
+            }
+        }
     }
 
     /** The alarm card: counts down, can be deleted, and snoozed or turned off while ringing. */
@@ -130,10 +217,13 @@ sealed interface AlarmOutput : SkillOutput {
         private val rings: LocalDateTime,
         private val label: String?,
         private val reminder: Boolean,
+        private val repeat: kotlin.collections.Set<DayOfWeek>,
         private val setAt: LocalDateTime,
     ) : AlarmOutput {
         override fun getSpeechOutput(ctx: SkillContext): String {
-            val whenText = whenText(ctx, rings)
+            val whenText = if (repeat.isEmpty()) whenText(ctx, rings) else ctx.getString(
+                R.string.skill_alarm_when, repeatText(ctx, repeat), formatTime(ctx, rings)
+            )
             return when {
                 reminder && label != null ->
                     ctx.getString(R.string.skill_alarm_remind, whenText, label)
@@ -229,8 +319,10 @@ sealed interface AlarmOutput : SkillOutput {
                                 snoozed -> ctx.getString(
                                     R.string.skill_alarm_snoozed_until, formatTime(ctx, ringsAt)
                                 ) + " · " + untilText(ctx, remaining)
-                                else -> dayText(ctx, ringsAt, now)
-                                    .replaceFirstChar { it.uppercase() } +
+                                else -> listOfNotNull(
+                                    repeat.takeIf { it.isNotEmpty() }?.let { repeatText(ctx, it) },
+                                    dayText(ctx, ringsAt, now),
+                                ).joinToString(" · ").replaceFirstChar { it.uppercase() } +
                                     " · " + untilText(ctx, remaining)
                             },
                             style = MaterialTheme.typography.bodyMedium,
@@ -248,7 +340,7 @@ sealed interface AlarmOutput : SkillOutput {
                                 ButtonIcon(Icons.Default.Snooze)
                                 Text(ctx.getString(R.string.skill_alarm_snooze))
                             }
-                            Button(onClick = { AlarmScheduler.delete(ctx.android, id) }) {
+                            Button(onClick = { AlarmScheduler.dismiss(ctx.android, id) }) {
                                 ButtonIcon(Icons.Default.AlarmOff)
                                 Text(ctx.getString(R.string.skill_alarm_off))
                             }
@@ -289,6 +381,23 @@ sealed interface AlarmOutput : SkillOutput {
 
         fun formatTime(ctx: SkillContext, time: LocalDateTime): String =
             time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(ctx.locale))
+
+        /** "werktags", "täglich", "am Wochenende", "Mo, Mi" */
+        fun repeatText(ctx: SkillContext, days: kotlin.collections.Set<DayOfWeek>): String = when (days) {
+            AlarmRepeat.EVERY_DAY -> ctx.getString(R.string.skill_alarm_every_day)
+            AlarmRepeat.WORKDAYS -> ctx.getString(R.string.skill_alarm_workdays)
+            AlarmRepeat.WEEKEND -> ctx.getString(R.string.skill_alarm_weekend)
+            else -> ctx.getString(
+                R.string.skill_alarm_on_days, AlarmRepeat.shortNames(days, ctx.locale)
+            )
+        }
+
+        /** "morgen um 07:30", for a repeating alarm "werktags um 07:30" */
+        fun entryWhen(ctx: SkillContext, entry: AlarmEntry): String =
+            if (entry.repeat.isEmpty()) whenText(ctx, entry.localTime()) else ctx.getString(
+                R.string.skill_alarm_when, repeatText(ctx, entry.repeat),
+                formatTime(ctx, entry.localTime()),
+            )
 
         /** "heute" / "morgen" / "am Montag" */
         fun dayText(ctx: SkillContext, time: LocalDateTime, now: LocalDateTime): String {

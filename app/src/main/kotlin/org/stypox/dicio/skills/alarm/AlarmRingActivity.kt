@@ -106,7 +106,7 @@ class AlarmRingActivity : ComponentActivity() {
                                 modifier = Modifier.weight(1f).height(72.dp),
                             ) { Text(stringResource(R.string.skill_alarm_snooze), fontSize = 18.sp) }
                             Button(
-                                onClick = { AlarmScheduler.delete(this@AlarmRingActivity, id) },
+                                onClick = { AlarmScheduler.dismiss(this@AlarmRingActivity, id) },
                                 modifier = Modifier.weight(1f).height(72.dp),
                             ) { Text(stringResource(R.string.skill_alarm_off), fontSize = 18.sp) }
                         }
