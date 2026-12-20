@@ -132,8 +132,9 @@ other apps); it is only for testing and is not meant to be pushed.
   downloading, unzipping or loading it does nothing. Uses `reinitializeToReleaseResources()`, which
   already exists for this.
 - **Tested:** the release itself in the fork (Parakeet), where it fixed the lag. The idle check is
-  new on this branch and in the fork (`ffebab9`), so the phone test is still to do (the side-menu popup doesn't count, it
-  never runs commands): open the
+  new on this branch and in the fork (`ffebab9`), so part of the phone test is still to do. On 2026-12-20 the main mic button worked in the
+  upstream test build (commands ran); the side-menu popup doesn't count, it never runs commands.
+  Still open: open the
   popup from another app's microphone button, leave it listening for over a minute, and make sure
   it isn't cut off.
 
