@@ -6,6 +6,8 @@ import android.content.Intent.ACTION_ASSIST
 import android.content.Intent.ACTION_VOICE_COMMAND
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -90,14 +92,23 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    // The speech model takes ~650 MB of RAM, so don't keep it while the app is in the background
+    private val releaseHandler = Handler(Looper.getMainLooper())
+    private val releaseSttRunnable = Runnable {
+        if (isInForeground <= 0) sttInputDevice.reinitializeToReleaseResources()
+    }
+
     override fun onStart() {
         isInForeground += 1
+        releaseHandler.removeCallbacks(releaseSttRunnable)
         super.onStart()
     }
 
     override fun onStop() {
         super.onStop()
         isInForeground -= 1
+        releaseHandler.removeCallbacks(releaseSttRunnable)
+        releaseHandler.postDelayed(releaseSttRunnable, RELEASE_STT_IN_BACKGROUND_MILLIS)
 
         // once the activity is swiped away from the lock screen (or put in the background in any
         // other way), we don't want to show it on the lock screen anymore
@@ -161,7 +172,18 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // the system is short on memory and we're in the background: free the model right away
+        @Suppress("DEPRECATION")
+        if (isInForeground <= 0 && level >= TRIM_MEMORY_BACKGROUND) {
+            releaseHandler.removeCallbacks(releaseSttRunnable)
+            releaseSttRunnable.run()
+        }
+    }
+
     override fun onDestroy() {
+        releaseHandler.removeCallbacks(releaseSttRunnable)
         // the wake word service remains active in the background,
         // so we need to release resources that it does not need manually
         sttInputDevice.reinitializeToReleaseResources()
@@ -171,6 +193,7 @@ class MainActivity : BaseActivity() {
 
     companion object {
         private const val INTENT_BACKOFF_MILLIS = 100L
+        private const val RELEASE_STT_IN_BACKGROUND_MILLIS = 60_000L
         private val TAG = MainActivity::class.simpleName
         const val ACTION_WAKE_WORD = "org.stypox.dicio.MainActivity.ACTION_WAKE_WORD"
 

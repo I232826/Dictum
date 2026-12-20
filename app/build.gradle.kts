@@ -50,6 +50,8 @@ android {
 
     buildTypes {
         debug {
+            // not debuggable: debuggable apps run without most ART optimizations and lag a lot
+            isDebuggable = providers.gradleProperty("forkDebuggable").orNull == "true"
             var normalizedGitBranch = gitBranch().replaceFirst("^[^A-Za-z]+", "").replace(Regex("[^0-9A-Za-z]+"), "")
             applicationIdSuffix = ".$normalizedGitBranch"
             versionNameSuffix = "-$normalizedGitBranch"

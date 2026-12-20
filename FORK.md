@@ -139,6 +139,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   (`com.metrolist.music`) is installed. The token is shown as "Token gespeichert" in the settings
   (new `displayValue` of `StringSetting`). Cleartext HTTP is allowed for 127.0.0.1/localhost only
   (`res/xml/network_security_config.xml`).
+- 2026-12-20: **Less lag.** The debug build is no longer debuggable (`isDebuggable` only with
+  `-PforkDebuggable=true`): debuggable apps run without most ART optimizations; on the Pixel 7
+  janky frames went from 25 % to 0.2 %. The Parakeet model (~650 MB RAM) is now released 60 s after
+  the app goes to the background, or at once on `onTrimMemory` (MainActivity); before, it stayed
+  loaded until the activity was destroyed. App RAM in background: 1 GB → 260 MB. Downside: the
+  first voice input after returning reloads the model (a few seconds).
 
 ## To do
 
