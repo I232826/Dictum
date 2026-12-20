@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import org.stypox.dicio.di.SttInputDeviceWrapper
 import org.stypox.dicio.di.WakeDeviceWrapper
 import org.stypox.dicio.eval.SkillEvaluator
+import org.stypox.dicio.io.input.SttState
 import org.stypox.dicio.io.wake.WakeService
 import org.stypox.dicio.io.wake.WakeState.Loaded
 import org.stypox.dicio.io.wake.WakeState.Loading
@@ -92,10 +93,22 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    // The speech model takes ~650 MB of RAM, so don't keep it while the app is in the background
+    // The speech model takes ~650 MB of RAM, so don't keep it while the app is in the background.
+    // The STT popup and the STT service use the same model, so it is only released when it is
+    // loaded and idle; while it is listening, releasing is tried again later.
     private val releaseHandler = Handler(Looper.getMainLooper())
-    private val releaseSttRunnable = Runnable {
-        if (isInForeground <= 0) sttInputDevice.reinitializeToReleaseResources()
+    private val releaseSttRunnable = object : Runnable {
+        override fun run() {
+            if (isInForeground > 0) {
+                return
+            }
+            when (sttInputDevice.uiState.value) {
+                SttState.Loaded -> sttInputDevice.reinitializeToReleaseResources()
+                SttState.Listening, SttState.WaitingForResult ->
+                    releaseHandler.postDelayed(this, RELEASE_STT_IN_BACKGROUND_MILLIS)
+                else -> {} // not loaded, or downloading/loading: leave it alone
+            }
+        }
     }
 
     override fun onStart() {
