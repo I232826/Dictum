@@ -14,7 +14,8 @@ what order, and what has to happen first. State as of 2026-12-20. Nothing has be
 
   For us this means: before a PR goes up, you read the whole diff, understand every choice, change
   what you would do differently, and write the PR text yourself. I can explain any part, but the
-  PR has to be yours.
+  PR has to be yours. You review every PR before it ships anyway; the notes under "Prepared
+  branches" are written to make that review quicker.
 - **Talk first.** Medium/big changes should be discussed beforehand in the Matrix room
   [#dicio:matrix.org](https://matrix.to/#/#dicio:matrix.org) or in an issue.
 - **Small, focused PRs.** The queue is long. About 30 PRs are open, some since 2023, and little
@@ -53,10 +54,109 @@ what order, and what has to happen first. State as of 2026-12-20. Nothing has be
    dicio-numbers#18; English works without it.
 6. **Notes skill** (`9c9ca71`, `64f030e`, ~870 lines). Local Markdown notes and lists. Ask first;
    #371 (Nextcloud notes) shows interest but was abandoned.
-7. **Understand commands in all system languages** (`ce6c34e`). A design change to how Dicio
+7. **Parakeet speech input and the sherpa-onnx wake word** (`5cf3be8`, `eeca58e`, ~1700 lines).
+   **High priority**: upstream's own speech input and wake word don't work well enough to use, so
+   these two are what makes the app usable. Large new dependency and models, so open an issue or
+   ask on Matrix before any code, with numbers (accuracy, latency, model size, RAM) comparing them
+   with Vosk / OpenWakeWord. #492 and #473 touch the same area. Likely PRs: (a) sherpa-onnx STT as
+   an extra input method next to Vosk, (b) sherpa-onnx keyword spotting as an extra wake word
+   method next to OpenWakeWord, each selectable in the settings, not replacing the existing ones.
+8. **Understand commands in all system languages** (`ce6c34e`). A design change to how Dicio
    picks the language, so it needs an issue and the maintainer's opinion before any code.
-8. **Parakeet speech input and the sherpa-onnx wake word** (`5cf3be8`, `eeca58e`, ~1700 lines).
-   Large new dependency and models. Only after a discussion; #492 and #473 touch the same area.
+
+## Prepared branches (small fixes)
+
+In the separate clone `dicio-upstream/` (next to this folder), each branch starts from upstream
+`main` at `3d1c154`, which is still upstream's latest commit. They hold only the change itself:
+no fork app ID, no `Fork:` comments, no FORK.md. Every branch builds, and upstream's 21 unit tests
+pass on each. Not pushed anywhere. Commit author is the same as the fork's (`I232826`); change it
+with `git commit --amend --reset-author` if you want another identity. `test/all-small-fixes`
+merges all four into one test build (app "Dicio-test/all-small-fixes", installs next to the
+other apps); it is only for testing and is not meant to be pushed.
+
+### 1. `upstream/fix-hardware-enter-double-submit` (1 file, +8 −2)
+
+- **What:** typed input is submitted once instead of twice when Enter is pressed on a hardware
+  keyboard (or with `adb shell input keyevent 66`).
+- **Why:** `Modifier.onKeyEvent` gets both KeyDown and KeyUp for Enter. Both called `onSearch`, so
+  two evaluations ran at the same time, raced on `SkillContext.standardMatchHelper`, and one
+  crashed with a NullPointerException.
+- **Decisions to check:** submit on KeyDown (not KeyUp), and still return `true` for KeyUp so that
+  the Enter release isn't passed on to other handlers.
+- **Tested:** in the fork on the Pixel 7 for days (all the typed tests use Enter). Not yet in an
+  upstream build.
+
+### 2. `upstream/calculator-division` (4 files, +72 −8)
+
+- **What:** divisions are shown as divisions, and dividing by zero gives a message.
+- **Why:** the English number parser reads "two hundred divided by eight" as the fraction 25.
+  Measured on unchanged upstream vs. this branch (calculator skill run in a unit test):
+
+  | Input | Upstream | Branch |
+  |---|---|---|
+  | two hundred divided by eight | `25 = 25` | `200 ÷ 8 = 25` |
+  | twelve over four | `3 = 3` | `12 ÷ 4 = 3` |
+  | seven plus two hundred divided by eight | `7 + 25 = 32` | `7 + 200 ÷ 8 = 32` |
+  | eight divided by zero | ArithmeticException, error screen | "You can't divide by zero", still shows `8 ÷ 0 =` |
+  | three times four | `3 x 4 = 12` | `3 x 4 = 12` |
+
+- **How:** before numbers are parsed, the input is split into chunks of division words and other
+  words (each word is checked with the existing `getOperation`). Only non-division chunks go
+  through `extractNumber().parseMixedWithText()`; neighbouring text parts are merged again, so
+  "divided" + "by" ends up as "divided by" and the list alternates text/number as before, which
+  the rest of `generateOutput` relies on.
+- **Decisions to check:** calling `getOperation` once per word (cost: one small recognizer run
+  per word; fine for calculator-length inputs); catching only `ArithmeticException` around exp4j;
+  `CalculatorOutput` gets an `error` string resource parameter with the old message as default;
+  the error card now also shows the interpretation line when there is one. German string added
+  too (`values-de`), since upstream German translations are added directly in PRs.
+- **Open:** the measurements above came from a throwaway test that reads private fields by
+  reflection, so it isn't in the branch. Upstream may want a real test; that would need the
+  interpretation to be readable (e.g. an `internal` getter).
+- **Tested:** unit-level as above (English); German in the fork on the phone. German only matters
+  upstream once dicio-numbers#18 is merged.
+
+### 3. `upstream/release-stt-in-background` (1 file, +36)
+
+- **What:** the loaded speech model is released when Dicio has been in the background for a
+  minute, or right away when Android sends `onTrimMemory(TRIM_MEMORY_BACKGROUND)` or higher.
+- **Why:** the model stays in RAM while the app is in the background. With bigger models (Parakeet
+  ~650 MB in this fork) the phone got slow; Vosk models are smaller, but they still take RAM for
+  nothing. `WakeService` already does the same, but only once the activity is destroyed.
+- **Decisions to check:** 60 s delay (so quick app switches don't reload the model); it only
+  releases when the state is `SttState.Loaded` (idle). While `Listening` / `WaitingForResult` it
+  retries later, because the STT popup and the STT service share the same model. While
+  downloading, unzipping or loading it does nothing. Uses `reinitializeToReleaseResources()`, which
+  already exists for this.
+- **Tested:** the release itself in the fork (Parakeet), where it fixed the lag. The idle check is
+  new on this branch and in the fork (`ffebab9`), so the phone test is still to do: open the
+  popup from another app's microphone button, leave it listening for over a minute, and make sure
+  it isn't cut off.
+
+### 4. `upstream/short-media-commands` (2 files, +17 −1)
+
+- **What:** short media commands. English: "music pause", "song next", "track back", "skip",
+  "next", "forward", "pause". German: "Musik pause", "Lied vorwärts", "nächstes Lied", "skip", "ein
+  Lied zurück", "Musik an", "weiterspielen".
+- **Why:** with music playing, people say the short form; the long forms ("pause the music") were
+  the only ones that matched.
+- **Decisions to check:** bare "zurück" is left out on purpose, since it is too generic; bare
+  "stopp", "pause", "next", "skip" are in. Check for clashes with the timer's "stop" and the
+  listening skill. In the fork these were tested with Metrolist.
+- **Tested:** in the fork on the phone. Sentence files compile on upstream.
+
+### Dropped from this round
+
+- "Skip a skill whose scoring throws" (part of `533e126`, in `SkillRanker`): it hides crashes in
+  other code instead of fixing them, and `android.util.Log` isn't available in upstream's unit
+  tests. Better raised as a question with the maintainer than sent as a fix.
+
+### Found while preparing (more one-liners for later)
+
+- German typo upstream: `eval_no_match` is "Ich habe ea nicht verstanden" ("es").
+- Upstream's build fails inside a `git worktree`: `app/build.gradle.kts` opens the branch with
+  `Git.open(rootDir)`, which needs a `.git` folder. `FileRepositoryBuilder().findGitDir(rootDir)`
+  would fix it. Also a detached HEAD gives a broken app ID suffix.
 
 ## Keep in the fork
 
@@ -84,6 +184,8 @@ what order, and what has to happen first. State as of 2026-12-20. Nothing has be
 
 ## Suggested start
 
-The quickest wins: test dicio-numbers#18 and #478 and leave review comments (no code from us),
-and send fix 1 (Enter double submit) as a first, tiny PR. That shows the maintainer a human
-behind the contributions before anything big arrives. Then ask on Matrix about the alarm skill.
+1. Review the four prepared branches, then send the Enter fix first, as the smallest one.
+2. Test dicio-numbers#18 and #478 and leave review comments (no code from us).
+3. Open the discussion about sherpa-onnx STT and wake word on Matrix or in an issue, since that
+   is the most important piece and needs the maintainer's agreement before the work.
+4. Then the alarm skill.
