@@ -132,9 +132,9 @@ other apps); it is only for testing and is not meant to be pushed.
   downloading, unzipping or loading it does nothing. Uses `reinitializeToReleaseResources()`, which
   already exists for this.
 - **Tested:** the release itself in the fork (Parakeet), where it fixed the lag. The idle check is
-  new on this branch and in the fork (`ffebab9`). On 2026-12-20 you confirmed it on the phone in
-  the upstream test build: the popup opened from another app's microphone button kept listening
-  for over a minute and wasn't cut off.
+  new on this branch and in the fork (`ffebab9`), so the phone test is still to do: open the
+  popup from another app's microphone button, leave it listening for over a minute, and make sure
+  it isn't cut off.
 
 ### 4. `upstream/short-media-commands` (2 files, +17 −1)
 
