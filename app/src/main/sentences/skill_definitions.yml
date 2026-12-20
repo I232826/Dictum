@@ -67,6 +67,32 @@ skills:
       - id: next
       - id: previous
 
+  - id: notes
+    specificity: high
+    sentences:
+      - id: note
+        captures:
+          - id: text
+            type: string
+      - id: add
+        captures:
+          - id: item
+            type: string
+          - id: list
+            type: string
+      - id: read
+        captures:
+          - id: list
+            type: string
+      - id: remove
+        captures:
+          - id: item
+            type: string
+          - id: list
+            type: string
+      - id: show_notes
+      - id: undo
+
   - id: joke
     specificity: high
     sentences:

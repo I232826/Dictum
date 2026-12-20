@@ -1,0 +1,25 @@
+note:
+  - notier<e?> (mir)? .text.
+  - (neue|eine)? notiz .text.
+  - merk<e?> dir .text.
+  - schreib<e?> (mir)? auf .text.
+
+add:
+  - setz<e?>|schreib<e?>|pack<e?>|tu|tue .item. auf|in (die|meine|unsere|der|meiner)? .list.
+  - füg<e?>|fueg<e?> .item. (zu)? (der|meiner|zur)? .list. hinzu
+
+read:
+  - was steht|ist auf|in (der|meiner|die|meine|unserer)? .list.
+  - lies|lese|zeig<e?> (mir)? (die|meine)? .list. (vor)?
+
+remove:
+  - streich<e?>|lösch<e?>|loesch<e?>|entfern<e?>|nimm .item. von|aus|auf (der|meiner|die|meine)? .list. (runter|raus|weg)?
+
+show_notes:
+  - zeig<e?> (mir)? (meine|alle)? notizen|listen
+  - öffne|oeffne (meine)? notizen
+  - welche listen habe|hab ich
+
+undo:
+  - mach<e?> das rückgängig|rueckgaengig
+  - rückgängig|rueckgaengig (machen)?

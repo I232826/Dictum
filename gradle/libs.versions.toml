@@ -7,6 +7,7 @@ appcompat = "1.7.1"
 coilCompose = "2.7.0"
 composeBom = "2025.09.01"
 datastore = "1.1.7"
+documentfile = "1.1.0"
 desugarJdkLibs = "2.1.5"
 # used in settings.gradle.kts for git dependencies
 dicioNumbers = "2a5111e215a11a16c64c4e8b9690b365d0fcfe62" # fork: PR #18 (German), see settings.gradle.kts
@@ -55,6 +56,7 @@ compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview"
 compose-material3 = { module = "androidx.compose.material3:material3" }
 compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
+documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
 debug-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 debug-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }

@@ -384,4 +384,28 @@
     <string name="skill_metrolist_title_by">%1$s by %2$s</string>
     <string name="skill_metrolist_now_playing">Now playing: %1$s</string>
     <string name="skill_metrolist_now_paused">Paused: %1$s</string>
+    <!-- fork: notes skill -->
+    <string name="skill_name_notes">Notes</string>
+    <string name="skill_sentence_example_notes">Add milk to my shopping list</string>
+    <string name="pref_notes_folder">Notes folder</string>
+    <string name="pref_notes_folder_none">No folder chosen. Tap to choose one (Markdown files, works with Markor or Obsidian)</string>
+    <string name="skill_notes_no_folder">Choose a notes folder in the settings of the notes skill first</string>
+    <string name="skill_notes_folder_unusable">I can\'t write to the notes folder. Please choose it again in the settings</string>
+    <string name="skill_notes_empty">What should I write down?</string>
+    <string name="skill_notes_saved">Noted: %1$s</string>
+    <string name="skill_notes_added">Added %1$s to %2$s</string>
+    <string name="skill_notes_removed">Removed %1$s from %2$s</string>
+    <string name="skill_notes_list_contents">%1$s: %2$s</string>
+    <string name="skill_notes_list_empty">%1$s is empty</string>
+    <string name="skill_notes_list_not_found">I don\'t have a list called %1$s. You have: %2$s</string>
+    <string name="skill_notes_list_not_found_none">I don\'t have a list called %1$s, and no lists yet</string>
+    <string name="skill_notes_item_not_found">I can\'t find %1$s on %2$s</string>
+    <string name="skill_notes_confirm_list">Do you mean %1$s?</string>
+    <string name="skill_notes_confirm_item">Do you mean %1$s?</string>
+    <string name="skill_notes_confirm_create">There is no list %1$s yet. Create it?</string>
+    <string name="skill_notes_overview">You have %1$d lists: %2$s. And %3$d recent notes</string>
+    <string name="skill_notes_overview_empty">You have no lists yet, and %1$d recent notes</string>
+    <string name="skill_notes_undone">Undone</string>
+    <string name="skill_notes_nothing_to_undo">There is nothing to undo</string>
+    <string name="skill_notes_ok">Okay, I\'ll leave it</string>
 </resources>

@@ -26,6 +26,7 @@ import org.stypox.dicio.skills.listening.ListeningInfo
 import org.stypox.dicio.skills.lyrics.LyricsInfo
 import org.stypox.dicio.skills.media.MediaInfo
 import org.stypox.dicio.skills.metrolist.MetrolistInfo
+import org.stypox.dicio.skills.notes.NotesInfo
 import org.stypox.dicio.skills.navigation.NavigationInfo
 import org.stypox.dicio.skills.notify.NotifyInfo
 import org.stypox.dicio.skills.open.OpenInfo
@@ -62,6 +63,7 @@ class SkillHandler @Inject constructor(
         CurrentTimeInfo,
         MediaInfo,
         MetrolistInfo, // fork
+        NotesInfo, // fork
         JokeInfo,
         ListeningInfo(dataStore),
         TranslationInfo,

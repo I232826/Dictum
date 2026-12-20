@@ -376,4 +376,28 @@
     <string name="skill_metrolist_title_by">%1$s von %2$s</string>
     <string name="skill_metrolist_now_playing">Gerade läuft %1$s</string>
     <string name="skill_metrolist_now_paused">Pausiert: %1$s</string>
+    <!-- fork: notes skill -->
+    <string name="skill_name_notes">Notizen</string>
+    <string name="skill_sentence_example_notes">Setz Milch auf die Einkaufsliste</string>
+    <string name="pref_notes_folder">Notizordner</string>
+    <string name="pref_notes_folder_none">Kein Ordner gewählt. Tippen zum Wählen (Markdown-Dateien, passt zu Markor oder Obsidian)</string>
+    <string name="skill_notes_no_folder">Wähle zuerst einen Notizordner in den Einstellungen der Notizen-Fähigkeit</string>
+    <string name="skill_notes_folder_unusable">Ich kann nicht in den Notizordner schreiben. Bitte wähle ihn in den Einstellungen neu</string>
+    <string name="skill_notes_empty">Was soll ich aufschreiben?</string>
+    <string name="skill_notes_saved">Notiert: %1$s</string>
+    <string name="skill_notes_added">%1$s steht jetzt auf %2$s</string>
+    <string name="skill_notes_removed">%1$s ist von %2$s gestrichen</string>
+    <string name="skill_notes_list_contents">%1$s: %2$s</string>
+    <string name="skill_notes_list_empty">%1$s ist leer</string>
+    <string name="skill_notes_list_not_found">Eine Liste %1$s habe ich nicht. Du hast: %2$s</string>
+    <string name="skill_notes_list_not_found_none">Eine Liste %1$s habe ich nicht, und noch gar keine Listen</string>
+    <string name="skill_notes_item_not_found">%1$s finde ich auf %2$s nicht</string>
+    <string name="skill_notes_confirm_list">Meinst du %1$s?</string>
+    <string name="skill_notes_confirm_item">Meinst du %1$s?</string>
+    <string name="skill_notes_confirm_create">Eine Liste %1$s gibt es noch nicht. Soll ich sie anlegen?</string>
+    <string name="skill_notes_overview">Du hast %1$d Listen: %2$s. Und %3$d neue Notizen</string>
+    <string name="skill_notes_overview_empty">Du hast noch keine Listen, und %1$d neue Notizen</string>
+    <string name="skill_notes_undone">Rückgängig gemacht</string>
+    <string name="skill_notes_nothing_to_undo">Da gibt es nichts rückgängig zu machen</string>
+    <string name="skill_notes_ok">Okay, dann lasse ich es</string>
 </resources>

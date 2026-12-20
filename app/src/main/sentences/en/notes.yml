@@ -1,0 +1,23 @@
+note:
+  - (take|make|add)? a? note|memo .text.
+  - remember that .text.
+
+add:
+  - add .item. to|on (my|the)? .list.
+  - put .item. on (my|the)? .list.
+
+read:
+  - what is|whats on|in (my|the)? .list.
+  - read|show (me)? (my|the)? .list.
+
+remove:
+  - remove|delete|(cross off)|(check off)|(tick off) .item. from|off|on (my|the)? .list.
+
+show_notes:
+  - show|open (me)? my? notes
+  - show|list (me)? my? lists
+  - what lists do i have
+
+undo:
+  - undo (that)?
+  - scratch that

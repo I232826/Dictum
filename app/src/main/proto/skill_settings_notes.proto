@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+option java_package = "org.stypox.dicio.skills.notes";
+option java_multiple_files = true;
+
+// Fork: settings of the notes skill
+message SkillSettingsNotes {
+  string folder_uri = 1; // SAF tree URI, empty until a folder is chosen
+}

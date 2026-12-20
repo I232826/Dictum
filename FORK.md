@@ -150,6 +150,17 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   "skip", "vorwärts", "nächstes (Lied)", "pause". English: "music pause|skip|next|back|play",
   "skip", "next", "pause". They send media keys, so they work with any player. A bare "zurück"
   stays with the browser.
+- 2026-12-20: **Notes skill** (`skills/notes/`, sentences `notes.yml` de/en, settings
+  `skill_settings_notes.proto`), built from the planning thread's scaffold. Markdown files in a
+  folder chosen in the skill settings (SAF, new dependency `androidx.documentfile`): `inbox.md`
+  ("notiere …", "merk dir …", one timestamped line each), one checklist `<Name>.md` per list
+  ("setz Milch auf die Einkaufsliste", "was steht auf der Einkaufsliste", "streich Milch von der
+  Einkaufsliste"), `trash.md` for removed items, "zeig meine Notizen" (lists with open items and
+  the last 5 notes), "mach das rückgängig" (last change, in memory only). Names are matched loosely
+  (`NameMatcher`: Einkaufsliste = Einkaufs Liste = Einkauf, typos); when unsure it asks yes/no, and
+  an unknown list is created only after a yes. "lies/zeig X" only counts when it says "Liste", so
+  "zeig mir das Wetter" stays with its skill. Unit test `NameMatcherTest`. The scaffold's alarm
+  reminder is not built yet.
 
 ## To do
 
@@ -163,6 +174,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   shows only the one that ends first, so a bubble follows its timer only while that is the one:
   pausing one of several timers is not shown. The voice stop also only knows AOSP Clock's
   notification (`com.android.deskclock`, ID `Int.MAX_VALUE - 3`).
+- Notes: not tested on the phone yet (phone was disconnected); only `NameMatcherTest` ran.
+  Alarm reminder from the scaffold still to build.
 - Metrolist: tested on the Pixel 7 with Metrolist 14.2.0 (now playing, pause/resume, next,
   song search + play, playlist by name, unknown playlist lists yours). Searching needs
   internet, since Metrolist asks YouTube Music.
