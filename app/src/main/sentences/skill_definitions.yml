@@ -93,6 +93,24 @@ skills:
       - id: show_notes
       - id: undo
 
+  - id: alarm
+    specificity: high
+    sentences:
+      - id: set
+        captures:
+          - id: time
+            type: date_time
+          - id: text
+            type: string
+      - id: remind
+        captures:
+          - id: time
+            type: date_time
+          - id: text
+            type: string
+      - id: stop
+      - id: snooze
+
   - id: joke
     specificity: high
     sentences:

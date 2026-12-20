@@ -407,4 +407,35 @@
     <string name="skill_notes_undone">Undone</string>
     <string name="skill_notes_nothing_to_undo">There is nothing to undo</string>
     <string name="skill_notes_ok">Okay, I\'ll leave it</string>
+    <!-- fork: alarm skill -->
+    <string name="skill_name_alarm">Alarms</string>
+    <string name="skill_sentence_example_alarm">Wake me up tomorrow at 7</string>
+    <string name="skill_alarm_set">Alarm set for %1$s</string>
+    <string name="skill_alarm_set_label">Alarm “%2$s” set for %1$s</string>
+    <string name="skill_alarm_remind">I\'ll remind you %1$s: %2$s</string>
+    <string name="skill_alarm_remind_plain">I\'ll remind you %1$s</string>
+    <string name="skill_alarm_no_time">For when should I set the alarm?</string>
+    <string name="skill_alarm_ask_reminder_time">When should I remind you?</string>
+    <string name="skill_alarm_default_name">Alarm</string>
+    <string name="skill_alarm_reminder_name">Reminder</string>
+    <string name="skill_alarm_today">today</string>
+    <string name="skill_alarm_tomorrow">tomorrow</string>
+    <string name="skill_alarm_on_day">on %1$s</string>
+    <string name="skill_alarm_when">%1$s at %2$s</string>
+    <string name="skill_alarm_in_less">in less than a minute</string>
+    <string name="skill_alarm_in_minutes">in %1$d min</string>
+    <string name="skill_alarm_in_hours_minutes">in %1$d h %2$d min</string>
+    <string name="skill_alarm_due">Ringing now</string>
+    <string name="skill_alarm_channel">Ringing alarms</string>
+    <string name="skill_alarm_snooze">Snooze</string>
+    <string name="skill_alarm_off">Turn off</string>
+    <string name="skill_alarm_delete">Delete</string>
+    <string name="skill_alarm_done">Done</string>
+    <string name="skill_alarm_deleted">Deleted</string>
+    <string name="skill_alarm_deleted_speech">Deleted the alarm for %1$s</string>
+    <string name="skill_alarm_stopped">Alarm turned off</string>
+    <string name="skill_alarm_snoozed">Snoozing for %1$d minutes</string>
+    <string name="skill_alarm_none">There are no alarms set</string>
+    <string name="skill_alarm_not_ringing">No alarm is ringing right now</string>
+    <string name="skill_alarm_snoozed_until">Snoozed until %1$s</string>
 </resources>

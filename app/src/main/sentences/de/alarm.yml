@@ -1,0 +1,21 @@
+set:
+  - weck<e?> mich (bitte)? .time.
+  - stell<e?> (mir)? (einen|den|meinen)? wecker|alarm (auf|für|fuer|um)? .time. (mit dem namen .text.)? (ein)?
+  - (ein|einen|neuer|neuen)? wecker|alarm (auf|für|fuer|um)? .time. (mit dem namen .text.)?
+  - weck<e?> mich (bitte)? (auf)?
+  - stell<e?> (mir)? (einen|den|meinen)? wecker|alarm (ein)?
+
+remind:
+  - erinner<e|n?> mich .time. (an|daran|dass)? .text.
+  - erinner<e|n?> mich (an|daran|dass)? .text. .time.
+  - erinner<e|n?> mich (an|daran|dass)? .text.
+
+stop:
+  - (den|meinen|die)? wecker|alarm|erinnerung aus|stopp|stop|stoppen|löschen|loeschen|abbrechen|ausschalten
+  - lösch<e?>|loesch<e?>|stopp<e?>|stop|beend<e?>|entfern<e?>|streich<e?> (den|meinen|die|meine)? (nächsten|naechsten)? wecker|alarm|erinnerung
+  - mach<e?>|schalt<e?> (den|die)? wecker|alarm|erinnerung aus
+
+snooze:
+  - schlummer<n|e?>
+  - snooze
+  - (den)? wecker|alarm schlummern|später|spaeter

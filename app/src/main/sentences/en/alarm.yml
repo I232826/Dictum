@@ -1,0 +1,20 @@
+set:
+  - wake me (up)? .time.
+  - set (an|my|the)? alarm (for|at)? .time. (called|named .text.)?
+  - (an)? alarm (for|at)? .time. (called|named .text.)?
+  - wake me up
+  - set (an|my|the)? alarm
+
+remind:
+  - remind me .time. to|about|that .text.
+  - remind me to|about|that .text. .time.
+  - remind me to|about|that .text.
+
+stop:
+  - stop|cancel|delete|dismiss|remove (the|my)? (next)? alarm|reminder
+  - (turn|switch) off (the|my)? alarm|reminder
+  - (turn|switch) (the|my)? alarm|reminder off
+  - alarm|reminder off|stop
+
+snooze:
+  - snooze (the|my)? alarm?

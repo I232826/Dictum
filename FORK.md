@@ -161,8 +161,17 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   the last 5 notes), "mach das rückgängig" (last change, in memory only). Names are matched loosely
   (`NameMatcher`: Einkaufsliste = Einkaufs Liste = Einkauf, typos); when unsure it asks yes/no, and
   an unknown list is created only after a yes. "lies/zeig X" only counts when it says "Liste", so
-  "zeig mir das Wetter" stays with its skill. Unit test `NameMatcherTest`. The scaffold's alarm
-  reminder is not built yet.
+  "zeig mir das Wetter" stays with its skill. Unit test `NameMatcherTest`.
+- **Alarms and reminders** (`skills/alarm/`): "weck mich morgen um 7", "stell einen Wecker auf halb
+  acht", "erinnere mich um 18 Uhr an den Müll", "stell einen Wecker" + "Für wann?". Clock times are
+  rung by this app, not the Clock app (`AlarmScheduler` with `setAlarmClock`, `AlarmRingService`
+  plays the alarm sound and vibrates, `AlarmRingActivity` full screen above the lock screen), so
+  the Clock app's alarm list doesn't fill up: an alarm is removed once turned off, deleted, or after
+  10 minutes of ringing. The card counts down like the timer's, with "Löschen", and "Schlummern"
+  (10 min) / "Aus" while ringing; the notification has the same buttons. "Wecker aus" / "lösch den
+  Wecker" turns off the ringing alarm, else deletes the next one; "schlummern" snoozes. Relative
+  times ("in 20 Minuten") become a Clock timer instead. Alarms are stored in `files/alarms.json`
+  and rescheduled after a reboot or update. Unit test `AlarmSkillTest`.
 
 ## To do
 
@@ -180,7 +189,11 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   read, strike, undo, overview, unknown list, "Meinst du Brot?" + "nein", English note). Files in
   the default folder belong to this app: if another app (Markor) replaces a file instead of editing
   it in place, this app may not be able to read it any more; then choose the folder in the
-  settings. Alarm reminder from the scaffold still to build.
+  settings.
+- Alarms: tested on the Pixel 7 by typing (clock time rings, "Aus" on the notification, "Für
+  wann?" + "in einer Minute" gives a Clock timer). Not tested yet: snooze, the full-screen screen
+  on the lock screen, voice "Wecker aus"/"schlummern", rescheduling after a reboot. No repeating
+  alarms (weekdays) and no list of all alarms yet.
 - Metrolist: tested on the Pixel 7 with Metrolist 14.2.0 (now playing, pause/resume, next,
   song search + play, playlist by name, unknown playlist lists yours). Searching needs
   internet, since Metrolist asks YouTube Music.

@@ -399,4 +399,35 @@
     <string name="skill_notes_undone">Rückgängig gemacht</string>
     <string name="skill_notes_nothing_to_undo">Da gibt es nichts rückgängig zu machen</string>
     <string name="skill_notes_ok">Okay, dann lasse ich es</string>
+    <!-- fork: alarm skill -->
+    <string name="skill_name_alarm">Wecker</string>
+    <string name="skill_sentence_example_alarm">Weck mich morgen um 7</string>
+    <string name="skill_alarm_set">Wecker gestellt für %1$s</string>
+    <string name="skill_alarm_set_label">Wecker „%2$s“ gestellt für %1$s</string>
+    <string name="skill_alarm_remind">Ich erinnere dich %1$s: %2$s</string>
+    <string name="skill_alarm_remind_plain">Ich erinnere dich %1$s</string>
+    <string name="skill_alarm_no_time">Für wann soll ich den Wecker stellen?</string>
+    <string name="skill_alarm_ask_reminder_time">Wann soll ich dich erinnern?</string>
+    <string name="skill_alarm_default_name">Wecker</string>
+    <string name="skill_alarm_reminder_name">Erinnerung</string>
+    <string name="skill_alarm_today">heute</string>
+    <string name="skill_alarm_tomorrow">morgen</string>
+    <string name="skill_alarm_on_day">am %1$s</string>
+    <string name="skill_alarm_when">%1$s um %2$s</string>
+    <string name="skill_alarm_in_less">in weniger als einer Minute</string>
+    <string name="skill_alarm_in_minutes">in %1$d Min.</string>
+    <string name="skill_alarm_in_hours_minutes">in %1$d Std. %2$d Min.</string>
+    <string name="skill_alarm_due">Klingelt jetzt</string>
+    <string name="skill_alarm_channel">Klingelnde Wecker</string>
+    <string name="skill_alarm_snooze">Schlummern</string>
+    <string name="skill_alarm_off">Aus</string>
+    <string name="skill_alarm_delete">Löschen</string>
+    <string name="skill_alarm_done">Erledigt</string>
+    <string name="skill_alarm_deleted">Gelöscht</string>
+    <string name="skill_alarm_deleted_speech">Wecker für %1$s gelöscht</string>
+    <string name="skill_alarm_stopped">Wecker aus</string>
+    <string name="skill_alarm_snoozed">Ich wecke dich in %1$d Minuten wieder</string>
+    <string name="skill_alarm_none">Es ist kein Wecker gestellt</string>
+    <string name="skill_alarm_not_ringing">Gerade klingelt kein Wecker</string>
+    <string name="skill_alarm_snoozed_until">Schlummert bis %1$s</string>
 </resources>
