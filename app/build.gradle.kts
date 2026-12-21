@@ -35,8 +35,9 @@ android {
         applicationId = providers.gradleProperty("forkApplicationId").get()
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 19
-        versionName = "4.2"
+        // fork: Dictum's own version (upstream base: Dicio 4.2, versionCode 19), from gradle.properties
+        versionCode = providers.gradleProperty("forkVersionCode").get().toInt()
+        versionName = providers.gradleProperty("forkVersionName").get()
         // fork: app name comes from gradle.properties (debug builds override it below)
         resValue("string", "app_name", providers.gradleProperty("forkAppName").get())
         testInstrumentationRunner = "org.stypox.dicio.CustomTestRunner"
