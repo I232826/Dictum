@@ -1,3 +1,18 @@
 notifications:
-  - (read|speak|(tell me?) (out loud)?)? what|(what s|is|are)|whats my|the? notification<s?> (I got|received)?
-  - (read|speak|(tell me?) (out loud)?) my|the? notification<s?> (I got|received)?
+  - (read|speak|(tell me?) (out loud)?)? what|(what s|is|are)|whats my|the? new? notification<s?>|message<s?> (I got|received)?
+  - (read|speak|(tell me?) (out loud)?) my|the? new? notification<s?>|message<s?> (I got|received)?
+  - do I have any? new? notifications|messages
+
+from:
+  - read|speak|(tell me?) (out loud)? my|the? new? notification<s?>|message<s?> from|on|in .source.
+  - read|speak|(tell me?) (out loud)? my|the? .source. notification<s?>|message<s?>
+  - what did .source. write|send|say|text|message
+  - do I have any? new? notifications|messages from|on|in .source.
+
+latest:
+  - read|speak|(tell me?) (out loud)? my|the? last|latest|newest|(most recent) notification|message
+  - what s|is|was my|the? last|latest|newest|(most recent) notification|message
+
+all:
+  - read|speak|(tell me?) (out loud)? all (of)? my|the? notifications
+  - what are all (of)? my|the? notifications

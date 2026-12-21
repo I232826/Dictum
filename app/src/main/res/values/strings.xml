@@ -267,6 +267,9 @@
     <string name="skill_name_notify">Notify</string>
     <string name="skill_notify_failed">Couldn\'t connect the notification listener service</string>
     <string name="skill_notify_no_notifications">You have no notifications</string>
+    <string name="skill_notify_no_messages">You have no new messages</string>
+    <string name="skill_notify_none_from">You have no notifications from %1$s</string>
+    <string name="skill_notify_and_more">And %1$d more.</string>
     <string name="perm_notification_listener">read all notifications</string>
     <string name="skill_notify_handler_label">Notify skill in Dictum assistant</string>
     <string name="skill_name_flashlight">Flashlight</string>

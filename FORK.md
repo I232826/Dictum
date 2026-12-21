@@ -218,6 +218,16 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   articles) cover both. Filled gaps: German name and summary of the Parakeet input; "hak X auf der
   Liste ab"; English "write down ...", "when is my next alarm", plain "resume"/"continue",
   "delete the timer" and "timer off".
+- 2026-12-21: German sentences for the joke, flashlight and notify skills (`de/joke.yml`,
+  `de/flashlight.yml`, `de/notify.yml`). Without them the three skills didn't exist in German.
+- 2026-12-21: **Notifications** (`skills/notify/`, `NotificationFilter.kt`): by default only
+  messages are read (category message/email/call, messaging style, or a known messenger/mail
+  app), newest first, at most 5 spoken; ongoing notifications and duplicate group summaries are
+  skipped. New: "lies die Nachrichten von Anna / meine WhatsApp Nachrichten vor", "was hat Ben
+  geschrieben" (app or sender, matched loosely), "lies die letzte Nachricht vor", "lies alle
+  Benachrichtigungen vor" (unfiltered); the same in English, short Italian versions. Messaging
+  notifications read the last 3 messages of the chat. Styled titles/texts are no longer lost
+  (`getCharSequence` instead of `getString`), and notification contents are no longer logged.
 
 ## To do
 

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -19,15 +20,30 @@ import org.stypox.dicio.io.graphical.Headline
 import org.stypox.dicio.util.StringUtils
 import org.stypox.dicio.util.getString
 
-data class NotifyOutput(val notifications: List<Notification>?): SkillOutput {
+/**
+ * Fork: [source] is the app or person that was asked for, [onlyMessages] tells that the list was
+ * filtered to messages; both only change what is said when nothing was found.
+ */
+data class NotifyOutput(
+    val notifications: List<Notification>?,
+    val source: String? = null,
+    val onlyMessages: Boolean = false,
+): SkillOutput {
+    private fun emptyText(getString: (Int, Array<out Any>) -> String): String = when {
+        !source.isNullOrBlank() -> getString(R.string.skill_notify_none_from, arrayOf(source))
+        onlyMessages -> getString(R.string.skill_notify_no_messages, arrayOf())
+        else -> getString(R.string.skill_notify_no_notifications, arrayOf())
+    }
+
     override fun getSpeechOutput(ctx: SkillContext): String {
         if (notifications == null) {
             return ctx.getString(R.string.skill_notify_failed)
         } else if (notifications.isEmpty()) {
-            return ctx.getString(R.string.skill_notify_no_notifications)
+            return emptyText { id, args -> ctx.getString(id, *args) }
         }
 
-        return notifications.joinToString(" ") { notification ->
+        // Fork: don't read out a long list hands-free, the screen shows all of them
+        val spoken = notifications.take(MAX_SPOKEN).joinToString(" ") { notification ->
             val message = StringUtils.joinNonBlank(
                 notification.title,
                 notification.message,
@@ -39,6 +55,12 @@ data class NotifyOutput(val notifications: List<Notification>?): SkillOutput {
                 ctx.getString(R.string.skill_notify_message_app, notification.appName, message)
             }
         }
+        val more = notifications.size - MAX_SPOKEN
+        return if (more > 0) {
+            spoken + " " + ctx.getString(R.string.skill_notify_and_more, more)
+        } else {
+            spoken
+        }
     }
 
     @Composable
@@ -46,7 +68,8 @@ data class NotifyOutput(val notifications: List<Notification>?): SkillOutput {
         if (notifications == null) {
             Headline(stringResource(R.string.skill_notify_failed))
         } else if (notifications.isEmpty()) {
-            Headline(stringResource(R.string.skill_notify_no_notifications))
+            val context = LocalContext.current
+            Headline(emptyText { id, args -> context.getString(id, *args) })
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (notification in notifications) {
@@ -56,6 +79,8 @@ data class NotifyOutput(val notifications: List<Notification>?): SkillOutput {
         }
     }
 }
+
+private const val MAX_SPOKEN = 5
 
 @Composable
 private fun NotificationBox(notification: Notification) {

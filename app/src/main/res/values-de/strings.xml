@@ -261,6 +261,9 @@
     <string name="skill_name_notify">Benachrichtigen</string>
     <string name="skill_notify_failed">Die Verbindung zum Benachrichtigungs-Überwachungsservice ist fehlgeschlagen</string>
     <string name="skill_notify_no_notifications">Du hast keine Benachrichtigungen</string>
+    <string name="skill_notify_no_messages">Du hast keine neuen Nachrichten</string>
+    <string name="skill_notify_none_from">Du hast keine Benachrichtigungen von %1$s</string>
+    <string name="skill_notify_and_more">Und %1$d weitere.</string>
     <string name="perm_notification_listener">Lies alle Benachrichtigungen</string>
     <string name="skill_notify_handler_label">Benachrichtigungsfähigkeit im Dictum Assistenten</string>
     <string name="skill_name_flashlight">Taschenlampe</string>

@@ -1,3 +1,13 @@
 notifications:
   - dimmi|leggi<mi?>? che|qual<e|i> notific<a|he> (<h?>o ricevuto?)|(mi? sono arrivate)
   - dimmi|leggi<mi?> una|delle|l<a|e> mi<a|e>? notific<a|he> (che <h?>o ricevuto?)|(che mi? sono arrivate)
+
+from:
+  - dimmi|leggi<mi?> l<a|e> notific<a|he>|messaggi<o?> di|da|su .source.
+  - cosa mi ha scritto .source.
+
+latest:
+  - dimmi|leggi<mi?> l<a|e>? ultim<a|o> notifica|messaggio
+
+all:
+  - dimmi|leggi<mi?> tutte le notifiche

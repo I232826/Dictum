@@ -1,0 +1,19 @@
+notifications:
+  - lies|lese|sag|zeig mir? meine|die neuen? benachrichtigung<en?>|nachricht<en?>|mitteilung<en?> vor?
+  - was|wie lautet|lauten|sind meine|die neuen? benachrichtigung<en?>|nachricht<en?>|mitteilung<en?>
+  - hab<e?> ich neue? benachrichtigungen|nachrichten|mitteilungen
+  - gibt es neue benachrichtigungen|nachrichten|mitteilungen
+
+from:
+  - lies|lese|sag mir? die|meine neuen? benachrichtigung<en?>|nachricht<en?> von|aus|auf|in .source. vor?
+  - lies|lese|sag mir? meine|die .source. benachrichtigung<en?>|nachricht<en?> vor?
+  - was hat|haben .source. geschrieben|geschickt|gesagt
+  - hab<e?> ich neue? benachrichtigungen|nachrichten von|auf|in .source.
+
+latest:
+  - lies|lese|sag mir? die|meine letzte|neueste|jüngste benachrichtigung|nachricht|mitteilung vor?
+  - was|wie ist|war|lautet die|meine letzte|neueste|jüngste benachrichtigung|nachricht|mitteilung
+
+all:
+  - lies|lese|sag|zeig mir? alle meine|die? benachrichtigungen|mitteilungen vor?
+  - was sind alle meine|die? benachrichtigungen|mitteilungen
