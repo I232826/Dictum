@@ -56,8 +56,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
@@ -179,6 +183,15 @@ private fun SttPopupBottomSheet(
         SttPopupTextField(
             value = textFieldValue,
             onValueChange = onTextFieldChange,
+            // Fork: Enter runs the command (assistant mode) or acts like Done (speech for an app)
+            onSubmit = when {
+                onRunClicked != null -> onRunClicked
+                onDoneClicked != null -> { ->
+                    onDoneClicked()
+                    onDismissRequest()
+                }
+                else -> null
+            },
             customHint = customHint,
             enabled = sttState != SttState.Listening,
             modifier = Modifier
@@ -268,13 +281,38 @@ private fun SttPopupTextField(
     customHint: String?,
     enabled: Boolean,
     modifier: Modifier = Modifier,
+    onSubmit: (() -> Unit)? = null,
 ) {
     val fontStyle = MaterialTheme.typography.titleLarge
         .copy(textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
+    val keyboard = LocalSoftwareKeyboardController.current
+    val submit = { ->
+        keyboard?.hide()
+        onSubmit?.invoke()
+        Unit
+    }
 
     TextField(
         value = value,
-        onValueChange = onValueChange,
+        onValueChange = { newValue ->
+            // Fork: the field still wraps long text, but Enter (soft or hardware keyboard)
+            // submits instead of adding a line break
+            if (onSubmit != null && newValue.contains('\n')) {
+                val cleaned = newValue.replace("\n", "")
+                onValueChange(cleaned)
+                if (cleaned.isNotBlank()) {
+                    submit()
+                }
+            } else {
+                onValueChange(newValue)
+            }
+        },
+        keyboardOptions = if (onSubmit != null) {
+            KeyboardOptions(imeAction = ImeAction.Go)
+        } else {
+            KeyboardOptions.Default
+        },
+        keyboardActions = KeyboardActions(onGo = { if (value.isNotBlank()) submit() }),
         placeholder = {
             Text(
                 text = customHint ?: stringResource(R.string.stt_say_something),

@@ -204,7 +204,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   the command runs even when the popup can't be shown; the popup joins that session. While another
   app is in front, Android only lets the popup open with "Über anderen Apps einblenden" (the
   settings show a button for it when it is missing); without it, the notification opens it. When another app asks for speech input, the popup is unchanged
-  (Done returns the text to that app).
+  (Done returns the text to that app). Enter on the keyboard runs the typed command (or acts like Done
+  for another app) instead of adding a line break.
 
 ## To do
 
