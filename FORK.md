@@ -177,8 +177,15 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   one-off. "Aus" moves a repeating alarm on to its next day; "Löschen" removes it altogether.
   "zeig meine Wecker" / "welche Wecker habe ich" lists all alarms, the next first, each with a
   delete button. Unit test `AlarmRepeatTest`.
+- **Run dictated text as a command** (`stt_popup/`): the speech-to-text popup from the menu or the
+  launcher shortcut only dictated (Copy / Share). It now has a third button, "Als Befehl
+  ausführen" (play icon), which hands the text to the skill evaluator and opens Dicio to show the
+  answer, like after the wake word. When another app asks for speech input, the popup is unchanged
+  (Done returns the text to that app).
 
 ## To do
+
+- Speech popup "Als Befehl ausführen": built and installed, not tested on the phone yet.
 
 - Translations of the AI-handoff texts other than English and German.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The

@@ -64,6 +64,7 @@
     <string name="here_is_what_i_can_do">Folgendes kann ich schon für Dich machen!</string>
     <string name="copied_to_clipboard">In die Zwischenablage kopiert</string>
     <string name="share">Teilen</string>
+    <string name="stt_popup_run">Als Befehl ausführen</string>
     <string name="drawer_header_subtitle">Kann ich dir helfen\?</string>
     <string name="drawer_close">Schließe die Navigationsleiste</string>
     <string name="drawer_open">Öffne die Navigationsleiste</string>

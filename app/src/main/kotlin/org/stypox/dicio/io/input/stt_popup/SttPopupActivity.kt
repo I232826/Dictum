@@ -8,10 +8,17 @@ import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.util.Log
 import dagger.hilt.android.AndroidEntryPoint
+import org.stypox.dicio.MainActivity
+import org.stypox.dicio.eval.SkillEvaluator
+import org.stypox.dicio.io.input.InputEvent
+import javax.inject.Inject
 import org.stypox.dicio.util.BaseActivity
 
 @AndroidEntryPoint
 class SttPopupActivity : BaseActivity() {
+
+    @Inject
+    lateinit var skillEvaluator: SkillEvaluator
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +47,17 @@ class SttPopupActivity : BaseActivity() {
                     )
                 } else {
                     null
+                },
+                // Fork: in dictation mode (opened from the menu or the shortcut), the text can
+                // also be run as a command; Dicio opens to show the answer, like after the wake word
+                onRunClicked = if (startedForSpeechResult) {
+                    null
+                } else { utterances ->
+                    skillEvaluator.processInputEvent(InputEvent.Final(utterances))
+                    startActivity(
+                        Intent(this, MainActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
                 },
                 onDismissRequest = {
                     if (startedForSpeechResult) {

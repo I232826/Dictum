@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Done
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.BottomSheetScaffold
@@ -68,6 +69,8 @@ fun SttPopupBottomSheet(
     customHint: String?,
     onDoneClicked: ((List<Pair<String, Float>>) -> Unit)?,
     onDismissRequest: () -> Unit,
+    // Fork: when set, a "run as command" button is shown next to Share (dictation mode only)
+    onRunClicked: ((List<Pair<String, Float>>) -> Unit)? = null,
 ) {
     val viewModel: SttPopupViewModel = hiltViewModel()
     val textFieldValue = viewModel.textFieldValue.collectAsState()
@@ -111,6 +114,11 @@ fun SttPopupBottomSheet(
                 onDoneClicked(viewModel.getUtterancesWithConfidence())
             },
             onDismissRequest = onDismissRequest,
+            onRunClicked = if (onRunClicked == null) {
+                null
+            } else { ->
+                onRunClicked(viewModel.getUtterancesWithConfidence())
+            },
             sttState = sttState,
             onSttClick = viewModel::onSttClick,
             textFieldValue = textFieldValue.value,
@@ -130,6 +138,7 @@ private fun SttPopupBottomSheet(
     textFieldValue: String,
     onTextFieldChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onRunClicked: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
 
@@ -183,6 +192,18 @@ private fun SttPopupBottomSheet(
                         onDismissRequest()
                     },
                 )
+                if (onRunClicked != null) {
+                    SttPopupButton(
+                        icon = Icons.Default.PlayArrow,
+                        contentDescription = R.string.stt_popup_run,
+                        onClick = {
+                            if (textFieldValue.isNotBlank()) {
+                                onRunClicked()
+                            }
+                            onDismissRequest()
+                        },
+                    )
+                }
             } else {
                 SttPopupButton(
                     icon = Icons.Default.Done,
