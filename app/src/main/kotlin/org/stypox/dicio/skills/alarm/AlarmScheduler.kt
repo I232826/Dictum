@@ -100,7 +100,7 @@ object AlarmScheduler {
     }
 
     private fun schedule(context: Context, entry: AlarmEntry) {
-        val manager = context.getSystemService(AlarmManager::class.java)
+        val manager = ContextCompat.getSystemService(context, AlarmManager::class.java)!!
         val operation = firePendingIntent(context, entry.id)
         val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             manager.canScheduleExactAlarms()
@@ -117,7 +117,7 @@ object AlarmScheduler {
     }
 
     private fun cancel(context: Context, id: Int) =
-        context.getSystemService(AlarmManager::class.java).cancel(firePendingIntent(context, id))
+        ContextCompat.getSystemService(context, AlarmManager::class.java)!!.cancel(firePendingIntent(context, id))
 
     private fun firePendingIntent(context: Context, id: Int): PendingIntent =
         PendingIntent.getBroadcast(

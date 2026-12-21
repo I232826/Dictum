@@ -1,5 +1,6 @@
 package org.stypox.dicio.skills.alarm
 
+import androidx.core.content.ContextCompat
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -67,7 +68,7 @@ class AlarmRingService : Service() {
     }
 
     private fun buildNotification(entry: AlarmEntry): Notification {
-        val manager = getSystemService(NotificationManager::class.java)
+        val manager = ContextCompat.getSystemService(this, NotificationManager::class.java)!!
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
                 NotificationChannel(

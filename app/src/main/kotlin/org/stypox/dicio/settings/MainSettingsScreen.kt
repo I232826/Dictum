@@ -115,9 +115,12 @@ private fun MainSettingsScreen(
                 // fork: without "display over other apps", Android doesn't let the wake word open
                 // the popup while another app is in front (only a notification is shown then)
                 val context = LocalContext.current
-                var canOverlay by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
+                // before Android 6 the permission is granted at install time
+                fun overlayAllowed() = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                    Settings.canDrawOverlays(context)
+                var canOverlay by remember { mutableStateOf(overlayAllowed()) }
                 LifecycleResumeEffect(Unit) {
-                    canOverlay = Settings.canDrawOverlays(context)
+                    canOverlay = overlayAllowed()
                     onPauseOrDispose {}
                 }
                 if (!canOverlay) {

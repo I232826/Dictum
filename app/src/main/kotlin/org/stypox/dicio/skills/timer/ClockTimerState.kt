@@ -1,5 +1,7 @@
 package org.stypox.dicio.skills.timer
 
+import androidx.annotation.RequiresApi
+import android.os.Build
 import android.content.Context
 import android.graphics.drawable.Icon
 import android.os.SystemClock
@@ -77,12 +79,19 @@ object ClockTimerStateReader {
 
         val key = Pair(unexpired.key, unexpired.postTime)
         if (key != cachedKey) {
-            cachedState = parse(context, unexpired)
+            // fork: reading the Clock's timer needs Android 9 (icon details); older versions
+            // count down on their own, as without notification access
+            cachedState = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                parse(context, unexpired)
+            } else {
+                ClockTimerState.Unknown
+            }
             cachedKey = key
         }
         return cachedState
     }
 
+    @RequiresApi(Build.VERSION_CODES.P)
     private fun parse(context: Context, sbn: StatusBarNotification): ClockTimerState {
         val iconNames = sbn.notification.actions.orEmpty()
             .mapNotNull { iconName(context, it.getIcon(), sbn.packageName) }
@@ -126,6 +135,7 @@ object ClockTimerStateReader {
         return null
     }
 
+    @RequiresApi(Build.VERSION_CODES.P)
     private fun iconName(context: Context, icon: Icon?, notificationPackage: String): String? {
         if (icon == null || icon.type != Icon.TYPE_RESOURCE) return null
         // the package is empty when the icon came through the notification as a plain id
