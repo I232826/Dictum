@@ -194,14 +194,16 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - **Assistant popup** (`stt_popup/`, `AssistActivity`): the speech popup from the menu or the
   launcher shortcut now works as an assistant: what is said is run as a command as soon as it is
   recognized (typed or edited text with the play button). Short answers (media, timers, alarms,
-  time, calculator, weather, ...) are shown in the popup and spoken; it closes 4 s after speaking,
+  time, calculator, weather, ...) are shown in the popup and spoken; it closes 1.5 s after speaking,
   or stays and listens when the skill asks back ("Für wann?"), with the field emptied for the reply. Answers that need more room open
   the app (`PopupAnswerPolicy`: search results, note lists and overview, the alarm list, lyrics,
   errors, missing permissions). The setting "Assistent als Popup" makes the assist gesture, the
   headset button and the wake word open this popup instead of the app: the assist intents now go to
   `AssistActivity`, which forwards to the popup or to `MainActivity`. The speech model is released
   a minute after the popup closes. After the wake word, listening starts at once in any case, so
-  the command runs even when the popup can't be shown; the popup joins that session. While another
+  the command runs even when the popup can't be shown; the popup joins that session. If that session
+  ends in silence (often before the popup is visible), the popup starts listening again once, so
+  it is ready for speech without a tap. While another
   app is in front, Android only lets the popup open with "Über anderen Apps einblenden" (the
   settings show a button for it when it is missing); without it, the notification opens it. When another app asks for speech input, the popup is unchanged
   (Done returns the text to that app). Enter on the keyboard runs the typed command (or acts like Done

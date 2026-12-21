@@ -10,12 +10,14 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.dicio.skill.skill.SkillOutput
 import org.stypox.dicio.di.SkillContextInternal
 import org.stypox.dicio.di.SttInputDeviceWrapper
 import org.stypox.dicio.eval.SkillEvaluator
 import org.stypox.dicio.io.input.InputEvent
+import org.stypox.dicio.io.input.SttState
 import javax.inject.Inject
 
 @HiltViewModel
@@ -69,6 +71,37 @@ class SttPopupViewModel @Inject constructor(
         started = true
         if (listen) {
             sttInputDevice.tryLoad(this::onReceiveInputEvent)
+        } else {
+            listenAgainIfNothingHeard()
+        }
+    }
+
+    /**
+     * Fork: after the wake word, listening starts right away and stops after a few seconds of
+     * silence, often before the popup is even visible or the user has started speaking. If that
+     * session (or the model loading) ends without anything being said, start listening again
+     * from the popup, once, so that the popup is ready for speech (hands-free).
+     */
+    private fun listenAgainIfNothingHeard() {
+        viewModelScope.launch {
+            val answersAtStart = answerCount()
+            sttInputDevice.uiState.first { state ->
+                if (state != SttState.Loaded && state != SttState.NotLoaded) {
+                    return@first false
+                }
+                // the evaluator gets the result of the session just after the STT stops
+                delay(LISTEN_AGAIN_CHECK_MILLIS)
+                val idle = sttInputDevice.uiState.value.let {
+                    it == SttState.Loaded || it == SttState.NotLoaded
+                }
+                val nothingHeard = answerCount() == answersAtStart &&
+                    skillEvaluator.state.value.pendingQuestion == null &&
+                    _textFieldValue.value.isBlank()
+                if (idle && nothingHeard) {
+                    sttInputDevice.tryLoad(this@SttPopupViewModel::onReceiveInputEvent)
+                }
+                true
+            }
         }
     }
 
@@ -180,6 +213,7 @@ class SttPopupViewModel @Inject constructor(
     }
 
     companion object {
-        private const val CLOSE_AFTER_ANSWER_MILLIS = 4000L
+        private const val CLOSE_AFTER_ANSWER_MILLIS = 1500L
+        private const val LISTEN_AGAIN_CHECK_MILLIS = 600L
     }
 }
