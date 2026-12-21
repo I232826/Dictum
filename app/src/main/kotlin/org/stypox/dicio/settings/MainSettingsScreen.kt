@@ -41,6 +41,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.stypox.dicio.R
+import org.stypox.dicio.io.speech.TtsVoiceSetupDialog
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import org.stypox.dicio.io.input.SttInputDevice
 import org.stypox.dicio.settings.datastore.InputDevice
 import org.stypox.dicio.settings.datastore.Language
@@ -232,6 +234,30 @@ private fun MainSettingsScreen(
                 viewModel::setSpeechOutputDevice,
             )
         }
+        // Fork: guided setup of the TTS voices for all answer languages
+        if (settings.speechOutputDevice == SpeechOutputDevice.SPEECH_OUTPUT_DEVICE_ANDROID_TTS ||
+            settings.speechOutputDevice == SpeechOutputDevice.SPEECH_OUTPUT_DEVICE_UNSET ||
+            settings.speechOutputDevice == SpeechOutputDevice.UNRECOGNIZED) {
+            item {
+                var showVoiceSetup by remember { mutableStateOf(false) }
+                SettingsItem(
+                    modifier = Modifier.clickable { showVoiceSetup = true },
+                    title = stringResource(R.string.pref_tts_setup),
+                    icon = Icons.Default.RecordVoiceOver,
+                    description = stringResource(R.string.pref_tts_setup_summary),
+                )
+                if (showVoiceSetup) {
+                    TtsVoiceSetupDialog(
+                        locales = remember { viewModel.voiceLocales() },
+                        onVoicesChanged = viewModel::reloadSpeechOutput,
+                        onDismiss = {
+                            showVoiceSetup = false
+                            viewModel.reloadSpeechOutput()
+                        },
+                    )
+                }
+            }
+        }
         item {
             sttPlaySound().Render(
                 when (val sttPlaySound = settings.sttPlaySound) {
@@ -274,6 +300,8 @@ private fun MainSettingsScreenPreview() {
                     application = Application(),
                     wakeDeviceWrapper = null,
                     dataStore = newDataStoreForPreviews(),
+                    localeManager = null,
+                    speechOutputDeviceWrapper = null,
                 ),
             )
         }
@@ -300,7 +328,9 @@ private fun MainSettingsScreenWithTopBarPreview() {
                 viewModel = MainSettingsViewModel(
                     application = Application(),
                     wakeDeviceWrapper = null,
-                    dataStore = newDataStoreForPreviews()
+                    dataStore = newDataStoreForPreviews(),
+                    localeManager = null,
+                    speechOutputDeviceWrapper = null,
                 )
             )
         }

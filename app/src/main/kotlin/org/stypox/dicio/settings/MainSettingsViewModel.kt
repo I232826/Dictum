@@ -9,6 +9,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.stypox.dicio.di.LocaleManager
+import org.stypox.dicio.di.SpeechOutputDeviceWrapper
 import org.stypox.dicio.di.WakeDeviceWrapper
 import org.stypox.dicio.io.wake.oww.OpenWakeWordDevice
 import org.stypox.dicio.settings.datastore.InputDevice
@@ -25,8 +27,22 @@ import javax.inject.Inject
 class MainSettingsViewModel @Inject constructor(
     application: Application,
     private val wakeDeviceWrapper: WakeDeviceWrapper?,
-    private val dataStore: DataStore<UserSettings>
+    private val dataStore: DataStore<UserSettings>,
+    // Fork: for the voice setup
+    private val localeManager: LocaleManager?,
+    private val speechOutputDeviceWrapper: SpeechOutputDeviceWrapper?,
 ) : AndroidViewModel(application) {
+    /** Fork: the languages answers can be in (app language first) */
+    fun voiceLocales(): List<java.util.Locale> {
+        val lm = localeManager ?: return listOf()
+        return (listOf(lm.locale.value) + lm.additionalLanguages.value.map { it.first })
+            .distinctBy { it.language }
+    }
+
+    fun reloadSpeechOutput() {
+        speechOutputDeviceWrapper?.reload()
+    }
+
     // run blocking because the settings screen cannot start if settings have not been loaded yet
     val settingsState = dataStore.data
         .toStateFlowDistinctBlockingFirst(viewModelScope)

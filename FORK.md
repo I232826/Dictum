@@ -228,6 +228,16 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   Benachrichtigungen vor" (unfiltered); the same in English, short Italian versions. Messaging
   notifications read the last 3 messages of the chat. Styled titles/texts are no longer lost
   (`getCharSequence` instead of `getString`), and notification contents are no longer logged.
+- 2026-12-21: **Voices** (`io/speech/AndroidTtsSpeechDevice.kt`, `TtsVoiceSetup.kt`). An engine
+  without a voice for the app language (GrapheneOS Speech Services is English only) used to switch
+  speech off completely. Now every installed TTS engine is bound and each answer is spoken by the
+  first one with a voice for its language (default engine first), e.g. English by GrapheneOS and
+  German by SherpaTTS, without changing the system default. Settings → "Stimmen einrichten" shows
+  which answer languages have a voice and guides through installing SherpaTTS
+  (`org.woheller69.ttsengine`, F-Droid, offline Piper voices), downloading the voice in it, and
+  optionally choosing it for the whole phone; it rechecks when coming back and rebinds the
+  engines. Without a voice the answer is shown as a toast, with a one-time hint to the setup.
+  The manifest declares a `<queries>` entry for `TTS_SERVICE`, so the engines are visible.
 
 ## To do
 

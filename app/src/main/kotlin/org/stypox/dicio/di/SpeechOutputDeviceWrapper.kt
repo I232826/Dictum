@@ -37,6 +37,12 @@ class SpeechOutputDeviceWrapper @Inject constructor(
     // instantiate SpeechOutputDevices on the main thread
     private val scope = CoroutineScope(Dispatchers.Main)
     private var wrappedSpeechDevice: SpeechOutputDevice = NothingSpeechDevice()
+    private val reloads = kotlinx.coroutines.flow.MutableStateFlow(0)
+
+    /** Fork: rebinds the TTS engines, e.g. after a new engine or voice was installed. */
+    fun reload() {
+        reloads.value += 1
+    }
 
     init {
         scope.launch {
@@ -44,8 +50,9 @@ class SpeechOutputDeviceWrapper @Inject constructor(
                 .combine(localeManager.locale) { userSettings, locale ->
                     Pair(userSettings.speechOutputDevice, locale)
                 }
+                .combine(reloads) { pair, reload -> Triple(pair.first, pair.second, reload) }
                 .distinctUntilChanged()
-                .collect { (setting, locale) ->
+                .collect { (setting, locale, _) ->
                     // TODO avoid using locale here, but delegate listening to locale changes to
                     //  AndroidTtsSpeechDevice, or in alternative make it so that
                     //  SttInputDeviceWrapper works the same way

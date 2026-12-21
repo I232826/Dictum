@@ -42,7 +42,7 @@
     <string name="vosk_model_download_error">Downloading Vosk model failed</string>
     <string name="vosk_model_extraction_error">Extracting Vosk model from Zip failed</string>
     <string name="vosk_model_ready">Vosk model ready</string>
-    <string name="android_tts_unsupported_language">The current language is not supported by the Android text to speech engine</string>
+    <string name="android_tts_unsupported_language">No voice for this language, so the answer is only shown. Set one up in Settings → Set up voices.</string>
     <string name="android_tts_error">An error occurred while initializing the Android text to speech engine</string>
     <string name="settings">Settings</string>
     <string name="error_report">Report</string>
@@ -455,4 +455,19 @@
         <item quantity="one">One alarm set, %2$s</item>
         <item quantity="other">%1$d alarms set, the next one %2$s</item>
     </plurals>
+    <string name="pref_tts_setup">Set up voices</string>
+    <string name="pref_tts_setup_summary">Check that every language has a voice, and install one offline (SherpaTTS)</string>
+    <string name="tts_setup_title">Set up voices</string>
+    <string name="tts_setup_close">Close</string>
+    <string name="tts_setup_voice_ok">%1$s: voice from %2$s</string>
+    <string name="tts_setup_voice_missing">%1$s: no voice</string>
+    <string name="tts_setup_all_ok">Every language has a voice. Answers are spoken by the engine that has the voice.</string>
+    <string name="tts_setup_intro">Answers in a language without a voice are only shown. SherpaTTS adds natural offline voices for many languages, for Dictum and for the whole phone.</string>
+    <string name="tts_setup_step_install">1. Install SherpaTTS (free, open source, from F-Droid)</string>
+    <string name="tts_setup_installed">SherpaTTS is installed</string>
+    <string name="tts_setup_install">Install SherpaTTS</string>
+    <string name="tts_setup_step_voice">2. In SherpaTTS, download a voice for each missing language (Manage languages), then come back here</string>
+    <string name="tts_setup_voice">Download voice</string>
+    <string name="tts_setup_step_default">Optional: choose the engine for the whole phone (Preferred engine). Dictum doesn\'t need this.</string>
+    <string name="tts_setup_system_settings">Android voice settings</string>
 </resources>

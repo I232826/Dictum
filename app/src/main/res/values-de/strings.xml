@@ -54,7 +54,7 @@
     <string name="pref_appearance">Darstellung</string>
     <string name="pref_io">Ein- und Ausgabemethoden</string>
     <string name="settings">Einstellungen</string>
-    <string name="android_tts_unsupported_language">Die aktuell ausgewählte Sprache wird von der Android-Spracherkennung nicht unterstützt</string>
+    <string name="android_tts_unsupported_language">Keine Stimme für diese Sprache, die Antwort wird nur angezeigt. Richte eine ein unter Einstellungen → Stimmen einrichten.</string>
     <string name="vosk_model_ready">Vosk-Modell bereit</string>
     <string name="vosk_model_extracting">Vosk-Modell wird entpackt…</string>
     <string name="vosk_model_unsupported_language">Für die ausgewählte Sprache steht kein Vosk-Modell zur Verfügung</string>
@@ -449,4 +449,19 @@
         <item quantity="one">Ein Wecker gestellt, %2$s</item>
         <item quantity="other">%1$d Wecker gestellt, der nächste %2$s</item>
     </plurals>
+    <string name="pref_tts_setup">Stimmen einrichten</string>
+    <string name="pref_tts_setup_summary">Prüfen, ob jede Sprache eine Stimme hat, und eine offline installieren (SherpaTTS)</string>
+    <string name="tts_setup_title">Stimmen einrichten</string>
+    <string name="tts_setup_close">Schließen</string>
+    <string name="tts_setup_voice_ok">%1$s: Stimme von %2$s</string>
+    <string name="tts_setup_voice_missing">%1$s: keine Stimme</string>
+    <string name="tts_setup_all_ok">Jede Sprache hat eine Stimme. Antworten spricht die Sprachausgabe, die die Stimme hat.</string>
+    <string name="tts_setup_intro">Antworten in einer Sprache ohne Stimme werden nur angezeigt. SherpaTTS bringt natürliche Offline-Stimmen für viele Sprachen, für Dictum und für das ganze Handy.</string>
+    <string name="tts_setup_step_install">1. SherpaTTS installieren (kostenlos, Open Source, aus F-Droid)</string>
+    <string name="tts_setup_installed">SherpaTTS ist installiert</string>
+    <string name="tts_setup_install">SherpaTTS installieren</string>
+    <string name="tts_setup_step_voice">2. In SherpaTTS für jede fehlende Sprache eine Stimme herunterladen (Sprachen verwalten), dann hierher zurückkommen</string>
+    <string name="tts_setup_voice">Stimme herunterladen</string>
+    <string name="tts_setup_step_default">Optional: die Sprachausgabe für das ganze Handy wählen (Bevorzugte Engine). Für Dictum ist das nicht nötig.</string>
+    <string name="tts_setup_system_settings">Android-Sprachausgabe</string>
 </resources>
