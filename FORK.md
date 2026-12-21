@@ -238,6 +238,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   optionally choosing it for the whole phone; it rechecks when coming back and rebinds the
   engines. Without a voice the answer is shown as a toast, with a one-time hint to the setup.
   The manifest declares a `<queries>` entry for `TTS_SERVICE`, so the engines are visible.
+  "Stimme herunterladen" opens SherpaTTS' main screen: its INSTALL_TTS_DATA activity is an empty
+  stub (white screen). Tested on the Pixel 7 with SherpaTTS 3.5 and the German Piper voice:
+  German answers are spoken by SherpaTTS, English ones by GrapheneOS Speech Services.
+- 2026-12-21: times and units are spoken naturally (`io/speech/SpokenText.kt`, TTS only, the
+  screen keeps the written form): "19:48 Uhr" → "19 Uhr 48", "7:00" → "7 Uhr"; English
+  "7:05 AM" → "7 oh 5 AM", "19:00" → "19 hundred"; °C and km/h spelled out in both languages.
 
 ## To do
 

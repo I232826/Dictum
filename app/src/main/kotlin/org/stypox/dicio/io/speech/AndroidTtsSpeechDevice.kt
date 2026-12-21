@@ -139,7 +139,9 @@ class AndroidTtsSpeechDevice(
             // don't let two engines talk over each other
             engines.filter { it !== engine }.forEach { it.tts?.stop() }
             lastUtteranceId += 1
-            engine.tts?.speak(speechOutput, TextToSpeech.QUEUE_ADD, null, "dicio_$lastUtteranceId")
+            // read times and units naturally ("19 Uhr 48"), the screen keeps "19:48 Uhr"
+            val spoken = SpokenText.forTts(speechOutput, target)
+            engine.tts?.speak(spoken, TextToSpeech.QUEUE_ADD, null, "dicio_$lastUtteranceId")
             return
         }
 

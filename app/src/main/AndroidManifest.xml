@@ -44,6 +44,8 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <!-- SherpaTTS, the engine the voice setup offers -->
+        <package android:name="org.woheller69.ttsengine" />
     </queries>
 
     <application

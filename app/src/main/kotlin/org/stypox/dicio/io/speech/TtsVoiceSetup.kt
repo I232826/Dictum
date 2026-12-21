@@ -120,11 +120,16 @@ object TtsVoiceSetup {
             Uri.parse("https://f-droid.org/packages/$SHERPA_TTS_PACKAGE/")),
     )
 
-    /** Opens the voice download of [packageName] (the engine's own screen, or the app itself). */
+    /**
+     * Opens the engine [packageName] to download voices: its main screen first, since SherpaTTS'
+     * INSTALL_TTS_DATA activity is an empty stub (white screen) and its voices are managed in the
+     * main screen; the engine settings and INSTALL_TTS_DATA only as fallbacks for other engines.
+     */
     fun openVoiceDownload(context: Context, packageName: String): Boolean {
         val intents = listOfNotNull(
-            Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(packageName),
             context.packageManager.getLaunchIntentForPackage(packageName),
+            Intent("android.speech.tts.engine.CONFIGURE_ENGINE").setPackage(packageName),
+            Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).setPackage(packageName),
         )
         return tryStart(context, *intents.toTypedArray())
     }
