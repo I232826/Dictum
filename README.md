@@ -14,6 +14,10 @@ Dictum is a *free and open source*, **offline-first voice assistant** for Androi
 Every change, the test status and the licensing notes are in [FORK.md](FORK.md).
 Building: see [FORK.md § Building](FORK.md#building). There are no release APKs yet.
 
+## How it was made
+
+Coded by AI (Claude by Anthropic, via Claude Code), manually reviewed and overseen by anyrat.
+
 ## Contributing
 
 Issues and pull requests are welcome at [I232826/Dictum](https://github.com/I232826/Dictum).
