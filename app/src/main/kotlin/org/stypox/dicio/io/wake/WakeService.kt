@@ -1,5 +1,9 @@
 package org.stypox.dicio.io.wake
 
+import androidx.datastore.core.DataStore
+import org.stypox.dicio.AssistActivity
+import org.stypox.dicio.io.input.stt_popup.SttPopupActivity
+import org.stypox.dicio.settings.datastore.UserSettings
 import android.Manifest.permission.RECORD_AUDIO
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
@@ -54,6 +58,8 @@ class WakeService : Service() {
     lateinit var sttInputDevice: SttInputDeviceWrapper
     @Inject
     lateinit var wakeDevice: WakeDeviceWrapper
+    @Inject
+    lateinit var dataStore: DataStore<UserSettings>
 
     private val handler = Handler(Looper.getMainLooper())
     private val releaseSttResourcesRunnable = Runnable {
@@ -224,13 +230,18 @@ class WakeService : Service() {
     private fun onWakeWordDetected() {
         Log.d(TAG, "Wake word detected")
 
-        val intent = Intent(this, MainActivity::class.java)
+        // fork: with "Assistant as popup", the wake word opens the popup, which listens itself
+        val usePopup = AssistActivity.usePopup(dataStore)
+        val intent = Intent(this,
+            if (usePopup) SttPopupActivity::class.java else MainActivity::class.java)
         intent.setAction(ACTION_WAKE_WORD)
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK)
 
-        // Start listening and pass STT events to the skill evaluator.
-        // Note that this works even if the MainActivity is opened later!
-        sttInputDevice.tryLoad(skillEvaluator::processInputEvent)
+        if (!usePopup) {
+            // Start listening and pass STT events to the skill evaluator.
+            // Note that this works even if the MainActivity is opened later!
+            sttInputDevice.tryLoad(skillEvaluator::processInputEvent)
+        }
 
         // Unload the STT after a while because it would be using RAM uselessly
         handler.removeCallbacks(releaseSttResourcesRunnable)

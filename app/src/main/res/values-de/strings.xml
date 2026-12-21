@@ -125,6 +125,9 @@
     <string name="skill_name_current_time">Aktuelle Zeit</string>
     <string name="skill_sentence_example_current_time">Wie spät ist es?</string>
     <string name="skill_time_current_time">Es ist %1$s Uhr</string>
+    <string name="pref_assistant_popup_title">Assistent als Popup</string>
+    <string name="pref_assistant_popup_summary_on">Assistenz-Taste, Headset-Taste und Aktivierungswort öffnen ein kleines Popup, das gleich antwortet; die App öffnet sich nur, wenn die Antwort sie braucht</string>
+    <string name="pref_assistant_popup_summary_off">Assistenz-Taste, Headset-Taste und Aktivierungswort öffnen die App</string>
     <string name="pref_stt_auto_finish_title">Senden Sie das Ergebnis der Sprachausgabe direkt an das Text-Popup</string>
     <string name="stt_say_something">Sag’ etwas…</string>
     <string name="stt_did_not_understand">Ich konnte es nicht verstehen, versuche es erneut</string>

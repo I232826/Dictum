@@ -80,4 +80,6 @@ class MainSettingsViewModel @Inject constructor(
         updateData { it.setSttSilenceDuration(value) }
     fun setAutoFinishSttPopup(value: Boolean) =
         updateData { it.setAutoFinishSttPopup(value) }
+    fun setAssistantPopup(value: Boolean) =
+        updateData { it.setAssistantPopup(value) }
 }

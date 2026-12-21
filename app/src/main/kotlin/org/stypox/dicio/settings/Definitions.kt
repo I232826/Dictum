@@ -2,6 +2,7 @@ package org.stypox.dicio.settings
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Tune
@@ -193,6 +194,15 @@ fun sttSilenceDuration() = IntSetting(
     description = @Composable { stringResource(R.string.pref_stt_silence_duration_description, it) },
     minimum = 1,
     maximum = 7,
+)
+
+// fork
+@Composable
+fun assistantPopup() = BooleanSetting(
+    title = stringResource(R.string.pref_assistant_popup_title),
+    icon = Icons.Default.Assistant,
+    descriptionOff = stringResource(R.string.pref_assistant_popup_summary_off),
+    descriptionOn = stringResource(R.string.pref_assistant_popup_summary_on),
 )
 
 @Composable

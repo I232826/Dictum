@@ -177,17 +177,24 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   one-off. "Aus" moves a repeating alarm on to its next day; "Löschen" removes it altogether.
   "zeig meine Wecker" / "welche Wecker habe ich" lists all alarms, the next first, each with a
   delete button. Unit test `AlarmRepeatTest`.
-- **Run dictated text as a command** (`stt_popup/`): the speech-to-text popup from the menu or the
-  launcher shortcut only dictated (Copy / Share). It now has a third button, "Als Befehl
-  ausführen" (play icon), which hands the text to the skill evaluator and opens Dicio to show the
-  answer, like after the wake word. When another app asks for speech input, the popup is unchanged
+- **Assistant popup** (`stt_popup/`, `AssistActivity`): the speech popup from the menu or the
+  launcher shortcut now works as an assistant: what is said is run as a command as soon as it is
+  recognized (typed or edited text with the play button). Short answers (media, timers, alarms,
+  time, calculator, weather, ...) are shown in the popup and spoken; it closes 4 s after speaking,
+  or stays and listens when the skill asks back ("Für wann?"). Answers that need more room open
+  the app (`PopupAnswerPolicy`: search results, note lists and overview, the alarm list, lyrics,
+  errors, missing permissions). The setting "Assistent als Popup" makes the assist gesture, the
+  headset button and the wake word open this popup instead of the app: the assist intents now go to
+  `AssistActivity`, which forwards to the popup or to `MainActivity`. The speech model is released
+  a minute after the popup closes. When another app asks for speech input, the popup is unchanged
   (Done returns the text to that app).
 
 ## To do
 
-- Speech popup "Als Befehl ausführen": tested on the Pixel 7 on 2026-12-21: "Musik pause" ran
-  after pressing the play button. It only runs on that button, never by itself after speaking.
-
+- Assistant popup: auto-run and the play button tested on the Pixel 7. Not tested yet: answers
+  shown in the popup, opening the app for lists/search, follow-up questions, the setting with the
+  assist gesture and the wake word (Dicio must be the default assistant app in Android's settings
+  for the assist gesture). Assist routing with the setting off was checked with `adb am start`.
 - Translations of the AI-handoff texts other than English and German.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.

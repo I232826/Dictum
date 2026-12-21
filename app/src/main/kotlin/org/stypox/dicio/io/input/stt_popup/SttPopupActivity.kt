@@ -9,19 +9,24 @@ import android.speech.RecognizerIntent
 import android.util.Log
 import dagger.hilt.android.AndroidEntryPoint
 import org.stypox.dicio.MainActivity
-import org.stypox.dicio.eval.SkillEvaluator
-import org.stypox.dicio.io.input.InputEvent
+import org.stypox.dicio.di.SttInputDeviceWrapper
+import org.stypox.dicio.io.input.SttState
+import org.stypox.dicio.io.wake.WakeService
 import javax.inject.Inject
+import android.os.Handler
+import android.os.Looper
 import org.stypox.dicio.util.BaseActivity
 
 @AndroidEntryPoint
 class SttPopupActivity : BaseActivity() {
 
     @Inject
-    lateinit var skillEvaluator: SkillEvaluator
+    lateinit var sttInputDevice: SttInputDeviceWrapper
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // fork: opened by the wake word, the "wake word heard" notification isn't needed anymore
+        WakeService.cancelTriggeredNotification(this)
 
         var customHint: String? = null
         var startedForSpeechResult = false
@@ -48,12 +53,12 @@ class SttPopupActivity : BaseActivity() {
                 } else {
                     null
                 },
-                // Fork: in dictation mode (opened from the menu or the shortcut), the text can
-                // also be run as a command; Dicio opens to show the answer, like after the wake word
-                onRunClicked = if (startedForSpeechResult) {
+                // Fork: when not asked for speech by another app (menu, shortcut, assist button,
+                // wake word), the popup works as an assistant: what is said is run as a command,
+                // short answers show here, and the app opens for answers that need it
+                onOpenApp = if (startedForSpeechResult) {
                     null
-                } else { utterances ->
-                    skillEvaluator.processInputEvent(InputEvent.Final(utterances))
+                } else { ->
                     startActivity(
                         Intent(this, MainActivity::class.java)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -128,5 +133,18 @@ class SttPopupActivity : BaseActivity() {
 
     companion object {
         private val TAG = SttPopupActivity::class.java.simpleName
+        private const val RELEASE_STT_MILLIS = 60_000L
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // fork: like MainActivity, don't keep the speech model in RAM once the popup is gone;
+        // released a minute later if neither the app nor another popup is using it
+        val stt = sttInputDevice
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (MainActivity.isInForeground == 0 && stt.uiState.value == SttState.Loaded) {
+                stt.reinitializeToReleaseResources()
+            }
+        }, RELEASE_STT_MILLIS)
     }
 }

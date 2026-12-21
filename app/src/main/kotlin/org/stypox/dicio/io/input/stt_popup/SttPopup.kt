@@ -15,6 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import org.dicio.skill.context.SkillContext
+import org.dicio.skill.skill.SkillOutput
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
@@ -38,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,10 +75,15 @@ fun SttPopupBottomSheet(
     customHint: String?,
     onDoneClicked: ((List<Pair<String, Float>>) -> Unit)?,
     onDismissRequest: () -> Unit,
-    // Fork: when set, a "run as command" button is shown next to Share (dictation mode only)
-    onRunClicked: ((List<Pair<String, Float>>) -> Unit)? = null,
+    // Fork: when set, the popup is in assistant mode: spoken input is run as a command, the
+    // answer is shown in the popup, and this is called when the answer needs the full app
+    onOpenApp: (() -> Unit)? = null,
 ) {
     val viewModel: SttPopupViewModel = hiltViewModel()
+    if (onOpenApp != null) {
+        viewModel.assistantMode = true
+    }
+    val answer = viewModel.answer.collectAsState().value
     val textFieldValue = viewModel.textFieldValue.collectAsState()
     val sttState = viewModel.sttInputDevice.uiState.collectAsState().value ?: SttState.NotAvailable
 
@@ -100,6 +111,18 @@ fun SttPopupBottomSheet(
             .asPaddingValues()
     }
 
+    if (onOpenApp != null) {
+        LaunchedEffect(viewModel) {
+            viewModel.assistantEvents.collect { event ->
+                when (event) {
+                    SttPopupViewModel.AssistantEvent.OPEN_APP -> onOpenApp()
+                    SttPopupViewModel.AssistantEvent.CLOSE -> {}
+                }
+                onDismissRequest()
+            }
+        }
+    }
+
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         // insets are applied on the content, to also draw the background under the navigation bars,
@@ -114,11 +137,13 @@ fun SttPopupBottomSheet(
                 onDoneClicked(viewModel.getUtterancesWithConfidence())
             },
             onDismissRequest = onDismissRequest,
-            onRunClicked = if (onRunClicked == null) {
+            onRunClicked = if (onOpenApp == null) {
                 null
             } else { ->
-                onRunClicked(viewModel.getUtterancesWithConfidence())
+                viewModel.runCommand(viewModel.getUtterancesWithConfidence())
             },
+            answer = answer,
+            skillContext = viewModel.skillContext,
             sttState = sttState,
             onSttClick = viewModel::onSttClick,
             textFieldValue = textFieldValue.value,
@@ -139,6 +164,8 @@ private fun SttPopupBottomSheet(
     onTextFieldChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     onRunClicked: (() -> Unit)? = null,
+    answer: SkillOutput? = null,
+    skillContext: SkillContext? = null,
 ) {
     val context = LocalContext.current
 
@@ -155,6 +182,20 @@ private fun SttPopupBottomSheet(
                 .padding(horizontal = 16.dp)
                 .fillMaxWidth(),
         )
+
+        // Fork: the answer of the assistant popup, scrollable if it is tall
+        if (answer != null && skillContext != null) {
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .fillMaxWidth()
+                    .heightIn(max = 360.dp)
+                    .verticalScroll(rememberScrollState()),
+                contentAlignment = Alignment.Center,
+            ) {
+                answer.GraphicalOutput(ctx = skillContext)
+            }
+        }
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -200,7 +241,6 @@ private fun SttPopupBottomSheet(
                             if (textFieldValue.isNotBlank()) {
                                 onRunClicked()
                             }
-                            onDismissRequest()
                         },
                     )
                 }

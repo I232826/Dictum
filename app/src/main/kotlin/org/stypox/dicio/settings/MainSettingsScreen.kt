@@ -94,6 +94,12 @@ private fun MainSettingsScreen(
             )
         }
         item {
+            assistantPopup().Render(
+                settings.assistantPopup,
+                viewModel::setAssistantPopup,
+            )
+        }
+        item {
             themeSetting().Render(
                 when (val theme = settings.theme) {
                     Theme.UNRECOGNIZED -> Theme.THEME_SYSTEM

@@ -2,10 +2,19 @@ package org.stypox.dicio.io.input.stt_popup
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import org.dicio.skill.skill.SkillOutput
+import org.stypox.dicio.di.SkillContextInternal
 import org.stypox.dicio.di.SttInputDeviceWrapper
+import org.stypox.dicio.eval.SkillEvaluator
 import org.stypox.dicio.io.input.InputEvent
 import javax.inject.Inject
 
@@ -13,6 +22,9 @@ import javax.inject.Inject
 class SttPopupViewModel @Inject constructor(
     application: Application,
     val sttInputDevice: SttInputDeviceWrapper,
+    // Fork: the popup can also run what was said as a command (assistant mode)
+    private val skillEvaluator: SkillEvaluator,
+    val skillContext: SkillContextInternal,
 ) : AndroidViewModel(application) {
 
     private val _textFieldValue = MutableStateFlow("")
@@ -20,6 +32,27 @@ class SttPopupViewModel @Inject constructor(
 
     private var lastFinalUtterances: List<Pair<String, Float>> = listOf()
     private var lastTextFieldInput = ""
+
+    /** Fork: what the assistant popup should do next. */
+    enum class AssistantEvent { OPEN_APP, CLOSE }
+
+    /** Fork: true when spoken input is run as a command right away (not for other apps). */
+    var assistantMode = false
+        set(value) {
+            if (value && !field) {
+                watchAnswers()
+            }
+            field = value
+        }
+
+    private val _answer = MutableStateFlow<SkillOutput?>(null)
+    /** Fork: the latest answer to the commands run from this popup, shown inside the popup. */
+    val answer: StateFlow<SkillOutput?> = _answer
+
+    private val _assistantEvents = MutableSharedFlow<AssistantEvent>(extraBufferCapacity = 4)
+    val assistantEvents: SharedFlow<AssistantEvent> = _assistantEvents
+
+    private var closeJob: Job? = null
 
 
     init {
@@ -54,6 +87,57 @@ class SttPopupViewModel @Inject constructor(
         sttInputDevice.tryLoad(null)
     }
 
+    /** Fork: run the given input as a command; the answer arrives through [answer]. */
+    fun runCommand(utterances: List<Pair<String, Float>>) {
+        if (utterances.isEmpty() || utterances[0].first.isBlank()) {
+            return
+        }
+        closeJob?.cancel()
+        skillEvaluator.processInputEvent(InputEvent.Final(utterances))
+    }
+
+    /**
+     * Fork: follow the evaluator's answers given while this popup is open. Answers that need the
+     * app open it; the others are shown here, and the popup closes a few seconds after they have
+     * been spoken, unless the skill asked a follow-up question (then the evaluator listens again).
+     */
+    private fun watchAnswers() {
+        viewModelScope.launch {
+            var seen = answerCount()
+            skillEvaluator.state.collect { log ->
+                if (log.pendingQuestion != null) {
+                    // a (follow-up) input is being evaluated, don't close in the meantime
+                    closeJob?.cancel()
+                    _textFieldValue.value = log.pendingQuestion.userInput
+                }
+                val count = answerCount()
+                if (count <= seen) {
+                    return@collect
+                }
+                seen = count
+                val output = log.interactions.lastOrNull()?.questionsAnswers?.lastOrNull()?.answer
+                    ?: return@collect
+                if (PopupAnswerPolicy.needsApp(output)) {
+                    _assistantEvents.tryEmit(AssistantEvent.OPEN_APP)
+                    return@collect
+                }
+                _answer.value = output
+                if (!output.getInteractionPlan(skillContext).reopenMicrophone) {
+                    skillContext.speechOutputDevice.runWhenFinishedSpeaking {
+                        closeJob?.cancel()
+                        closeJob = viewModelScope.launch {
+                            delay(CLOSE_AFTER_ANSWER_MILLIS)
+                            _assistantEvents.tryEmit(AssistantEvent.CLOSE)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun answerCount() =
+        skillEvaluator.state.value.interactions.sumOf { it.questionsAnswers.size }
+
     private fun onReceiveInputEvent(inputEvent: InputEvent) {
         when (inputEvent) {
             is InputEvent.Partial -> {
@@ -71,7 +155,14 @@ class SttPopupViewModel @Inject constructor(
                 lastTextFieldInput = inputEvent.utterances[0].first
                 _textFieldValue.value = inputEvent.utterances[0].first
                 lastFinalUtterances = inputEvent.utterances
+                if (assistantMode) {
+                    runCommand(inputEvent.utterances)
+                }
             }
         }
+    }
+
+    companion object {
+        private const val CLOSE_AFTER_ANSWER_MILLIS = 4000L
     }
 }
