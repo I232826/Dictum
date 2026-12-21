@@ -14,7 +14,7 @@ Dictum is a *free and open source*, **offline-first voice assistant** for Androi
   and handing questions over to an AI assistant app
 
 Every change, the test status and the licensing notes are in [FORK.md](FORK.md).
-**Download:** [Dictum 1.0.0 APK](https://github.com/I232826/Dictum/releases/latest) (signed release,
+**Download:** [Dictum APK, latest release](https://github.com/I232826/Dictum/releases/latest) (signed release,
 Android 5.0+). It installs next to the original Dicio. Signing certificate SHA-256:
 `5f68f9f53ac4d575bc4e198c4a88bc854c875f4f47b1cbf69ca722498b9a37c3`
 
