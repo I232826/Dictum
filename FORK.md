@@ -200,6 +200,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   for the assist gesture). Assist routing with the setting off was checked with `adb am start`;
   the assist gesture opening the popup worked on the phone. Not tested yet: the wake word with the
   popup (in the background, with and without the overlay permission, and on the lock screen).
+  While Dicio itself is open, the wake word answers in the app, not in the popup.
 - Translations of the AI-handoff texts other than English and German.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.

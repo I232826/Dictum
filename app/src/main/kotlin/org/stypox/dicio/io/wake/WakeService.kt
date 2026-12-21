@@ -231,8 +231,9 @@ class WakeService : Service() {
     private fun onWakeWordDetected() {
         Log.d(TAG, "Wake word detected")
 
-        // fork: with "Assistant as popup", the wake word opens the popup, which listens itself
-        val usePopup = AssistActivity.usePopup(dataStore)
+        // fork: with "Assistant as popup", the wake word opens the popup, except while Dicio itself
+        // is open: then the answer is shown in the app as usual
+        val usePopup = MainActivity.isInForeground == 0 && AssistActivity.usePopup(dataStore)
         val intent = Intent(this,
             if (usePopup) SttPopupActivity::class.java else MainActivity::class.java)
         intent.setAction(ACTION_WAKE_WORD)
