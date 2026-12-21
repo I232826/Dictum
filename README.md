@@ -5,7 +5,7 @@
 Dictum is a *free and open source*, **offline-first voice assistant** for Android, a modified fork of
 [Dicio](https://github.com/DicioTeam/dicio-android) (GPL-3.0). On top of Dicio it adds, among other things:
 
-- offline speech recognition with Parakeet and a wake word ("Hey Computer") via sherpa-onnx
+- offline speech recognition with Parakeet and a custom wake word (default "Hey Computer") via sherpa-onnx
 - an assistant popup (assist gesture, wake word) that answers and asks follow-up questions in place
 - understanding commands in all system languages and answering in the matched one
   (each language spoken by whichever installed TTS engine has a voice; guided voice setup with SherpaTTS)
