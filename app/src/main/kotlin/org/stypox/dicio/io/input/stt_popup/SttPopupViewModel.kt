@@ -55,9 +55,21 @@ class SttPopupViewModel @Inject constructor(
     private var closeJob: Job? = null
 
 
-    init {
-        // start listening right away when the SttPopupActivity is started
-        sttInputDevice.tryLoad(this::onReceiveInputEvent)
+    private var started = false
+
+    /**
+     * Start listening right away when the SttPopupActivity is started. Fork: after the wake word
+     * the WakeService is already listening for the skill evaluator, so the popup joins that
+     * session ([listen] = false) and shows what the evaluator hears.
+     */
+    fun start(listen: Boolean) {
+        if (started) {
+            return
+        }
+        started = true
+        if (listen) {
+            sttInputDevice.tryLoad(this::onReceiveInputEvent)
+        }
     }
 
 

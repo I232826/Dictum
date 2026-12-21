@@ -78,8 +78,11 @@ fun SttPopupBottomSheet(
     // Fork: when set, the popup is in assistant mode: spoken input is run as a command, the
     // answer is shown in the popup, and this is called when the answer needs the full app
     onOpenApp: (() -> Unit)? = null,
+    // Fork: false when opened by the wake word, which already started listening
+    startListening: Boolean = true,
 ) {
     val viewModel: SttPopupViewModel = hiltViewModel()
+    viewModel.start(startListening)
     if (onOpenApp != null) {
         viewModel.assistantMode = true
     }

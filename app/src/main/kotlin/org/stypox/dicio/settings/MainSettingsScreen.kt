@@ -1,5 +1,14 @@
 package org.stypox.dicio.settings
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.material.icons.filled.Layers
 import android.app.Application
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -98,6 +107,33 @@ private fun MainSettingsScreen(
                 settings.assistantPopup,
                 viewModel::setAssistantPopup,
             )
+        }
+        if (settings.assistantPopup) {
+            item {
+                // fork: without "display over other apps", Android doesn't let the wake word open
+                // the popup while another app is in front (only a notification is shown then)
+                val context = LocalContext.current
+                var canOverlay by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
+                LifecycleResumeEffect(Unit) {
+                    canOverlay = Settings.canDrawOverlays(context)
+                    onPauseOrDispose {}
+                }
+                if (!canOverlay) {
+                    SettingsItem(
+                        modifier = Modifier.clickable {
+                            context.startActivity(
+                                Intent(
+                                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                    Uri.parse("package:" + context.packageName),
+                                )
+                            )
+                        },
+                        title = stringResource(R.string.pref_assistant_popup_overlay_title),
+                        icon = Icons.Default.Layers,
+                        description = stringResource(R.string.pref_assistant_popup_overlay_summary),
+                    )
+                }
+            }
         }
         item {
             themeSetting().Render(

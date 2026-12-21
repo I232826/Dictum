@@ -112,6 +112,8 @@
     <string name="pref_assistant_popup_title">Assistant as popup</string>
     <string name="pref_assistant_popup_summary_on">The assist button, the headset button and the wake word open a small popup that answers right away; the app opens only for answers that need it</string>
     <string name="pref_assistant_popup_summary_off">The assist button, the headset button and the wake word open the app</string>
+    <string name="pref_assistant_popup_overlay_title">Allow the popup over other apps</string>
+    <string name="pref_assistant_popup_overlay_summary">Needed so the wake word can open the popup while another app is in front; without it only a notification appears. Opens Android\'s settings, where you turn on &quot;Display over other apps&quot; for this app</string>
     <string name="pref_stt_auto_finish_title">Directly send result of speech to text popup</string>
     <string name="pref_stt_auto_finish_summary_on">Automatically send speech result to requesting app when listening finishes</string>
     <string name="pref_stt_auto_finish_summary_off">Wait for manual confirmation before sending speech result to requesting app</string>

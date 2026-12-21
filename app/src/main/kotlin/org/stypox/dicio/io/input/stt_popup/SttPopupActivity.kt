@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.app.PendingIntent.CanceledException
 import android.app.SearchManager
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.util.Log
@@ -25,8 +26,14 @@ class SttPopupActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // fork: opened by the wake word, the "wake word heard" notification isn't needed anymore
+        // fork: opened by the wake word, the "wake word heard" notification isn't needed anymore,
+        // and the screen is turned on like MainActivity does
         WakeService.cancelTriggeredNotification(this)
+        val fromWakeWord = intent?.action == MainActivity.ACTION_WAKE_WORD
+        if (fromWakeWord && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        }
 
         var customHint: String? = null
         var startedForSpeechResult = false
@@ -64,6 +71,7 @@ class SttPopupActivity : BaseActivity() {
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     )
                 },
+                startListening = !fromWakeWord,
                 onDismissRequest = {
                     if (startedForSpeechResult) {
                         // we are going to send the result, make sure not to do it again

@@ -1,5 +1,6 @@
 package org.stypox.dicio.io.wake
 
+import android.provider.Settings
 import androidx.datastore.core.DataStore
 import org.stypox.dicio.AssistActivity
 import org.stypox.dicio.io.input.stt_popup.SttPopupActivity
@@ -237,17 +238,19 @@ class WakeService : Service() {
         intent.setAction(ACTION_WAKE_WORD)
         intent.setFlags(FLAG_ACTIVITY_NEW_TASK)
 
-        if (!usePopup) {
-            // Start listening and pass STT events to the skill evaluator.
-            // Note that this works even if the MainActivity is opened later!
-            sttInputDevice.tryLoad(skillEvaluator::processInputEvent)
-        }
+        // Start listening and pass STT events to the skill evaluator.
+        // Note that this works even if the MainActivity (or the popup) is opened later!
+        // fork: also with the popup, so that the command runs even if the popup can't be opened
+        sttInputDevice.tryLoad(skillEvaluator::processInputEvent)
 
         // Unload the STT after a while because it would be using RAM uselessly
         handler.removeCallbacks(releaseSttResourcesRunnable)
         handler.postDelayed(releaseSttResourcesRunnable, RELEASE_STT_RESOURCES_MILLIS)
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || MainActivity.isInForeground > 0) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || MainActivity.isInForeground > 0 ||
+            // fork: with "display over other apps", Android lets the popup open from the background
+            (usePopup && Settings.canDrawOverlays(this))
+        ) {
             // start the activity directly on versions prior to Android 10,
             // or if the MainActivity is already running in the foreground
             startActivity(intent)
