@@ -276,11 +276,11 @@
     <string name="about_version_copy">Versionsinfo kopieren</string>
     <string name="about_description">Mehrsprachiger, lokaler und quelloffener Sprachassistent</string>
     <string name="about_repository_title">Quellcode Speicherort</string>
-    <string name="about_repository_description">Dicio ist kostenlos und quelloffen, lizenziert unter GPLv3</string>
+    <string name="about_repository_description">Dictum ist kostenlos und quelloffen, lizenziert unter GPLv3</string>
     <string name="about_issues_title">Fehler gefunden?</string>
     <string name="about_issues_description">Du bist herzlich eingeladen neue Funktionen vorzuschlagen oder zu melden, wenn etwas nicht funktioniert (nicht vergessen die Log-Datei anzuhängen)</string>
     <string name="about_contributing_title">Unterstützen</string>
-    <string name="about_contributing_description">Dicio wurde von Freiwilligen aus der ganzen Welt entwickelt. Du kannst ebenfalls mithelfen, indem du Code-Verbesserungen, Übersetzungen oder sogar neue Funktionen bereitstellst!</string>
+    <string name="about_contributing_description">Dictum baut auf Dicio auf, das von Freiwilligen aus der ganzen Welt entwickelt wurde. Du kannst ebenfalls mithelfen, indem du Code-Verbesserungen, Übersetzungen oder sogar neue Funktionen bereitstellst!</string>
     <string name="about_privacy_title">Datenschutzregeln</string>
     <string name="about_privacy_description">Dictum verbindet sich nur mit externen Diensten, wenn es für die genutzte Funktion nötig ist oder um Ki-Modelle während der ersten Einrichtung herunterzuladen. Sämtlich Sprachverarbeitung geschieht lokal auf dem Gerät und die meisten Funktionen können offline genutzt werden.</string>
     <string name="pref_stt_silence_duration_title">Absolute Stille vor dem Sprechbeginn</string>

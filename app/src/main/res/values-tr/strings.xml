@@ -268,7 +268,7 @@
     <string name="about_version_copy">Sürüm bilgisini kopyala</string>
     <string name="about_description">Çok dilli, yerel ve özgür sesli asistan</string>
     <string name="about_repository_title">Kaynak kodu deposu</string>
-    <string name="about_repository_description">Dicio, GPLv3 lisansına sahip özgür ve açık kaynaklı bir yazılımdır</string>
+    <string name="about_repository_description">Dictum, GPLv3 lisansına sahip özgür ve açık kaynaklı bir yazılımdır</string>
     <string name="about_issues_title">Bir hata mı buldunuz?</string>
     <string name="about_issues_description">Yeni özellikler istemekten veya çalışmayan şeyleri bildirmekten çekinmeyin (günlük dosyalarını eklemeyi unutmayın)</string>
     <string name="about_contributing_title">Katkıda bulunma</string>

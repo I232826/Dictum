@@ -257,7 +257,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - Translations of the AI-handoff texts other than English and German.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
-  Not tested: the TTS voice switching languages (needs Android TTS as speech output).
+  TTS: tested on the Pixel 7 with two engines (German via SherpaTTS, English via GrapheneOS
+  Speech Services). Not tested: switching voices inside one engine that has both languages.
 - A setting to choose the extra languages, instead of always using the system language list.
 - Timers: the bubble only follows AOSP Clock and needs notification access; otherwise (and with
   Google Clock) it counts down on its own as before. With several timers running, the notification
@@ -287,6 +288,10 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   canvas-drawn pages. Without a command word a label must match exactly, so long labels need
   "klick auf …". Number words were tested typed ("drei", "zwei", "eins"); "fünf" with umlaut only
   from real speech.
+- Joke and flashlight in German: tested on the Pixel 7 by typing ("kennst du einen guten Witz",
+  "Taschenlampe einschalten", "mach die Taschenlampe aus"); "Erzähle ..." with umlaut only by unit
+  test. Notifications (messages filter, by app/person, latest, all) are unit-tested only, not on
+  the phone yet.
 - Build per-ABI APKs: the universal debug APK is 113 MB because of sherpa-onnx's native libs.
 
 ## Licensing checklist
@@ -310,7 +315,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 
 1. ~~Pick a final name, application ID and launcher icon.~~ Done: Dictum, `local.dictum`, own icon
    (2026-12-21). Drop the `.forkscaffold` debug suffix for a release build.
-2. Publish the source (for example a public GitHub fork) and link it from the app's about screen.
+2. ~~Publish the source and link it from the app's about screen.~~ Done: public repo
+   [I232826/Dictum](https://github.com/I232826/Dictum), linked from About (source, issues,
+   contributing) and from the crash report (2026-12-21).
 3. If openWakeWord stays selectable, re-check its models as described above (the default wake word
    is now the Apache-2.0 sherpa-onnx one).
 

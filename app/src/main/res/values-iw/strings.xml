@@ -268,7 +268,7 @@
     <string name="about_version_copy">העתקת פרטי הגרסה</string>
     <string name="about_description">מסייע קולי רב לשוני, מקומי וחופשי</string>
     <string name="about_repository_title">מאגר קוד המקור</string>
-    <string name="about_repository_description">Dicio הוא חופשי ובקוד פתוח, כפוף לרישיון GPLv3</string>
+    <string name="about_repository_description">Dictum הוא חופשי ובקוד פתוח, כפוף לרישיון GPLv3</string>
     <string name="about_issues_title">מצאת תקלה?</string>
     <string name="about_issues_description">אפשר לבקש יכולות חדשות או לדווח על דברים פגומים (חשוב לצרף יומני תקלות)</string>
     <string name="about_contributing_title">תרומה</string>

@@ -268,7 +268,7 @@
     <string name="about_version_copy">Salin info versi</string>
     <string name="about_description">Asisten suara multibahasa, lokal, dan bebas</string>
     <string name="about_repository_title">Repositori kode sumber</string>
-    <string name="about_repository_description">Dicio bebas dan sumber terbuka, dilisensikan di bawah GPLv3</string>
+    <string name="about_repository_description">Dictum bebas dan sumber terbuka, dilisensikan di bawah GPLv3</string>
     <string name="about_issues_title">Menemukan bug?</string>
     <string name="about_issues_description">Jangan ragu untuk meminta fitur baru atau melaporkan kesalahan (ingat untuk melampirkan log)</string>
     <string name="about_contributing_title">Kontribusi</string>

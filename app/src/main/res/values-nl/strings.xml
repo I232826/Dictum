@@ -270,7 +270,7 @@
     <string name="skill_sentence_example_flashlight">Doe de zaklamp aan</string>
     <string name="about_description">Meertalige, lokale en libre spraakassistent</string>
     <string name="about_repository_title">Broncoderepository</string>
-    <string name="about_repository_description">Dicio is vrije en opensourcesoftware onder de GPLv3-licentie</string>
+    <string name="about_repository_description">Dictum is vrije en opensourcesoftware onder de GPLv3-licentie</string>
     <string name="about_issues_title">Bug gevonden?</string>
     <string name="about_issues_description">Voel je vrij om nieuwe features aan te vragen of kapotte zaken te melden (denk eraan logs bij te voegen)</string>
     <string name="about_contributing_description">Dicio is ontwikkeld door vrijwilligers van over de hele wereld. Ook jij kan bijdragen met het verbeteren van code, vertalingen of zelfs nieuwe skills!</string>

@@ -262,7 +262,7 @@
     <string name="about_version_copy">Copiar la información de la versión</string>
     <string name="about_description">Asistente multi‐idioma, voz libre y local</string>
     <string name="about_repository_title">Repositorio del código fuente</string>
-    <string name="about_repository_description">Dicio es libre y de código abierto, licenciado bajo GPLv3</string>
+    <string name="about_repository_description">Dictum es libre y de código abierto, licenciado bajo GPLv3</string>
     <string name="about_issues_title">¿Encontraste un fallo?</string>
     <string name="about_issues_description">Siéntase libre para solicitar características nuevas o informar sobre cosas rotas (recuerde adjuntar bitácoras)</string>
     <string name="about_contributing_title">Contribuir</string>

@@ -261,7 +261,7 @@
     <string name="about_version_copy">Copia informazioni versione</string>
     <string name="about_description">Assistente vocale multilingue, locale e libero</string>
     <string name="about_repository_title">Repository del codice sorgente</string>
-    <string name="about_repository_description">Dicio è gratuito e open source, con licenza GPLv3</string>
+    <string name="about_repository_description">Dictum è gratuito e open source, con licenza GPLv3</string>
     <string name="about_issues_title">Hai trovato un bug?</string>
     <string name="about_issues_description">Sentiti libero di richiedere nuove funzionalità o segnalare cose rotte (ricorda di allegare i registri)</string>
     <string name="about_contributing_title">Contribuisci</string>

@@ -127,7 +127,7 @@
     <string name="about_version_copy">Kopeeri versiooni teave</string>
     <string name="about_description">Mitmekeelne, kohalikus seadmes töötav ning vaba ja tasuta häälabiline</string>
     <string name="about_repository_title">Lähtekoodi hoidla</string>
-    <string name="about_repository_description">Dicio on vaba, tasuta ja avatud lähtekoodiga. Rakendus on litsentseeritud GPLv3 alusel</string>
+    <string name="about_repository_description">Dictum on vaba, tasuta ja avatud lähtekoodiga. Rakendus on litsentseeritud GPLv3 alusel</string>
     <string name="about_issues_title">Kas leidsid vea?</string>
     <string name="microphone_error">Pole võimalik mikrofoni kasutada - kas ta juba on kasutuses või puuduvad vastavad õigused.</string>
     <string name="vosk_model_unsupported_language">Praegusele keelele pole saadaval VOSK-mudelit</string>

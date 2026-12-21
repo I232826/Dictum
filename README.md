@@ -1,6 +1,29 @@
-> **Fork notice:** this is a modified fork of [Dicio](https://github.com/DicioTeam/dicio-android), GPL-3.0. See [FORK.md](FORK.md) for changes and licensing notes.
+# Dictum
 
-# Dicio assistant
+Dictum is a *free and open source*, **offline-first voice assistant** for Android, a modified fork of
+[Dicio](https://github.com/DicioTeam/dicio-android) (GPL-3.0). On top of Dicio it adds, among other things:
+
+- offline speech recognition with Parakeet and a wake word ("Hey Computer") via sherpa-onnx
+- an assistant popup (assist gesture, wake word) that answers and asks follow-up questions in place
+- understanding commands in all system languages and answering in the matched one
+  (each language spoken by whichever installed TTS engine has a voice; guided voice setup with SherpaTTS)
+- alarms and reminders, notes (Markdown files), timers via the Clock app, Metrolist music control
+- notifications read hands-free (messages only, by app or person), a voice-controlled search browser,
+  and handing questions over to an AI assistant app
+
+Every change, the test status and the licensing notes are in [FORK.md](FORK.md).
+Building: see [FORK.md § Building](FORK.md#building). There are no release APKs yet.
+
+## Contributing
+
+Issues and pull requests are welcome at [I232826/Dictum](https://github.com/I232826/Dictum).
+Changes that also make sense for Dicio itself are best proposed upstream as well.
+
+---
+
+*The original Dicio README follows (upstream; badges and links there refer to Dicio).*
+
+# Dicio assistant (upstream)
 
 Dicio is a *free and open source* **voice assistant** running on Android. It supports many different **skills** and input/output methods, and it provides both **speech** and **graphical** feedback to a question. It interprets user input and (when possible) generates user output entirely **on-device**, providing privacy by design. It has **multilanguage** support, and is currently available in these languages: Czech, Dutch, English, French, German, Greek, Italian, Polish, Russian, Slovenian, Spanish, Swedish, Turkish and Ukrainian. Open to contributions :-D
 

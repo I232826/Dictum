@@ -268,7 +268,7 @@
     <string name="about_version_copy">Kopírovat informace o verzi</string>
     <string name="about_description">Vícejazyčný, lokální a svobodný hlasový asistent</string>
     <string name="about_repository_title">Repozitář se zdrojovým kódem</string>
-    <string name="about_repository_description">Dicio je bezplatné a open-source, pod licencí GPLv3</string>
+    <string name="about_repository_description">Dictum je bezplatné a open-source, pod licencí GPLv3</string>
     <string name="about_issues_title">Našli jste chybu?</string>
     <string name="about_issues_description">Požádejte o nové funkce nebo nahlaste rozbité věci (nezapomeňte připojit protokoly)</string>
     <string name="about_contributing_title">Přispívání</string>
