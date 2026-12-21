@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: Dictum icon (from the "Dictum app icon" design), 108dp adaptive-icon canvas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M32,35.5a3.5,3.5 0,0 1,7 0v37a3.5,3.5 0,0 1,-7 0zM41.6,36.5a3.5,3.5 0,0 1,7 0v35a3.5,3.5 0,0 1,-7 0zM51.2,40.0a3.5,3.5 0,0 1,7 0v28a3.5,3.5 0,0 1,-7 0zM60.8,47.0a3.5,3.5 0,0 1,7 0v14a3.5,3.5 0,0 1,-7 0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M70.1,54a3.8,3.8 0,1 0,7.6 0a3.8,3.8 0,1 0,-7.6 0Z" />
+</vector>

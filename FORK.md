@@ -15,6 +15,11 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-21: working name **Dictum** (`forkAppName`) and app ID `local.dictum`
   (`forkApplicationId`, was `local.offlineassistant`). Android sees this as a new app: settings,
   notes, alarms and downloaded models of the old ID are not carried over.
+- 2026-12-21: own launcher icon: a "D" shaped like a speech bubble with a full stop, plum
+  `#4A0F3F`, off-white `#FFF1F6`, lime `#D9EE1F`. Vector adaptive-icon layers in
+  `res/drawable/ic_launcher_*.xml` (with a monochrome layer for themed icons), round PNGs for
+  Android 7 and older. The popup shortcut (`ic_stt_popup`) got the matching voice-bars icon, and
+  the side menu header shows the new mark. Dicio's icon files are removed.
 - 2026-12-17: new fallback skill **AI handoff**
   (`app/src/main/kotlin/org/stypox/dicio/skills/fallback/ai_handoff/`). When no skill matches, it
   asks "I can't do that. Open <AI app>?" and, on yes, opens the first installed AI app from
@@ -254,11 +259,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 | openWakeWord pre-trained wake-word models | CC-BY-NC-SA-4.0 | Non-commercial only. Don't ship them in a paid or commercial build. |
 | openWakeWord `melspectrogram` / `embedding_model` `.tflite` (downloaded at runtime) | Not stated clearly | Fine for personal use. Check before any commercial distribution. |
 | "Hey Dicio" wake-word model (downloaded from Dicio releases) | Not stated | Also says "Dicio". Train your own wake word before publishing the fork. |
-| "Dicio" name and logo | No trademark statement found | Courtesy and to avoid confusion: a public release should use its own name and icon. The launcher icon is still Dicio's. |
+| "Dicio" name and logo | No trademark statement found | Courtesy and to avoid confusion: a public release should use its own name and icon. Done: name Dictum, own launcher icon (only the "Hey Dicio" wake-word model above still says Dicio). |
 
 ## Before distributing an APK
 
-1. Pick a final name, application ID and launcher icon.
+1. ~~Pick a final name, application ID and launcher icon.~~ Done: Dictum, `local.dictum`, own icon
+   (2026-12-21). Drop the `.forkscaffold` debug suffix for a release build.
 2. Publish the source (for example a public GitHub fork) and link it from the app's about screen.
 3. If openWakeWord stays selectable, re-check its models as described above (the default wake word
    is now the Apache-2.0 sherpa-onnx one).
