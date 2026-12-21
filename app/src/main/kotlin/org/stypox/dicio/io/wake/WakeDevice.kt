@@ -35,4 +35,10 @@ interface WakeDevice {
      * Returns `true` if the wake word is "Hey Dicio", `false` if a custom model is being used
      */
     fun isHeyDicio(): Boolean
+
+    /**
+     * Fork: the wake phrases as text, so that the speech recognized right after the wake word can
+     * be cleaned from them (see [WakePhraseFilter]). Empty if unknown (custom model files).
+     */
+    fun wakePhrases(): List<String> = if (isHeyDicio()) listOf("hey dicio") else listOf()
 }

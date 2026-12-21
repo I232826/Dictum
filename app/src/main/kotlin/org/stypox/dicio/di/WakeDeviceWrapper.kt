@@ -42,6 +42,11 @@ interface WakeDeviceWrapper {
     val isHeyDicio: StateFlow<Boolean>
 
     /**
+     * Fork: @see [WakeDevice.wakePhrases]
+     */
+    fun wakePhrases(): List<String> = listOf()
+
+    /**
      * @see [WakeDevice.download]
      */
     fun download()
@@ -174,6 +179,8 @@ class WakeDeviceWrapperImpl(
     override fun frameSize(): Int {
         return currentDevice.value?.frameSize() ?: 0
     }
+
+    override fun wakePhrases(): List<String> = currentDevice.value?.wakePhrases() ?: listOf()
 
     override fun reinitialize() {
         changeWakeDeviceTo(currentSetting)

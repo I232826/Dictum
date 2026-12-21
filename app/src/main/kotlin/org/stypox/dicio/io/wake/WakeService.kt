@@ -23,6 +23,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.util.Log
+import org.stypox.dicio.io.input.InputEvent
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -228,6 +229,27 @@ class WakeService : Service() {
         }
     }
 
+    /**
+     * Fork: passes the STT events of the session started by the wake word to the skill evaluator,
+     * but without the wake phrase the STT may still have heard. If the wake phrase was all that
+     * was heard, listen again once for the actual command instead of evaluating nothing.
+     */
+    private fun wakeSessionListener(listenAgain: Boolean): (InputEvent) -> Unit = { event ->
+        if (event is InputEvent.Final) {
+            val utterances = WakePhraseFilter.strip(event.utterances, wakeDevice.wakePhrases())
+            if (utterances.isNotEmpty()) {
+                skillEvaluator.processInputEvent(InputEvent.Final(utterances))
+            } else if (listenAgain) {
+                Log.d(TAG, "Only the wake phrase was heard, listening again")
+                sttInputDevice.tryLoad(wakeSessionListener(listenAgain = false))
+            } else {
+                skillEvaluator.processInputEvent(InputEvent.None)
+            }
+        } else {
+            skillEvaluator.processInputEvent(event)
+        }
+    }
+
     private fun onWakeWordDetected() {
         Log.d(TAG, "Wake word detected")
 
@@ -242,7 +264,7 @@ class WakeService : Service() {
         // Start listening and pass STT events to the skill evaluator.
         // Note that this works even if the MainActivity (or the popup) is opened later!
         // fork: also with the popup, so that the command runs even if the popup can't be opened
-        sttInputDevice.tryLoad(skillEvaluator::processInputEvent)
+        sttInputDevice.tryLoad(wakeSessionListener(listenAgain = true))
 
         // Unload the STT after a while because it would be using RAM uselessly
         handler.removeCallbacks(releaseSttResourcesRunnable)

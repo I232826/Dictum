@@ -168,6 +168,8 @@ class SherpaKwsDevice(
     override fun isHeyDicio(): Boolean =
         phrases.map { it.trim().lowercase() } == listOf("hey dicio")
 
+    override fun wakePhrases(): List<String> = phrases
+
     companion object {
         private val TAG = SherpaKwsDevice::class.simpleName
         // "Dicio" is no English word, so the English-only model hears it poorly (more so when

@@ -208,6 +208,10 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   settings show a button for it when it is missing); without it, the notification opens it. When another app asks for speech input, the popup is unchanged
   (Done returns the text to that app). Enter on the keyboard runs the typed command (or acts like Done
   for another app) instead of adding a line break.
+- 2026-12-21: after the wake word, the wake phrase is removed from what the STT heard
+  (`io/wake/WakePhraseFilter.kt`): with the speech model already loaded, listening starts at once
+  and often still caught "Hey Computer", which then ran as a command and got "I can't do that". If
+  only the wake phrase was heard, it listens once more for the command.
 
 ## To do
 
