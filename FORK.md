@@ -185,7 +185,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 
 ## To do
 
-- Speech popup "Als Befehl ausführen": built and installed, not tested on the phone yet.
+- Speech popup "Als Befehl ausführen": tested on the Pixel 7 on 2026-12-21: "Musik pause" ran
+  after pressing the play button. It only runs on that button, never by itself after speaking.
 
 - Translations of the AI-handoff texts other than English and German.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
