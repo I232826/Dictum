@@ -314,7 +314,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 ## Before distributing an APK
 
 1. ~~Pick a final name, application ID and launcher icon.~~ Done: Dictum, `local.dictum`, own icon
-   (2026-12-21). Drop the `.forkscaffold` debug suffix for a release build.
+   (2026-12-21). Release builds have no debug suffix: first signed release 1.0.0 (versionCode 1,
+   `local.dictum`, certificate CN=anyrat) on GitHub Releases, 2026-12-21. The release key stays
+   with the maintainer, outside the repo.
 2. ~~Publish the source and link it from the app's about screen.~~ Done: public repo
    [I232826/Dictum](https://github.com/I232826/Dictum), linked from About (source, issues,
    contributing) and from the crash report (2026-12-21).
