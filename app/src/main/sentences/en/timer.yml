@@ -3,7 +3,8 @@ set:
   - (set up?)|setup|start|create a? (.duration. time<r|rs?>)|(time<r|rs?> (for|of .duration.)? (called|named|(with the name) .name.)?)
 
 cancel:
-  - cancel|stop|disable|end|terminate the? (.name.? time<r|rs?>)|(time<r|rs?> called|named|(with the name) .name.)
+  - cancel|stop|disable|end|terminate|delete|remove|clear the? (.name.? time<r|rs?>)|(time<r|rs?> called|named|(with the name) .name.)
+  - the? (.name.? time<r|rs?>) off|stop
   - silence|(shut|turn off)|quiet|mute the? (.name.? time<r|rs?>|bell|alert|sound|ringtone)|(time<r|rs?>|bell|alert|sound|ringtone called|named|(with the name) .name.)
 
 query:

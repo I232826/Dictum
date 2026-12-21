@@ -39,6 +39,8 @@
     <string name="pref_speech_output_method_summary">Wähle den Dienst den Dictum verwenden soll, um zu dir zu sprechen</string>
     <string name="pref_speech_output_method">Sprachausgabemethode</string>
     <string name="pref_input_method_vosk">Vosk Offline-Spracherkennung</string>
+    <string name="pref_input_method_parakeet">Parakeet Ultra Offline-Spracherkennung</string>
+    <string name="pref_input_method_parakeet_summary">Mehrsprachig (25 Sprachen), lädt einmalig ein Modell von ca. 670 MB herunter und führt es offline aus</string>
     <string name="pref_input_method_text">Nur Textfeld</string>
     <string name="pref_input_method">Eingabemethode</string>
     <string name="pref_language_system">Verwende Sprache des Systems</string>

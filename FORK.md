@@ -212,6 +212,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   (`io/wake/WakePhraseFilter.kt`): with the speech model already loaded, listening starts at once
   and often still caught "Hey Computer", which then ran as a command and got "I can't do that". If
   only the wake phrase was heard, it listens once more for the command.
+- 2026-12-21: German/English check of all fork commands (Metrolist, notes, alarms and reminders,
+  search browser control, "KI oder Browser?", the added media and timer phrases): every sentence
+  exists in both languages, and the word lists in code (repeat rules, click words, ordinals,
+  articles) cover both. Filled gaps: German name and summary of the Parakeet input; "hak X auf der
+  Liste ab"; English "write down ...", "when is my next alarm", plain "resume"/"continue",
+  "delete the timer" and "timer off".
 
 ## To do
 

@@ -14,6 +14,7 @@ read:
 
 remove:
   - streich<e?>|lösch<e?>|loesch<e?>|entfern<e?>|nimm .item. von|aus|auf (der|meiner|die|meine)? .list. (runter|raus|weg)?
+  - hak<e?> .item. (von|auf)? (der|meiner)? .list. ab
 
 show_notes:
   - zeig<e?> (mir)? (meine|alle)? notizen|listen

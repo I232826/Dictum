@@ -1,6 +1,7 @@
 note:
   - (take|make|add)? a? note|memo .text.
   - remember that .text.
+  - write|jot|note down .text.
 
 add:
   - add .item. to|on (my|the)? .list.

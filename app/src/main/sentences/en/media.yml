@@ -3,6 +3,7 @@ play:
   - turn on the? player
   - continue playing (the? song|media|track|music|audio|video|movie|stream|film)?
   - (the)? music|song|track play|on|resume|continue|start
+  - resume|unpause|continue|play
 
 pause:
   - pause|halt|stop|hold (the? song|media|track|music|audio|video|movie|stream|film)
