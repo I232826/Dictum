@@ -1,5 +1,7 @@
 # Dictum
 
+<img width="80" alt="Dictum logo" src="./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
+
 Dictum is a *free and open source*, **offline-first voice assistant** for Android, a modified fork of
 [Dicio](https://github.com/DicioTeam/dicio-android) (GPL-3.0). On top of Dicio it adds, among other things:
 
@@ -32,7 +34,7 @@ Changes that also make sense for Dicio itself are best proposed upstream as well
 Dicio is a *free and open source* **voice assistant** running on Android. It supports many different **skills** and input/output methods, and it provides both **speech** and **graphical** feedback to a question. It interprets user input and (when possible) generates user output entirely **on-device**, providing privacy by design. It has **multilanguage** support, and is currently available in these languages: Czech, Dutch, English, French, German, Greek, Italian, Polish, Russian, Slovenian, Spanish, Swedish, Turkish and Ukrainian. Open to contributions :-D
 
 <p align="center">
-    <img width="80" alt="Dicio logo" src="./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
+    <img width="80" alt="Dicio logo" src="https://raw.githubusercontent.com/DicioTeam/dicio-android/3d1c15434f1cae94670dead51cfb127bb4f16705/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png">
     &emsp;
     <a href="https://f-droid.org/packages/org.stypox.dicio">
         <img width="206" alt="Get it on F-Droid" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png">
