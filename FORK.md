@@ -12,6 +12,8 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-17: new install identity (`forkApplicationId` / `forkAppName` in `gradle.properties`) so
   the fork installs next to the original Dicio. Kotlin packages still use `org.stypox.dicio` to
   keep upstream merges simple.
+- 2026-12-21: working name **Dictum** (`forkAppName`). The app ID stays `local.offlineassistant` so
+  the installed app keeps its settings, notes, alarms and downloaded models.
 - 2026-12-17: new fallback skill **AI handoff**
   (`app/src/main/kotlin/org/stypox/dicio/skills/fallback/ai_handoff/`). When no skill matches, it
   asks "I can't do that. Open <AI app>?" and, on yes, opens the first installed AI app from
