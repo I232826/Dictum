@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: Dictum icon for the about screen (squircle), replaces Dicio's logo there -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path android:fillColor="#4A0F3F" android:pathData="M18,0H54A18,18 0,0 1,72 18V54A18,18 0,0 1,54 72H18A18,18 0,0 1,0 54V18A18,18 0,0 1,18 0Z" />
+    <group android:translateX="-18" android:translateY="-18">
+        <path android:fillColor="#FFF1F6" android:fillType="evenOdd" android:pathData="M37.5,33.5H54.5A20.5,20.5 0,0 1,54.5 74.5H29L37.5,66ZM47,43.3V64.7H54.5A10.7,10.7 0,0 0,54.5 43.3Z" />
+        <path android:fillColor="#D9EE1F" android:pathData="M50.4,54a4.9,4.9 0,1 0,9.8 0a4.9,4.9 0,1 0,-9.8 0Z" />
+    </group>
+</vector>

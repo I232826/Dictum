@@ -20,6 +20,12 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   `res/drawable/ic_launcher_*.xml` (with a monochrome layer for themed icons), round PNGs for
   Android 7 and older. The popup shortcut (`ic_stt_popup`) got the matching voice-bars icon, and
   the side menu header shows the new mark. Dicio's icon files are removed.
+- 2026-12-21: app texts say **Dictum** instead of Dicio in every language (settings, notifications,
+  errors, wake-word service). Still "Dicio" where it means upstream: the GPL credit, the About
+  entries that link to Dicio's repository and contributing guide, and the "Hey Dicio" wake-word
+  model. Theme colours are now plum and lime from the icon instead of Dicio's green
+  (`ui/theme/Color.kt`, generated with Google's material-color-utilities, tonal-spot style, all
+  contrast levels); the About screen shows the Dictum icon.
 - 2026-12-17: new fallback skill **AI handoff**
   (`app/src/main/kotlin/org/stypox/dicio/skills/fallback/ai_handoff/`). When no skill matches, it
   asks "I can't do that. Open <AI app>?" and, on yes, opens the first installed AI app from
