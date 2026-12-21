@@ -186,7 +186,10 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   errors, missing permissions). The setting "Assistent als Popup" makes the assist gesture, the
   headset button and the wake word open this popup instead of the app: the assist intents now go to
   `AssistActivity`, which forwards to the popup or to `MainActivity`. The speech model is released
-  a minute after the popup closes. When another app asks for speech input, the popup is unchanged
+  a minute after the popup closes. After the wake word, listening starts at once in any case, so
+  the command runs even when the popup can't be shown; the popup joins that session. While another
+  app is in front, Android only lets the popup open with "Über anderen Apps einblenden" (the
+  settings show a button for it when it is missing); without it, the notification opens it. When another app asks for speech input, the popup is unchanged
   (Done returns the text to that app).
 
 ## To do
@@ -194,7 +197,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - Assistant popup: auto-run and the play button tested on the Pixel 7. Not tested yet: answers
   shown in the popup, opening the app for lists/search, follow-up questions, the setting with the
   assist gesture and the wake word (Dicio must be the default assistant app in Android's settings
-  for the assist gesture). Assist routing with the setting off was checked with `adb am start`.
+  for the assist gesture). Assist routing with the setting off was checked with `adb am start`;
+  the assist gesture opening the popup worked on the phone. Not tested yet: the wake word with the
+  popup (in the background, with and without the overlay permission, and on the lock screen).
 - Translations of the AI-handoff texts other than English and German.
 - Multilingual: error messages and the fallback (AI handoff) still answer in the app language. The
   on-screen texts of some skills come from Compose `stringResource()` and stay in the app language.
