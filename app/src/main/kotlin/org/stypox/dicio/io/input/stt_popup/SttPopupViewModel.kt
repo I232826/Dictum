@@ -134,7 +134,12 @@ class SttPopupViewModel @Inject constructor(
                     return@collect
                 }
                 _answer.value = output
-                if (!output.getInteractionPlan(skillContext).reopenMicrophone) {
+                if (output.getInteractionPlan(skillContext).reopenMicrophone) {
+                    // the skill asked back ("Für wann?"): empty the field for the reply
+                    lastFinalUtterances = listOf()
+                    lastTextFieldInput = ""
+                    _textFieldValue.value = ""
+                } else {
                     skillContext.speechOutputDevice.runWhenFinishedSpeaking {
                         closeJob?.cancel()
                         closeJob = viewModelScope.launch {

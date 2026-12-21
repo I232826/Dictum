@@ -195,7 +195,7 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   launcher shortcut now works as an assistant: what is said is run as a command as soon as it is
   recognized (typed or edited text with the play button). Short answers (media, timers, alarms,
   time, calculator, weather, ...) are shown in the popup and spoken; it closes 4 s after speaking,
-  or stays and listens when the skill asks back ("Für wann?"). Answers that need more room open
+  or stays and listens when the skill asks back ("Für wann?"), with the field emptied for the reply. Answers that need more room open
   the app (`PopupAnswerPolicy`: search results, note lists and overview, the alarm list, lyrics,
   errors, missing permissions). The setting "Assistent als Popup" makes the assist gesture, the
   headset button and the wake word open this popup instead of the app: the assist intents now go to
@@ -209,9 +209,9 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 
 ## To do
 
-- Assistant popup: auto-run and the play button tested on the Pixel 7. Not tested yet: answers
-  shown in the popup, opening the app for lists/search, follow-up questions, the setting with the
-  assist gesture and the wake word (Dicio must be the default assistant app in Android's settings
+- Assistant popup: auto-run, the play button, Enter and a follow-up question (timer, 2026-12-21)
+  tested on the Pixel 7. Not tested yet: answers shown in the popup, opening the app for
+  lists/search, the setting with the assist gesture and the wake word (Dictum must be the default assistant app in Android's settings
   for the assist gesture). Assist routing with the setting off was checked with `adb am start`;
   the assist gesture opening the popup worked on the phone. Not tested yet: the wake word with the
   popup (in the background, with and without the overlay permission, and on the lock screen).
