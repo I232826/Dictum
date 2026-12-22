@@ -67,6 +67,37 @@ skills:
       - id: next
       - id: previous
 
+  # fork: hands smart home commands to Home Assistant's Assist (conversation API)
+  - id: home_assistant
+    specificity: high
+    sentences:
+      - id: command
+        captures:
+          - id: command
+            type: string
+      - id: on_off
+        captures:
+          - id: target
+            type: string
+      - id: open_close
+        captures:
+          - id: target
+            type: string
+      - id: lock
+        captures:
+          - id: target
+            type: string
+      - id: set
+        captures:
+          - id: target
+            type: string
+          - id: value
+            type: string
+      - id: query
+        captures:
+          - id: target
+            type: string
+
   - id: notes
     specificity: high
     sentences:

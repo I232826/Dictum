@@ -26,6 +26,7 @@ import org.stypox.dicio.skills.listening.ListeningInfo
 import org.stypox.dicio.skills.lyrics.LyricsInfo
 import org.stypox.dicio.skills.media.MediaInfo
 import org.stypox.dicio.skills.metrolist.MetrolistInfo
+import org.stypox.dicio.skills.home_assistant.HomeAssistantInfo
 import org.stypox.dicio.skills.notes.NotesInfo
 import org.stypox.dicio.skills.alarm.AlarmInfo
 import org.stypox.dicio.skills.navigation.NavigationInfo
@@ -71,6 +72,7 @@ class SkillHandler @Inject constructor(
         TranslationInfo,
         NotifyInfo,
         FlashlightInfo,
+        HomeAssistantInfo, // fork: after flashlight, so "Licht an" stays the flashlight
     )
 
     private val fallbackSkillInfoList = listOf(

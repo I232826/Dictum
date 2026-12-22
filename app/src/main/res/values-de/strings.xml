@@ -387,6 +387,18 @@
     <string name="skill_metrolist_title_by">%1$s von %2$s</string>
     <string name="skill_metrolist_now_playing">Gerade läuft %1$s</string>
     <string name="skill_metrolist_now_paused">Pausiert: %1$s</string>
+    <string name="skill_name_home_assistant">Home Assistant</string>
+    <string name="skill_sentence_example_home_assistant">Schalte das Licht im Wohnzimmer ein</string>
+    <string name="pref_home_assistant_url">Home-Assistant-Adresse</string>
+    <string name="pref_home_assistant_url_empty">Zum Beispiel http://192.168.1.10:8123 oder http://homeassistant.local:8123</string>
+    <string name="pref_home_assistant_token">Zugriffstoken</string>
+    <string name="pref_home_assistant_token_empty">In Home Assistant: dein Profil, Sicherheit, Langlebige Zugangstoken, Token erstellen, dann hier einfügen</string>
+    <string name="pref_home_assistant_token_set">Token gespeichert</string>
+    <string name="skill_home_assistant_not_configured">Trag zuerst die Home-Assistant-Adresse und ein Zugriffstoken in den Einstellungen des Home-Assistant-Skills ein</string>
+    <string name="skill_home_assistant_unreachable">Ich erreiche Home Assistant nicht. Prüf die Adresse und ob du im Heimnetz bist</string>
+    <string name="skill_home_assistant_bad_token">Home Assistant hat das Token abgelehnt. Erstell ein neues in deinem Home-Assistant-Profil</string>
+    <string name="skill_home_assistant_failed">Das konnte Home Assistant nicht</string>
+    <string name="skill_home_assistant_done">Erledigt</string>
     <!-- fork: notes skill -->
     <string name="skill_name_notes">Notizen</string>
     <string name="skill_sentence_example_notes">Setz Milch auf die Einkaufsliste</string>

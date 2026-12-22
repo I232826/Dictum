@@ -393,6 +393,18 @@
     <string name="skill_metrolist_title_by">%1$s by %2$s</string>
     <string name="skill_metrolist_now_playing">Now playing: %1$s</string>
     <string name="skill_metrolist_now_paused">Paused: %1$s</string>
+    <string name="skill_name_home_assistant">Home Assistant</string>
+    <string name="skill_sentence_example_home_assistant">Turn on the light in the living room</string>
+    <string name="pref_home_assistant_url">Home Assistant address</string>
+    <string name="pref_home_assistant_url_empty">For example http://192.168.1.10:8123 or http://homeassistant.local:8123</string>
+    <string name="pref_home_assistant_token">Access token</string>
+    <string name="pref_home_assistant_token_empty">In Home Assistant: your profile, Security, Long-lived access tokens, Create token, then paste it here</string>
+    <string name="pref_home_assistant_token_set">Token saved</string>
+    <string name="skill_home_assistant_not_configured">First add the Home Assistant address and an access token in the settings of the Home Assistant skill</string>
+    <string name="skill_home_assistant_unreachable">I can\'t reach Home Assistant. Check the address and that you are in your home network</string>
+    <string name="skill_home_assistant_bad_token">Home Assistant rejected the token. Create a new one in your Home Assistant profile</string>
+    <string name="skill_home_assistant_failed">Home Assistant couldn\'t do that</string>
+    <string name="skill_home_assistant_done">Done</string>
     <!-- fork: notes skill -->
     <string name="skill_name_notes">Notes</string>
     <string name="skill_sentence_example_notes">Add milk to my shopping list</string>

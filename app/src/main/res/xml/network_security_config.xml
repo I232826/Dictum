@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- fork: Metrolist's remote API is plain HTTP on the phone itself; everything else stays HTTPS -->
+<!-- fork: Metrolist's remote API is plain HTTP on the phone itself, and Home Assistant usually
+     runs on plain HTTP in the home network (http://192.168.x.y:8123, homeassistant.local), at an
+     address only the user knows. Plain HTTP is therefore allowed; every built-in address of the
+     app is HTTPS anyway. -->
 <network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">127.0.0.1</domain>
-        <domain includeSubdomains="false">localhost</domain>
-    </domain-config>
+    <base-config cleartextTrafficPermitted="true" />
 </network-security-config>

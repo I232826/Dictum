@@ -1,0 +1,23 @@
+command:
+  - (ask|tell)? home assistant (to)? .command.
+  - smart home .command.
+
+on_off:
+  - (turn|switch) (on|off) the? .target.
+  - (turn|switch) the? .target. (on|off)
+
+open_close:
+  - open|close|shut the? .target.
+  - raise|lower the? .target.
+
+lock:
+  - lock|unlock the? .target.
+
+set:
+  - set|dim|change|turn the? .target. to .value.
+  - dim|brighten the? .target.
+
+query:
+  - is the? .target. on|off|open|closed|locked|unlocked|running
+  - what is the temperature (in|of) the .target.
+  - how warm|cold is (it in)? the .target.

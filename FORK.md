@@ -244,6 +244,21 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
 - 2026-12-21: times and units are spoken naturally (`io/speech/SpokenText.kt`, TTS only, the
   screen keeps the written form): "19:48 Uhr" → "19 Uhr 48", "7:00" → "7 Uhr"; English
   "7:05 AM" → "7 oh 5 AM", "19:00" → "19 hundred"; °C and km/h spelled out in both languages.
+- 2026-12-22: **Home Assistant** skill (`skills/home_assistant/`). It recognizes smart home
+  sentences in German and English (switch on/off, open/close, lock, dim/set, status questions,
+  and "Home Assistant, ..." / "smart home ..." followed by anything) and sends the whole sentence
+  to Home Assistant's Assist (`POST /api/conversation/process` with the app language), which finds
+  devices, areas and aliases itself, including Matter devices it manages; Dictum speaks its
+  answer. Settings: address (`192.168.1.10:8123` gets `http://`) and a long-lived access token,
+  shown masked. Without both the skill never matches. It doesn't take other skills' sentences:
+  a bare "Licht an" stays the flashlight, open/close needs something that opens (door, gate,
+  blinds, window, ...), so "öffne WhatsApp" still opens the app; alarm, timer, music, app and
+  note words are never sent. Plain HTTP is now allowed for all hosts
+  (`network_security_config.xml`), since local Home Assistant installs usually run on
+  `http://...:8123`; the app's own addresses are all HTTPS. Upstream has no such skill (a
+  community PR with manual entity mapping was closed). Tested on the Pixel 7 by typing against a
+  fake Home Assistant via `adb reverse` (request text and language, spoken answer, "nicht
+  erreichbar" when it is down, "Licht an/aus" still the flashlight); not yet against a real one.
 
 ## To do
 

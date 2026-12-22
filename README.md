@@ -10,6 +10,7 @@ Dictum is a *free and open source*, **offline-first voice assistant** for Androi
 - understanding commands in all system languages and answering in the matched one
   (each language spoken by whichever installed TTS engine has a voice; guided voice setup with SherpaTTS)
 - alarms and reminders, notes (Markdown files), timers via the Clock app, Metrolist music control
+- smart home control through Home Assistant's Assist (also Matter devices it manages), in German and English
 - notifications read hands-free (messages only, by app or person), a voice-controlled search browser,
   and handing questions over to an AI assistant app
 

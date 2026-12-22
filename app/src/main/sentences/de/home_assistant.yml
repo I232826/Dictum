@@ -1,0 +1,31 @@
+command:
+  - (frag|sag)? home assistant .command.
+  - smart home .command.
+
+on_off:
+  - schalt<e?> (mir)? .target. an|ein|aus
+  - mach<e?> (mir)? .target. an|aus
+  - (schalt<e?>|mach<e?>)? .target. einschalten|ausschalten|anschalten|anmachen|ausmachen
+  - licht|lampe (im|in der|in dem) .target. an|ein|aus
+  - das licht (im|in der|in dem) .target. an|ein|aus
+  - licht|lampe an|ein|aus (im|in der|in dem) .target.
+
+open_close:
+  - öffne|oeffne|schließ<e?>|schliess<e?> .target.
+  - mach<e?> .target. auf|zu
+  - .target. öffnen|oeffnen|schließen|schliessen
+  - fahr<e?> .target. hoch|runter|herunter|rauf
+
+lock:
+  - schließ<e?>|schliess<e?>|sperr<e?> .target. ab|auf
+  - verriegle|entriegle .target.
+  - .target. abschließen|abschliessen|aufschließen|aufschliessen|verriegeln|entriegeln
+
+set:
+  - stell<e?>|setz<e?>|dimm<e?> .target. auf .value.
+  - dimm<e?> .target.
+
+query:
+  - ist .target. an|aus|offen|auf|zu|geschlossen|abgeschlossen|eingeschaltet|ausgeschaltet
+  - wie warm|kalt ist es (im|in der|in dem) .target.
+  - wie (hoch)? ist die temperatur (im|in der|in dem) .target.
