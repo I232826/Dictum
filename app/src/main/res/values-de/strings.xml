@@ -399,6 +399,20 @@
     <string name="skill_home_assistant_bad_token">Home Assistant hat das Token abgelehnt. Erstell ein neues in deinem Home-Assistant-Profil</string>
     <string name="skill_home_assistant_failed">Das konnte Home Assistant nicht</string>
     <string name="skill_home_assistant_done">Erledigt</string>
+    <string name="pref_home_assistant_overview">Befehle und Geräte</string>
+    <string name="pref_home_assistant_overview_summary">Was du sagen kannst und was Home Assistant Assist steuern lässt</string>
+    <string name="ha_overview_commands">Das kannst du sagen</string>
+    <string name="ha_overview_devices">Was Assist steuern darf</string>
+    <string name="ha_overview_loading">Frage Home Assistant…</string>
+    <string name="ha_overview_refresh">Aktualisieren</string>
+    <string name="ha_overview_close">Schließen</string>
+    <string name="ha_overview_aliases">auch: %1$s</string>
+    <string name="skill_home_assistant_devices">Home Assistant lässt mich %1$d Geräte steuern. %2$s</string>
+    <string name="skill_home_assistant_devices_more">und %1$d weitere</string>
+    <string name="skill_home_assistant_devices_title">Home Assistant: %1$d Geräte</string>
+    <string name="skill_home_assistant_devices_none">Assist darf noch keine Geräte steuern. In Home Assistant: Einstellungen, Sprachassistenten, Freigeben</string>
+    <string name="skill_home_assistant_no_area">Ohne Bereich</string>
+    <string name="skill_home_assistant_exposure_unknown">Mit diesem Token kann ich nicht lesen, welche Geräte für Assist freigegeben sind (dafür braucht es einen Admin-Benutzer). Das hier sind die Gerätearten, die Home Assistant standardmäßig freigibt.</string>
     <!-- fork: notes skill -->
     <string name="skill_name_notes">Notizen</string>
     <string name="skill_sentence_example_notes">Setz Milch auf die Einkaufsliste</string>

@@ -7,6 +7,13 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
+import org.stypox.dicio.settings.ui.SettingsItem
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
@@ -16,6 +23,7 @@ import androidx.datastore.dataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.StateFlow
@@ -71,11 +79,40 @@ object HomeAssistantInfo : SkillInfo("home_assistant") {
                 // the first read waits for the file (scoring runs off the main thread), so the
                 // very first command after starting the app already reaches Home Assistant
                 val initial = runBlocking { data.first() }
-                data.stateIn(scope, SharingStarted.Eagerly, initial).also { configured = it }
+                data.stateIn(scope, SharingStarted.Eagerly, initial).also { state ->
+                    configured = state
+                    // learn the device names once configured, so that "öffne die Markise" or
+                    // "aktiviere Kino" are recognized without a door or scene word
+                    val app = context.applicationContext
+                    scope.launch { state.collect { if (it) loadOverview(app) } }
+                }
             }
         }
         return flow.value
     }
+
+    /** the devices Assist may control, from the last successful [loadOverview] */
+    val knownDevices = MutableStateFlow<HomeAssistantRegistry.Overview?>(null)
+
+    /** Asks Home Assistant what Assist may control; remembers it in [knownDevices]. */
+    suspend fun loadOverview(context: Context): HomeAssistantWebSocket.Result {
+        val prefs = context.applicationContext.homeAssistantDataStore.data.first()
+        val url = HomeAssistantApi.parseUrl(prefs.url)
+        if (url == null || prefs.token.isBlank()) {
+            return HomeAssistantWebSocket.Result.Error("not configured")
+        }
+        val result = HomeAssistantWebSocket(url, prefs.token.trim()).loadOverview()
+        if (result is HomeAssistantWebSocket.Result.Ok) {
+            knownDevices.value = result.overview
+        }
+        return result
+    }
+
+    /** names and aliases of the known devices of these domains */
+    fun knownNames(vararg domains: String): List<String> =
+        knownDevices.value?.devices.orEmpty()
+            .filter { it.domain in domains }
+            .flatMap { listOf(it.name) + it.aliases }
 
     override val renderSettings: @Composable () -> Unit get() = @Composable {
         val dataStore = LocalContext.current.homeAssistantDataStore
@@ -107,6 +144,16 @@ object HomeAssistantInfo : SkillInfo("home_assistant") {
                     }
                 },
             )
+            var showOverview by remember { mutableStateOf(false) }
+            SettingsItem(
+                title = stringResource(R.string.pref_home_assistant_overview),
+                icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+                description = stringResource(R.string.pref_home_assistant_overview_summary),
+                modifier = Modifier.clickable { showOverview = true },
+            )
+            if (showOverview) {
+                HomeAssistantOverviewDialog(onDismiss = { showOverview = false })
+            }
         }
     }
 }

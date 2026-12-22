@@ -29,3 +29,14 @@ query:
   - ist .target. an|aus|offen|auf|zu|geschlossen|abgeschlossen|eingeschaltet|ausgeschaltet
   - wie warm|kalt ist es (im|in der|in dem) .target.
   - wie (hoch)? ist die temperatur (im|in der|in dem) .target.
+
+scene:
+  - aktivier<e?> (die|meine)? szene? .target.
+  - start<e?> (die|meine)? szene .target.
+  - .target. aktivieren
+
+devices:
+  - welche geräte|geraete|dinge|entitäten|entitaeten (kennt|steuert|sieht|kann) home assistant (steuern|sehen)?
+  - was kann home assistant (alles)? (steuern|sehen)?
+  - was kann ich (zu|mit) home assistant sagen|steuern|machen
+  - zeig<e?> (mir)? (meine|die)? home assistant geräte|geraete|befehle

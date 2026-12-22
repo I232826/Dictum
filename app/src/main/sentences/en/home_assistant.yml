@@ -21,3 +21,13 @@ query:
   - is the? .target. on|off|open|closed|locked|unlocked|running
   - what is the temperature (in|of) the .target.
   - how warm|cold is (it in)? the .target.
+
+scene:
+  - activate the? scene? .target.
+  - start|run the? scene .target.
+
+devices:
+  - which|what devices|things|entities (can|does) home assistant (control|know|see|access)?
+  - what can home assistant (control|do|access|see)
+  - what can i (say to)|(do with) home assistant
+  - show|list (me)? (my|the)? home assistant devices|commands

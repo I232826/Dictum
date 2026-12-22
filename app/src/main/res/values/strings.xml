@@ -405,6 +405,20 @@
     <string name="skill_home_assistant_bad_token">Home Assistant rejected the token. Create a new one in your Home Assistant profile</string>
     <string name="skill_home_assistant_failed">Home Assistant couldn\'t do that</string>
     <string name="skill_home_assistant_done">Done</string>
+    <string name="pref_home_assistant_overview">Commands and devices</string>
+    <string name="pref_home_assistant_overview_summary">What you can say, and what Home Assistant lets Assist control</string>
+    <string name="ha_overview_commands">What you can say</string>
+    <string name="ha_overview_devices">What Assist can control</string>
+    <string name="ha_overview_loading">Asking Home Assistant…</string>
+    <string name="ha_overview_refresh">Refresh</string>
+    <string name="ha_overview_close">Close</string>
+    <string name="ha_overview_aliases">also: %1$s</string>
+    <string name="skill_home_assistant_devices">Home Assistant lets me control %1$d devices. %2$s</string>
+    <string name="skill_home_assistant_devices_more">and %1$d more</string>
+    <string name="skill_home_assistant_devices_title">Home Assistant: %1$d devices</string>
+    <string name="skill_home_assistant_devices_none">Assist may not control any devices yet. In Home Assistant: Settings, Voice assistants, Expose</string>
+    <string name="skill_home_assistant_no_area">No area</string>
+    <string name="skill_home_assistant_exposure_unknown">This token can\'t read which devices are exposed to Assist (it needs an admin user), so these are the kinds of devices Home Assistant exposes by default.</string>
     <!-- fork: notes skill -->
     <string name="skill_name_notes">Notes</string>
     <string name="skill_sentence_example_notes">Add milk to my shopping list</string>

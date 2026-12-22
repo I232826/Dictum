@@ -97,6 +97,11 @@ skills:
         captures:
           - id: target
             type: string
+      - id: scene
+        captures:
+          - id: target
+            type: string
+      - id: devices
 
   - id: notes
     specificity: high

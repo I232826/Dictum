@@ -28,24 +28,32 @@ class HomeAssistantSkill(
 
     override fun score(ctx: SkillContext, input: String): Pair<Score, HomeAssistant> {
         val result = super.score(ctx, input)
-        if (!HomeAssistantInfo.isConfigured(ctx.android) || !accepts(result.second)) {
+        if (!HomeAssistantInfo.isConfigured(ctx.android) || !accepts(result.second, input)) {
             return Pair(AlwaysWorstScore, result.second)
         }
         lastInput = input
         return result
     }
 
-    private fun accepts(sentence: HomeAssistant): Boolean = when (sentence) {
+    private fun accepts(sentence: HomeAssistant, input: String): Boolean = when (sentence) {
         is HomeAssistant.Command -> !sentence.command.isNullOrBlank()
         is HomeAssistant.OnOff -> sentence.target.orEmpty().let {
             HomeAssistantFilter.isHomeTarget(it) && !HomeAssistantFilter.isBareLight(it)
         }
+        // something that opens: a door/blind/window word, or a cover Home Assistant knows
         is HomeAssistant.OpenClose -> sentence.target.orEmpty().let {
-            HomeAssistantFilter.isHomeTarget(it) && HomeAssistantFilter.isCover(it)
+            HomeAssistantFilter.isHomeTarget(it) && (HomeAssistantFilter.isCover(it) ||
+                HomeAssistantFilter.matchesKnown(it, HomeAssistantInfo.knownNames("cover", "valve", "lock")))
         }
         is HomeAssistant.Lock -> HomeAssistantFilter.isHomeTarget(sentence.target.orEmpty())
         is HomeAssistant.Set -> HomeAssistantFilter.isHomeTarget(sentence.target.orEmpty())
         is HomeAssistant.Query -> HomeAssistantFilter.isHomeTarget(sentence.target.orEmpty())
+        // "aktiviere die Szene Kino", or a scene / script Home Assistant knows ("aktiviere Kino")
+        is HomeAssistant.Scene -> sentence.target.orEmpty().let {
+            HomeAssistantFilter.isHomeTarget(it) && (HomeAssistantFilter.mentionsScene(input) ||
+                HomeAssistantFilter.matchesKnown(it, HomeAssistantInfo.knownNames("scene", "script")))
+        }
+        is HomeAssistant.Devices -> true
     }
 
     override suspend fun generateOutput(ctx: SkillContext, inputData: HomeAssistant): SkillOutput {
@@ -53,6 +61,14 @@ class HomeAssistantSkill(
         val url = HomeAssistantApi.parseUrl(prefs.url)
         if (url == null || prefs.token.isBlank()) {
             return HomeAssistantOutput.NotConfigured
+        }
+        if (inputData is HomeAssistant.Devices) {
+            return when (val result = HomeAssistantInfo.loadOverview(ctx.android)) {
+                is HomeAssistantWebSocket.Result.Ok -> HomeAssistantOutput.Devices(result.overview)
+                HomeAssistantWebSocket.Result.Unreachable -> HomeAssistantOutput.Unreachable
+                HomeAssistantWebSocket.Result.Unauthorized -> HomeAssistantOutput.BadToken
+                is HomeAssistantWebSocket.Result.Error -> HomeAssistantOutput.Failed
+            }
         }
         val text = when (inputData) {
             // "Home Assistant, mach das Licht im Flur an": only the command itself

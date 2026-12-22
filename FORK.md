@@ -259,6 +259,18 @@ Like upstream, this fork is licensed under the **GNU General Public License v3**
   community PR with manual entity mapping was closed). Tested on the Pixel 7 by typing against a
   fake Home Assistant via `adb reverse` (request text and language, spoken answer, "nicht
   erreichbar" when it is down, "Licht an/aus" still the flashlight); not yet against a real one.
+- 2026-12-22: Home Assistant **commands and devices**. Skill settings → "Befehle und Geräte" and
+  the voice command "Welche Geräte kennt Home Assistant?" / "Which devices can Home Assistant
+  control?" show what can be said and every entity exposed to Assist, by area, with its kind,
+  state, aliases and example sentences (`HomeAssistantWebSocket.kt`, `HomeAssistantRegistry.kt`,
+  `HomeAssistantExamples.kt`). It reads Home Assistant's WebSocket API: `get_states`, the
+  entity / device / area registries, `homeassistant/expose_entity/list` (needs an admin user;
+  otherwise the default exposed domains are shown, with a note) and the aliases via
+  `config/entity_registry/get_entries`. The device names are also loaded in the background once
+  configured, so "aktiviere Kino" (a known scene) or "öffne die Markise" (a known cover) reach
+  Home Assistant without a scene or door word. New sentences: scenes ("aktiviere die Szene
+  Kino", "activate the scene ..."). Tested on the Pixel 7 against a fake Home Assistant with a
+  minimal WebSocket server (list, dialog, known-name commands); not yet against a real one.
 
 ## To do
 

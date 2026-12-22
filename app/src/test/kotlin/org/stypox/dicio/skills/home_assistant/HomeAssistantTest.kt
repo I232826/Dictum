@@ -25,6 +25,8 @@ class HomeAssistantTest : StringSpec({
         is HomeAssistant.Lock -> sentence.target
         is HomeAssistant.Set -> sentence.target
         is HomeAssistant.Query -> sentence.target
+        is HomeAssistant.Scene -> sentence.target
+        is HomeAssistant.Devices -> null
     }?.trim()
 
     // short sentences with a one-word capture score lower ("Licht im Flur an": 0.75); the

@@ -52,6 +52,31 @@ object HomeAssistantFilter {
         word in COVER_WORDS || COVER_ENDINGS.any { word.endsWith(it) }
     }
 
+    private val FILLERS = setOf(
+        "der", "die", "das", "den", "dem", "des", "mein", "meine", "meinen", "meinem", "the", "my",
+        "szene", "scene",
+    )
+
+    private fun normalized(text: String) = words(text).filter { it !in FILLERS }.joinToString(" ")
+
+    /**
+     * true if [target] names one of [names] (device names and aliases from Home Assistant), so that
+     * e.g. "öffne die Markise" or "aktiviere Kino" reach it even without a door or scene word
+     */
+    fun matchesKnown(target: String, names: Collection<String>): Boolean {
+        val said = normalized(target)
+        if (said.isEmpty()) return false
+        return names.any { name ->
+            val known = normalized(name)
+            known.isNotEmpty() && (said == known ||
+                (known.length >= 4 && said.contains(known)) ||
+                (said.length >= 4 && known.contains(said)))
+        }
+    }
+
+    /** true if [target] says it is a scene ("die Szene Kino", "the movie scene") */
+    fun mentionsScene(target: String) = words(target).any { it == "szene" || it == "scene" }
+
     /** the language code Home Assistant expects ("de", "en") */
     fun language(locale: Locale): String = locale.language.ifEmpty { "en" }
 }
